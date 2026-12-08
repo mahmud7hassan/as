@@ -43,7 +43,7 @@
         </div>
         <div>
           <h1 class="text-lg md:text-xl font-bold text-slate-900 dark:text-white leading-tight">MAHMUD SUST EEE — BCS স্টাডি পোর্টাল</h1>
-          <p id="headerSubtitle" class="text-xs text-slate-600 dark:text-slate-400 font-medium">Basic View (পার্ট ০১–০৮) • দৈনিক পত্রিকা (৭ ডিসেম্বর ২০২৬)</p>
+          <p id="headerSubtitle" class="text-xs text-slate-600 dark:text-slate-400 font-medium">Basic View (পার্ট ০১–০৮) • দৈনিক পত্রিকা (৭ ও ৮ ডিসেম্বর ২০২৬)</p>
         </div>
       </div>
 
@@ -159,10 +159,10 @@
             📌 আজকের ঘটনার Overview
           </button>
           <button id="npSub-mcq" onclick="switchNpSubTab('mcq')" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
-            ✅ ৫০টি MCQ প্র্যাকটিস ও ৩০ মি. পরীক্ষা
+            ✅ MCQ প্র্যাকটিস ও ৩০ মি. পরীক্ষা
           </button>
           <button id="npSub-qa" onclick="switchNpSubTab('qa')" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
-            💡 ২০টি প্রশ্নোত্তর ও ফ্ল্যাশকার্ড
+            💡 লিখিত প্রশ্নোত্তর ও ফ্ল্যাশকার্ড
           </button>
         </div>
 
@@ -475,6 +475,7 @@
   <script src="basic_view_part07_capitals_ideologies_geopolitics.js?v=1"></script>
   <script src="basic_view_part08_geopolitics_security_diplomacy.js?v=1"></script>
   <script src="newspaper_bcs_07_12_2026.js?v=1"></script>
+  <script src="newspaper_bcs_08_12_2026.js?v=1"></script>
 
   <script>
     const STORAGE_KEY = "basic_view_all_parts_state_v3";
@@ -640,8 +641,8 @@
       const obj = getActiveNpObj();
       if (!obj) return;
 
-      document.getElementById("npTotalMcqBadge").innerText = (obj.mcqs || []).length;
-      document.getElementById("npTotalQaBadge").innerText = (obj.writtenQA || []).length;
+      document.getElementById("npTotalMcqBadge").innerText = filterNpList(obj.mcqs || []).length;
+      document.getElementById("npTotalQaBadge").innerText = filterNpList(obj.writtenQA || []).length;
 
       // 1. Date buttons
       const dateWrap = document.getElementById("npDateButtons");
