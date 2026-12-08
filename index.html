@@ -245,55 +245,83 @@
       });
     }
 
+    function cleanText(val) {
+      if (!val) return "";
+      return String(val).replace(/\s*\[cite:\s*[\d,\s]+\]/g, "").trim();
+    }
+
     function renderTheory(theorySections) {
       const container = document.getElementById("theoryAccordionContainer");
       let html = "";
 
       theorySections.forEach((sec, idx) => {
+        const headingText = cleanText(sec.title || sec.topic || "অধ্যায় তথ্য");
+        const pageBadge = cleanText(sec.page || "");
+        const noteText = cleanText(sec.note || "");
+        const lines = Array.isArray(sec.content) ? sec.content : (Array.isArray(sec.details) ? sec.details : []);
+
         html += `
           <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
             <button onclick="toggleTheoryCard('th-body-${idx}')" class="w-full text-left px-5 py-4 bg-slate-50 hover:bg-slate-100 flex items-center justify-between gap-2 transition">
               <div>
-                <span class="text-xs font-bold text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-full mr-2">${sec.page || ""}</span>
-                <span class="text-base md:text-lg font-bold text-slate-900">${sec.title}</span>
+                ${pageBadge ? `<span class="text-xs font-bold text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-full mr-2">${pageBadge}</span>` : ""}
+                <span class="text-base md:text-lg font-bold text-slate-900">${headingText}</span>
               </div>
               <span id="th-icon-${idx}" class="text-slate-500 font-bold text-lg">−</span>
             </button>
 
             <div id="th-body-${idx}" class="p-5 space-y-4 text-sm text-slate-800 leading-relaxed">
-              ${sec.note ? `<div class="bg-amber-50 border border-amber-200 text-amber-950 p-3.5 rounded-xl">${sec.note}</div>` : ""}
+              ${noteText ? `<div class="bg-amber-50 border border-amber-200 text-amber-950 p-3.5 rounded-xl">${noteText}</div>` : ""}
 
-              ${Array.isArray(sec.content) ? `
+              ${lines.length ? `
                 <ul class="list-disc list-inside space-y-2">
-                  ${sec.content.map(line => `<li>${line}</li>`).join("")}
+                  ${lines.map(line => `<li>${cleanText(line)}</li>`).join("")}
                 </ul>
               ` : ""}
 
               ${Array.isArray(sec.civilizations) ? `
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  ${sec.civilizations.map(c => `
-                    <div class="border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-1.5">
-                      <h3 class="font-bold text-blue-800 text-base">${c.name}</h3>
-                      <p><strong>অবস্থান ও উৎস:</strong> ${c.location}</p>
-                      <p><strong>সময়কাল:</strong> ${c.period}</p>
-                      <p><strong>প্রধান অবদানসমূহ:</strong> ${c.contributions}</p>
-                      <p class="text-slate-600"><strong>বিশেষ তথ্য ও নোট:</strong> ${c.extra}</p>
-                    </div>
-                  `).join("")}
+                  ${sec.civilizations.map(c => {
+                    const loc = cleanText(c.location || c.origin || "");
+                    const per = cleanText(c.period || "");
+                    const contrib = cleanText(c.contributions || "");
+                    const extraInfo = cleanText(c.extra || c.specialNotes || "");
+                    return `
+                      <div class="border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-1.5">
+                        <h3 class="font-bold text-blue-800 text-base">${cleanText(c.name)}</h3>
+                        ${loc ? `<p><strong>অবস্থান ও উৎস:</strong> ${loc}</p>` : ""}
+                        ${per ? `<p><strong>সময়কাল:</strong> ${per}</p>` : ""}
+                        ${contrib ? `<p><strong>প্রধান অবদানসমূহ:</strong> ${contrib}</p>` : ""}
+                        ${extraInfo ? `<p class="text-slate-600"><strong>বিশেষ তথ্য ও নোট:</strong> ${extraInfo}</p>` : ""}
+                      </div>
+                    `;
+                  }).join("")}
                 </div>
               ` : ""}
 
               ${Array.isArray(sec.philosophers) ? `
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  ${sec.philosophers.map(p => `
-                    <div class="border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-2">
-                      <h3 class="font-bold text-blue-800 text-base">${p.name}</h3>
-                      <p class="text-xs bg-white border border-slate-200 p-2.5 rounded-lg text-slate-700">${p.meta}</p>
-                      <ul class="list-disc list-inside space-y-1 text-xs md:text-sm">
-                        ${(p.points || []).map(pt => `<li>${pt}</li>`).join("")}
-                      </ul>
-                    </div>
-                  `).join("")}
+                  ${sec.philosophers.map(p => {
+                    const metaInfo = cleanText(p.meta || p.title || "");
+                    const pts = Array.isArray(p.points)
+                      ? p.points
+                      : [
+                          ...(Array.isArray(p.books) && p.books.length ? ["গ্রন্থ: " + p.books.join(", ")] : []),
+                          ...(Array.isArray(p.thoughts) ? p.thoughts : []),
+                          ...(Array.isArray(p.famousQuotes) ? p.famousQuotes : [])
+                        ];
+                    return `
+                      <div class="border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-2">
+                        <h3 class="font-bold text-blue-800 text-base">${cleanText(p.name)}</h3>
+                        ${metaInfo ? `<p class="text-xs bg-white border border-slate-200 p-2.5 rounded-lg text-slate-700">${metaInfo}</p>` : ""}
+                        ${pts.length ? `
+                          <ul class="list-disc list-inside space-y-1 text-xs md:text-sm">
+                            ${pts.map(pt => `<li>${cleanText(pt)}</li>`).join("")}
+                          </ul>
+                        ` : ""}
+                      </div>
+                    `;
+                  }).join("")}
                 </div>
               ` : ""}
             </div>
