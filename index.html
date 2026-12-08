@@ -423,6 +423,32 @@
                 </ul>
               ` : ""}
 
+              ${Array.isArray(sec.tables) && sec.tables.length ? `
+                <div class="space-y-5 pt-2">
+                  ${sec.tables.map(tbl => `
+                    <div class="border border-slate-200 rounded-xl overflow-hidden bg-white shadow-sm">
+                      ${tbl.title ? `<div class="bg-blue-50 border-b border-blue-100 px-4 py-2.5 text-sm font-bold text-blue-900">${cleanText(tbl.title)}</div>` : ""}
+                      <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs md:text-sm">
+                          <thead>
+                            <tr class="bg-slate-100 text-slate-800 border-b border-slate-200">
+                              ${(tbl.headers || []).map(h => `<th class="px-3.5 py-2.5 font-bold whitespace-nowrap">${cleanText(h)}</th>`).join("")}
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-slate-100">
+                            ${(tbl.rows || []).map((row, rIdx) => `
+                              <tr class="${rIdx % 2 === 1 ? 'bg-slate-50/70' : 'bg-white'} hover:bg-blue-50/40 transition">
+                                ${row.map(cell => `<td class="px-3.5 py-2.5 text-slate-800 align-top leading-relaxed">${cleanText(cell)}</td>`).join("")}
+                              </tr>
+                            `).join("")}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>
+              ` : ""}
+
               ${Array.isArray(sec.civilizations) ? `
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                   ${sec.civilizations.map(c => {
