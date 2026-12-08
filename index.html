@@ -25,7 +25,7 @@
         </div>
         <div>
           <h1 class="text-lg md:text-xl font-bold text-slate-900 leading-tight">Basic View — আন্তর্জাতিক বিষয়াবলি</h1>
-          <p id="headerSubtitle" class="text-xs text-slate-600 font-medium">নাঈম হোসেন • পার্ট ০১ – ০৫ (পৃষ্ঠা ১–১৪৩)</p>
+          <p id="headerSubtitle" class="text-xs text-slate-600 font-medium">নাঈম হোসেন • পার্ট ০১ – ০৬ (পৃষ্ঠা ১–১৯৪)</p>
         </div>
       </div>
 
@@ -208,6 +208,7 @@
   <script src="basic_view_part03_world_wars.js"></script>
   <script src="basic_view_part04_regional_system.js"></script>
   <script src="basic_view_part05_world_asia_africa.js"></script>
+  <script src="basic_view_part06_europe_america_special.js"></script>
 
   <script>
     const STORAGE_KEY = "basic_view_all_parts_state_v2";
@@ -303,6 +304,17 @@
           types: (p5.metadata && p5.metadata.types) ? p5.metadata.types : [],
           theory: (p5.theory || []).map(t => ({ ...t, partId: "part5" })),
           mcqs: p5Mcqs
+        });
+      }
+      if (window.BASIC_VIEW_DATA_PART_6) {
+        const p6 = window.BASIC_VIEW_DATA_PART_6;
+        const p6Mcqs = (p6.questions || []).map(q => ({ ...q, partId: "part6" }));
+        loadedParts.push({
+          id: "part6",
+          shortLabel: "পার্ট ০৬ (পৃষ্ঠা ১৪৫–১৯৪)",
+          types: (p6.metadata && p6.metadata.types) ? p6.metadata.types : [],
+          theory: (p6.theory || []).map(t => ({ ...t, partId: "part6" })),
+          mcqs: p6Mcqs
         });
       }
     }
