@@ -1,116 +1,374 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MAHMUD SUST EEE — আন্তর্জাতিক বিষয়াবলি (ইন্টারেক্টিভ স্টাডি ও এক্সাম পোর্টাল)</title>
+  <title>MAHMUD SUST EEE — BCS আন্তর্জাতিক বিষয়াবলি ও দৈনিক পত্রিকা পোর্টাল</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Hind Siliguri', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: 'Hind Siliguri', sans-serif; }
+    body { font-family: 'Hind Siliguri', sans-serif; transition: background-color 0.25s ease, color 0.25s ease; }
     .bn-num { font-family: 'Noto Sans Bengali', sans-serif; }
-    .tab-active { border-bottom: 3px solid #1d4ed8; color: #1d4ed8; font-weight: 700; }
+    .tab-active { border-bottom: 3px solid #2563eb; color: #2563eb; font-weight: 700; }
+    .dark .tab-active { border-bottom-color: #60a5fa; color: #60a5fa; }
+    html.font-sm { font-size: 14px; }
+    html.font-md { font-size: 16px; }
+    html.font-lg { font-size: 18px; }
+    @keyframes pulseUrgent { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+    .timer-urgent { animation: pulseUrgent 1s infinite; }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col">
+<body class="bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
 
-  <!-- Top Header -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+  <!-- Top Sticky Header -->
+  <header class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 sticky top-0 z-40 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-xl bg-blue-700 text-white font-bold text-xl flex items-center justify-center shadow">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-700 to-indigo-600 text-white font-bold text-xl flex items-center justify-center shadow-md">
           M
         </div>
         <div>
-          <h1 class="text-lg md:text-xl font-bold text-slate-900 leading-tight">MAHMUD SUST EEE — আন্তর্জাতিক বিষয়াবলি</h1>
-          <p id="headerSubtitle" class="text-xs text-slate-600 font-medium">Created by Mahmud (SUST EEE)</p>
+          <h1 class="text-lg md:text-xl font-bold text-slate-900 dark:text-white leading-tight">MAHMUD SUST EEE — BCS স্টাডি পোর্টাল</h1>
+          <p id="headerSubtitle" class="text-xs text-slate-600 dark:text-slate-400 font-medium">Basic View (পার্ট ০১–০৮) • দৈনিক পত্রিকা (৭ ডিসেম্বর ২০২৬)</p>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm font-semibold">
-        <div class="bg-blue-50 text-blue-800 border border-blue-200 px-3 py-1.5 rounded-lg">
-          সঠিক: <span id="statCorrect">0</span> | ভুল: <span id="statWrong">0</span>
+      <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold">
+        <div class="bg-blue-50 dark:bg-blue-950/60 text-blue-800 dark:text-blue-200 border border-blue-200 dark:border-blue-800 px-3 py-1.5 rounded-lg">
+          সঠিক: <span id="statCorrect">0</span> | ভুল: <span id="statWrong">0</span> | নির্ভুলতা: <span id="statAccuracy">0%</span>
         </div>
-        <div class="bg-slate-100 text-slate-800 border border-slate-200 px-3 py-1.5 rounded-lg">
+        <div class="hidden sm:block bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 px-3 py-1.5 rounded-lg">
           অগ্রগতি: <span id="statAttempted">0</span>/<span id="statTotal">0</span>
         </div>
-        <button onclick="resetAllProgress()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-3 py-1.5 rounded-lg transition">
+
+        <!-- Font Size Adjuster -->
+        <div class="flex items-center bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden">
+          <button onclick="setFontSize('sm')" title="ছোট ফন্ট" class="px-2 py-1.5 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold">A-</button>
+          <button onclick="setFontSize('md')" title="স্বাভাবিক ফন্ট" class="px-2 py-1.5 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold border-x border-slate-200 dark:border-slate-700">A</button>
+          <button onclick="setFontSize('lg')" title="বড় ফন্ট" class="px-2 py-1.5 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold">A+</button>
+        </div>
+
+        <!-- Dark Mode Toggle -->
+        <button id="darkModeBtn" onclick="toggleDarkMode()" title="ডার্ক / লাইট মোড" class="px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-amber-400 text-white dark:text-slate-950 font-bold shadow-sm transition hover:opacity-90">
+          🌙 ডার্ক
+        </button>
+
+        <button onclick="resetAllProgress()" class="bg-rose-50 dark:bg-rose-950/60 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 px-3 py-1.5 rounded-lg transition">
           রিসেট
         </button>
       </div>
     </div>
 
     <!-- Progress Bar -->
-    <div class="w-full bg-slate-200 h-1.5">
-      <div id="progressBarFill" class="bg-blue-700 h-1.5 transition-all duration-300" style="width: 0%;"></div>
+    <div class="w-full bg-slate-200 dark:bg-slate-800 h-1.5">
+      <div id="progressBarFill" class="bg-gradient-to-r from-blue-600 to-indigo-500 h-1.5 transition-all duration-300" style="width: 0%;"></div>
     </div>
 
-    <!-- Tabs & Part Switcher -->
+    <!-- Main Navigation Tabs & Part Switcher -->
     <div class="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex gap-6 text-sm font-semibold overflow-x-auto">
-        <button id="tab-theory" onclick="switchTab('theory')" class="py-3 px-1 text-slate-600 hover:text-blue-700 tab-active whitespace-nowrap">
+      <div class="flex gap-5 text-sm font-semibold overflow-x-auto">
+        <button id="tab-newspaper" onclick="switchTab('newspaper')" class="py-3 px-1 text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 tab-active whitespace-nowrap">
+          📰 দৈনিক পত্রিকা (BCS)
+        </button>
+        <button id="tab-theory" onclick="switchTab('theory')" class="py-3 px-1 text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 whitespace-nowrap">
           📖 পূর্ণাঙ্গ থিওরি ও চার্ট
         </button>
-        <button id="tab-practice" onclick="switchTab('practice')" class="py-3 px-1 text-slate-600 hover:text-blue-700 whitespace-nowrap">
+        <button id="tab-practice" onclick="switchTab('practice')" class="py-3 px-1 text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 whitespace-nowrap">
           ✍️ টাইপ ভিত্তিক MCQ প্র্যাকটিস
         </button>
-        <button id="tab-exam" onclick="switchTab('exam')" class="py-3 px-1 text-slate-600 hover:text-blue-700 whitespace-nowrap">
+        <button id="tab-exam" onclick="switchTab('exam')" class="py-3 px-1 text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 whitespace-nowrap">
           ⏱️ লাইভ মক টেস্ট ও রিভিউ
         </button>
       </div>
 
-      <div id="partSwitcherWrap" class="flex items-center gap-1.5 py-2 text-xs font-bold"></div>
+      <div id="partSwitcherWrap" class="hidden flex flex-wrap items-center gap-1.5 py-2 text-xs font-bold"></div>
     </div>
   </header>
 
   <main class="max-w-7xl mx-auto px-4 py-6 flex-grow w-full space-y-6">
 
     <!-- Missing Data File Banner -->
-    <div id="missingDataBanner" class="hidden bg-rose-50 border border-rose-300 text-rose-900 p-4 rounded-xl text-sm">
-      <strong>ডেটা ফাইল পাওয়া যায়নি:</strong> <code>basic_view_part01_civilization.js</code> অথবা <code>basic_view_part02_revolutions.js</code> ফাইলগুলো <code>index.html</code>-এর একই ফোল্ডারে বা GitHub Repository-এর রুট ডিরেক্টরিতে রাখুন।
+    <div id="missingDataBanner" class="hidden bg-rose-50 dark:bg-rose-950/60 border border-rose-300 dark:border-rose-800 text-rose-900 dark:text-rose-200 p-4 rounded-xl text-sm">
+      <strong>ডেটা ফাইল পাওয়া যায়নি:</strong> <code>basic_view_part01_civilization.js</code> থেকে <code>part08</code> অথবা <code>newspaper_bcs_07_12_2026.js</code> ফাইলগুলো <code>index.html</code>-এর একই ফোল্ডারে রাখুন।
     </div>
 
-    <!-- ================= TAB 1: THEORY ================= -->
-    <section id="view-theory" class="space-y-4">
-      <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-2">
+    <!-- ================= TAB 0: DAILY NEWSPAPER (BCS) ================= -->
+    <section id="view-newspaper" class="space-y-5">
+
+      <!-- Step 1: Date & Newspaper Selector Card -->
+      <div class="bg-gradient-to-br from-blue-700 via-indigo-700 to-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-lg space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full mb-2">
+              BCS Standard • ক্রাইম, দুর্ঘটনা, বিনোদন ও বিজ্ঞাপনমুক্ত
+            </span>
+            <h2 class="text-xl sm:text-2xl font-bold">দৈনিক সংবাদপত্র বিশ্লেষণ ও ৫০ নম্বরের লাইভ যাচাই</h2>
+            <p class="text-xs sm:text-sm text-blue-100 mt-1">
+              তারিখে ক্লিক করে পত্রিকা নির্বাচন করুন → আজকের ঘটনার Overview পড়ুন → ৩০ মিনিটে ৫০টি MCQ ও ২০টি লিখিত প্রশ্নোত্তর অনুশীলন করুন।
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs font-bold">
+            <div class="bg-white/15 backdrop-blur px-3.5 py-2 rounded-xl text-center">
+              <div class="text-lg leading-none" id="npTotalMcqBadge">50</div>
+              <div class="text-[11px] text-blue-100 mt-1">BCS MCQ</div>
+            </div>
+            <div class="bg-white/15 backdrop-blur px-3.5 py-2 rounded-xl text-center">
+              <div class="text-lg leading-none" id="npTotalQaBadge">20</div>
+              <div class="text-[11px] text-blue-100 mt-1">প্রশ্নোত্তর</div>
+            </div>
+            <div class="bg-emerald-500/25 border border-emerald-300/40 backdrop-blur px-3.5 py-2 rounded-xl text-center">
+              <div class="text-lg leading-none">৩০ মি.</div>
+              <div class="text-[11px] text-emerald-100 mt-1">লাইভ টাইমার</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 1: Clickable Date Selector -->
+        <div class="pt-2 border-t border-white/15 space-y-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold text-blue-100">১. তারিখ নির্বাচন করুন:</span>
+            <div id="npDateButtons" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Step 2: Newspaper Selector (Revealed on Date Click) -->
+          <div id="npPaperSelectorRow" class="flex flex-wrap items-center gap-2 pt-1">
+            <span class="text-xs font-bold text-blue-100">২. পত্রিকা সিলেক্ট করুন:</span>
+            <div id="npPaperButtons" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-Navigation inside Newspaper Section -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-2 shadow-sm flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-2 text-xs sm:text-sm font-bold">
+          <button id="npSub-overview" onclick="switchNpSubTab('overview')" class="px-4 py-2 rounded-xl bg-blue-700 text-white shadow-sm transition">
+            📌 আজকের ঘটনার Overview
+          </button>
+          <button id="npSub-mcq" onclick="switchNpSubTab('mcq')" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+            ✅ ৫০টি MCQ প্র্যাকটিস ও ৩০ মি. পরীক্ষা
+          </button>
+          <button id="npSub-qa" onclick="switchNpSubTab('qa')" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+            💡 ২০টি প্রশ্নোত্তর ও ফ্ল্যাশকার্ড
+          </button>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="npCategoryFilterWrap" class="flex flex-wrap gap-1.5 text-xs font-bold"></div>
+      </div>
+
+      <!-- SUB-VIEW 1: OVERVIEW -->
+      <div id="npView-overview" class="space-y-4">
+        <div id="npOverviewGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- SUB-VIEW 2: 50 MCQs (Practice + 30-Min Live Exam) -->
+      <div id="npView-mcq" class="hidden space-y-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold">
+            <button id="npMcqMode-practice" onclick="setNpMcqMode('practice')" class="px-3.5 py-2 rounded-xl bg-blue-700 text-white shadow-sm">
+              ✍️ ইন্টারেক্টিভ প্র্যাকটিস মোড
+            </button>
+            <button id="npMcqMode-exam" onclick="setNpMcqMode('exam')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm">
+              ⏱️ ৩০ মিনিট লাইভ MCQ যাচাই
+            </button>
+          </div>
+
+          <div id="npPracticeControls" class="flex flex-wrap items-center gap-2 text-xs font-bold">
+            <input
+              type="text"
+              id="npMcqSearch"
+              oninput="renderNpMcqs()"
+              placeholder="প্রশ্ন বা ব্যাখ্যা খুঁজুন..."
+              class="border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-xl px-3 py-1.5 text-xs sm:text-sm w-48 sm:w-64 focus:outline-none focus:ring-2 focus:ring-blue-600"
+            />
+            <button id="npSubFilter-all" onclick="setNpMcqSubFilter('all')" class="px-2.5 py-1.5 rounded-lg bg-slate-900 dark:bg-blue-600 text-white">সব</button>
+            <button id="npSubFilter-wrong" onclick="setNpMcqSubFilter('wrong')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">ভুল (<span id="npWrongCount">0</span>)</button>
+            <button id="npSubFilter-bookmark" onclick="setNpMcqSubFilter('bookmark')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">★ (<span id="npBmkCount">0</span>)</button>
+          </div>
+        </div>
+
+        <!-- Practice List -->
+        <div id="npMcqPracticeWrap" class="space-y-4"></div>
+
+        <!-- 30-Minute Dedicated Newspaper Exam Wrap -->
+        <div id="npMcqExamWrap" class="hidden space-y-4">
+          <div id="npExamIntroCard" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 max-w-2xl mx-auto text-center space-y-4 shadow-sm">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 flex items-center justify-center text-2xl font-bold">
+              ⏱️
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">৩০ মিনিটের লাইভ BCS পত্রিকা মডেল টেস্ট</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">
+              নির্বাচিত পত্রিকার সব প্রশ্ন (<strong id="npExamEligibleCount">50</strong>টি MCQ) নিয়ে ৩০ মিনিটের পূর্ণাঙ্গ পরীক্ষা। সঠিক উত্তরে <strong>+১.০০</strong> এবং ভুল উত্তরে <strong>-০.২৫</strong> নেগেটিভ মার্কিং প্রযোজ্য।
+            </p>
+            <div class="flex flex-wrap justify-center gap-3 pt-2">
+              <button onclick="startNpTimedExam(false)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-2.5 rounded-xl shadow transition">
+                সিরিয়াল অনুযায়ী শুরু করুন (৩০ মি.)
+              </button>
+              <button onclick="startNpTimedExam(true)" class="bg-blue-700 hover:bg-blue-800 text-white font-bold px-6 py-2.5 rounded-xl shadow transition">
+                এলোমেলো (Shuffle) করে শুরু করুন
+              </button>
+            </div>
+          </div>
+
+          <!-- Active 30-Min Exam Panel -->
+          <div id="npExamRunningPanel" class="hidden space-y-4">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-md sticky top-20 z-30 flex flex-wrap items-center justify-between gap-3">
+              <div class="text-sm font-bold">
+                উত্তর দিয়েছেন: <span id="npExamAnsweredLabel" class="text-blue-700 dark:text-blue-400">0/50</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <div id="npExamTimerBox" class="bg-rose-50 dark:bg-rose-950 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 px-4 py-1.5 rounded-xl font-bold text-lg tracking-wider">
+                  30:00
+                </div>
+                <button id="npPauseBtn" onclick="toggleNpExamPause()" class="bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 border border-amber-300 dark:border-amber-700 px-3 py-1.5 rounded-xl text-xs font-bold">
+                  ⏸ বিরতি
+                </button>
+              </div>
+              <button onclick="submitNpExam()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow">
+                ✓ পরীক্ষা জমা দিন
+              </button>
+            </div>
+
+            <div id="npExamPalette" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 shadow-sm flex flex-wrap gap-1.5"></div>
+            <div id="npExamQuestionsList" class="space-y-4"></div>
+          </div>
+
+          <!-- Exam Result Panel -->
+          <div id="npExamResultPanel" class="hidden space-y-5">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 max-w-3xl mx-auto text-center space-y-4 shadow-sm">
+              <h3 class="text-2xl font-bold text-slate-900 dark:text-white">মডেল টেস্টের ফলাফল</h3>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                <div class="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-3 rounded-xl">
+                  <div class="text-xs text-slate-500 dark:text-slate-400 font-bold">মোট প্রশ্ন</div>
+                  <div id="npResTotal" class="text-xl font-bold">0</div>
+                </div>
+                <div class="bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 p-3 rounded-xl">
+                  <div class="text-xs text-emerald-700 dark:text-emerald-300 font-bold">সঠিক</div>
+                  <div id="npResCorrect" class="text-xl font-bold text-emerald-700 dark:text-emerald-300">0</div>
+                </div>
+                <div class="bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 p-3 rounded-xl">
+                  <div class="text-xs text-rose-700 dark:text-rose-300 font-bold">ভুল</div>
+                  <div id="npResWrong" class="text-xl font-bold text-rose-700 dark:text-rose-300">0</div>
+                </div>
+                <div class="bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 p-3 rounded-xl">
+                  <div class="text-xs text-amber-700 dark:text-amber-300 font-bold">উত্তরহীন</div>
+                  <div id="npResSkipped" class="text-xl font-bold text-amber-700 dark:text-amber-300">0</div>
+                </div>
+                <div class="bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 p-3 rounded-xl col-span-2 sm:col-span-1">
+                  <div class="text-xs text-blue-700 dark:text-blue-300 font-bold">প্রাপ্ত স্কোর</div>
+                  <div id="npResScore" class="text-xl font-bold text-blue-700 dark:text-blue-300">0.00</div>
+                </div>
+              </div>
+              <div class="flex flex-wrap justify-center gap-3 pt-2">
+                <button onclick="resetNpExamToIntro()" class="bg-blue-700 hover:bg-blue-800 text-white font-bold px-5 py-2 rounded-xl text-sm">
+                  পুনরায় পরীক্ষা দিন
+                </button>
+                <button onclick="setNpMcqMode('practice')" class="bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 font-bold px-5 py-2 rounded-xl text-sm">
+                  প্র্যাকটিস মোডে ফিরুন
+                </button>
+              </div>
+            </div>
+            <div id="npExamReviewList" class="space-y-4"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW 3: 20 WRITTEN Q&A + FLASHCARDS -->
+      <div id="npView-qa" class="hidden space-y-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold">
+            <button id="npQaMode-list" onclick="setNpQaMode('list')" class="px-3.5 py-2 rounded-xl bg-blue-700 text-white">
+              📋 ক্লিক-এবল তালিকা মোড
+            </button>
+            <button id="npQaMode-flashcard" onclick="setNpQaMode('flashcard')" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white">
+              🃏 ইন্টারেক্টিভ ফ্ল্যাশকার্ড মোড
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+            <span class="bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 px-3 py-1.5 rounded-lg">
+              পড়েছেন: <span id="npQaMasteredCount">0</span>/<span id="npQaTotalCount">20</span>
+            </span>
+            <button onclick="toggleAllNpQa(true)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700">সব উত্তর দেখুন</button>
+            <button onclick="toggleAllNpQa(false)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700">সব লুকান</button>
+          </div>
+        </div>
+
+        <div id="npQaListWrap" class="space-y-3"></div>
+
+        <!-- Flashcard Container -->
+        <div id="npQaFlashcardWrap" class="hidden max-w-2xl mx-auto space-y-4">
+          <div onclick="flipFlashcard()" class="cursor-pointer bg-white dark:bg-slate-900 border-2 border-indigo-200 dark:border-indigo-800 rounded-3xl p-6 sm:p-8 shadow-lg min-h-[280px] flex flex-col justify-between transition hover:border-indigo-400">
+            <div class="flex items-center justify-between text-xs font-bold text-indigo-700 dark:text-indigo-300">
+              <span id="fcMetaBadge">কার্ড ১/২০</span>
+              <span id="fcSideLabel" class="bg-indigo-50 dark:bg-indigo-950 px-2.5 py-1 rounded-full">প্রশ্ন (উত্তর দেখতে ক্লিক করুন)</span>
+            </div>
+            <div id="fcContent" class="my-6 text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed"></div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 text-center">কার্ডের ওপর ক্লিক করে উল্টান ↻</div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2">
+            <button onclick="stepFlashcard(-1)" class="px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-bold hover:bg-slate-50 dark:hover:bg-slate-800">← পূর্ববর্তী</button>
+            <button id="fcMasterBtn" onclick="toggleCurrentFcMaster()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold">✓ পড়েছি হিসেবে চিহ্নিত করুন</button>
+            <button onclick="stepFlashcard(1)" class="px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-bold hover:bg-slate-50 dark:hover:bg-slate-800">পরবর্তী →</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ================= TAB 1: BASIC VIEW THEORY ================= -->
+    <section id="view-theory" class="hidden space-y-4">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-2">
         <input
           type="text"
           id="theorySearchInput"
           oninput="renderTheory()"
-          placeholder="থিওরি বা টপিক খুঁজুন (যেমন: রেনেসাঁ, সিন্ধু, ফরাসি, হংকং, ওয়েস্টফেলিয়া)..."
-          class="border border-slate-300 rounded-xl px-3.5 py-2 text-sm w-full md:w-96 focus:outline-none focus:ring-2 focus:ring-blue-600"
+          placeholder="থিওরি বা টপিক খুঁজুন (যেমন: রেনেসাঁ, সিন্ধু, ফরাসি, হরমুজ, NATO)..."
+          class="border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-xl px-3.5 py-2 text-sm w-full md:w-96 focus:outline-none focus:ring-2 focus:ring-blue-600"
         />
         <div class="flex gap-2 text-xs font-bold">
-          <button onclick="expandAllTheory(true)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700">সব খুলুন</button>
-          <button onclick="expandAllTheory(false)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700">সব বন্ধ করুন</button>
+          <button onclick="expandAllTheory(true)" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200">সব খুলুন</button>
+          <button onclick="expandAllTheory(false)" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200">সব বন্ধ করুন</button>
         </div>
       </div>
       <div id="theoryAccordionContainer" class="space-y-4"></div>
     </section>
 
-    <!-- ================= TAB 2: PRACTICE ================= -->
+    <!-- ================= TAB 2: BASIC VIEW PRACTICE ================= -->
     <section id="view-practice" class="hidden space-y-4">
-      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-3">
         <div class="space-y-2">
-          <span class="text-sm font-bold text-slate-800 block">টাইপ / অধ্যায় নির্বাচন করুন:</span>
+          <span class="text-sm font-bold text-slate-800 dark:text-slate-200 block">টাইপ / অধ্যায় নির্বাচন করুন:</span>
           <div id="typeFilterButtons" class="flex flex-wrap gap-2"></div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
           <input
             type="text"
             id="searchInput"
             oninput="renderPractice()"
             placeholder="প্রশ্ন, অপশন, পরীক্ষার নাম বা ব্যাখ্যার যেকোনো শব্দ দিয়ে খুঁজুন..."
-            class="border border-slate-300 rounded-xl px-3.5 py-2 text-sm w-full md:w-96 focus:outline-none focus:ring-2 focus:ring-blue-600"
+            class="border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-xl px-3.5 py-2 text-sm w-full md:w-96 focus:outline-none focus:ring-2 focus:ring-blue-600"
           />
 
           <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
-            <button id="subFilter-all" onclick="setSubFilter('all')" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white">সবগুলো</button>
-            <button id="subFilter-wrong" onclick="setSubFilter('wrong')" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-rose-50 hover:text-rose-700">ভুল করা প্রশ্ন (<span id="countWrongBtn">0</span>)</button>
-            <button id="subFilter-bookmark" onclick="setSubFilter('bookmark')" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-amber-50 hover:text-amber-700">বুকমার্ক ★ (<span id="countBookmarkBtn">0</span>)</button>
+            <button id="subFilter-all" onclick="setSubFilter('all')" class="px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-blue-600 text-white">সবগুলো</button>
+            <button id="subFilter-wrong" onclick="setSubFilter('wrong')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-rose-50 dark:hover:bg-rose-950/60 hover:text-rose-700">ভুল করা প্রশ্ন (<span id="countWrongBtn">0</span>)</button>
+            <button id="subFilter-bookmark" onclick="setSubFilter('bookmark')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-amber-950/60 hover:text-amber-700">বুকমার্ক ★ (<span id="countBookmarkBtn">0</span>)</button>
           </div>
         </div>
       </div>
@@ -118,18 +376,18 @@
       <div id="practiceList" class="space-y-4"></div>
     </section>
 
-    <!-- ================= TAB 3: EXAM ================= -->
+    <!-- ================= TAB 3: BASIC VIEW EXAM ================= -->
     <section id="view-exam" class="hidden space-y-6">
-      <div id="examSetupBox" class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm max-w-2xl mx-auto space-y-4">
-        <h2 class="text-xl font-bold text-slate-900">লাইভ মক টেস্ট সেটআপ</h2>
-        <p class="text-sm text-slate-600">
+      <div id="examSetupBox" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm max-w-2xl mx-auto space-y-4">
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white">লাইভ মক টেস্ট সেটআপ</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400">
           সঠিক উত্তরে <strong>+১.০০</strong> নম্বর এবং ভুল উত্তরে <strong>-০.২৫</strong> নেগেটিভ মার্কিং প্রযোজ্য। পরীক্ষা শেষে প্রতিটি প্রশ্নের সঠিক উত্তর, আপনার উত্তর ও পূর্ণাঙ্গ ব্যাখ্যা দেখতে পারবেন।
         </p>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">প্রশ্নের সংখ্যা</label>
-            <select id="examQCount" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold">
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">প্রশ্নের সংখ্যা</label>
+            <select id="examQCount" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-xl px-3 py-2 text-sm font-semibold">
               <option value="15">১৫টি প্রশ্ন (৯ মিনিট)</option>
               <option value="25" selected>২৫টি প্রশ্ন (১৫ মিনিট)</option>
               <option value="50">৫০টি প্রশ্ন (৩০ মিনিট)</option>
@@ -137,8 +395,8 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">প্রশ্নের উৎস / টাইপ</label>
-            <select id="examSourceType" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold"></select>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">প্রশ্নের উৎস / টাইপ</label>
+            <select id="examSourceType" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-xl px-3 py-2 text-sm font-semibold"></select>
           </div>
         </div>
 
@@ -149,11 +407,11 @@
 
       <!-- Active Exam -->
       <div id="examActiveBox" class="hidden space-y-4">
-        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm sticky top-20 z-30 flex flex-wrap items-center justify-between gap-3">
-          <div class="text-sm font-bold text-slate-800">
-            উত্তর দিয়েছেন: <span id="examAnsweredTracker" class="text-blue-700">0/0</span>
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm sticky top-20 z-30 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-sm font-bold text-slate-800 dark:text-slate-200">
+            উত্তর দিয়েছেন: <span id="examAnsweredTracker" class="text-blue-700 dark:text-blue-400">0/0</span>
           </div>
-          <div id="examCountdown" class="bg-rose-50 text-rose-700 border border-rose-200 px-3.5 py-1 rounded-lg font-bold text-base">
+          <div id="examCountdown" class="bg-rose-50 dark:bg-rose-950 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 px-3.5 py-1 rounded-lg font-bold text-base">
             15:00
           </div>
           <button onclick="finishExam()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl">
@@ -161,30 +419,30 @@
           </button>
         </div>
 
-        <div id="examPalette" class="bg-white border border-slate-200 rounded-2xl p-3 shadow-sm flex flex-wrap gap-1.5"></div>
+        <div id="examPalette" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 shadow-sm flex flex-wrap gap-1.5"></div>
         <div id="examQuestionsWrap" class="space-y-4"></div>
       </div>
 
       <!-- Exam Result & Review -->
       <div id="examResultBox" class="hidden space-y-6">
-        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm max-w-3xl mx-auto text-center space-y-4">
-          <h2 class="text-2xl font-bold text-slate-900">পরীক্ষার ফলাফল</h2>
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm max-w-3xl mx-auto text-center space-y-4">
+          <h2 class="text-2xl font-bold text-slate-900 dark:text-white">পরীক্ষার ফলাফল</h2>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div class="bg-slate-50 border border-slate-200 p-3 rounded-xl">
-              <div class="text-xs text-slate-500 font-bold">মোট প্রশ্ন</div>
-              <div id="sumTotal" class="text-xl font-bold text-slate-900">0</div>
+            <div class="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-3 rounded-xl">
+              <div class="text-xs text-slate-500 dark:text-slate-400 font-bold">মোট প্রশ্ন</div>
+              <div id="sumTotal" class="text-xl font-bold text-slate-900 dark:text-white">0</div>
             </div>
-            <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-xl">
-              <div class="text-xs text-emerald-700 font-bold">সঠিক উত্তর</div>
-              <div id="sumCorrect" class="text-xl font-bold text-emerald-700">0</div>
+            <div class="bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 p-3 rounded-xl">
+              <div class="text-xs text-emerald-700 dark:text-emerald-300 font-bold">সঠিক উত্তর</div>
+              <div id="sumCorrect" class="text-xl font-bold text-emerald-700 dark:text-emerald-300">0</div>
             </div>
-            <div class="bg-rose-50 border border-rose-200 p-3 rounded-xl">
-              <div class="text-xs text-rose-700 font-bold">ভুল উত্তর</div>
-              <div id="sumWrong" class="text-xl font-bold text-rose-700">0</div>
+            <div class="bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 p-3 rounded-xl">
+              <div class="text-xs text-rose-700 dark:text-rose-300 font-bold">ভুল উত্তর</div>
+              <div id="sumWrong" class="text-xl font-bold text-rose-700 dark:text-rose-300">0</div>
             </div>
-            <div class="bg-blue-50 border border-blue-200 p-3 rounded-xl">
-              <div class="text-xs text-blue-700 font-bold">প্রাপ্ত স্কোর</div>
-              <div id="sumScore" class="text-xl font-bold text-blue-700">0.00</div>
+            <div class="bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 p-3 rounded-xl">
+              <div class="text-xs text-blue-700 dark:text-blue-300 font-bold">প্রাপ্ত স্কোর</div>
+              <div id="sumScore" class="text-xl font-bold text-blue-700 dark:text-blue-300">0.00</div>
             </div>
           </div>
           <button onclick="backToExamSetup()" class="bg-blue-700 hover:bg-blue-800 text-white font-bold px-6 py-2.5 rounded-xl text-sm">
@@ -198,8 +456,13 @@
 
   </main>
 
-  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
-    MAHMUD SUST EEE • Created by Mahmud • Interactive Study & Exam Portal
+  <!-- Back to Top Button -->
+  <button id="backToTopBtn" onclick="window.scrollTo({top:0, behavior:'smooth'})" class="hidden fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-blue-700 hover:bg-blue-800 text-white shadow-lg flex items-center justify-center text-lg font-bold transition">
+    ↑
+  </button>
+
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    MAHMUD SUST EEE • Interactive BCS Study, Basic View & Daily Newspaper Portal
   </footer>
 
   <!-- ডেটা ফাইলসমূহ (একই ফোল্ডারে রাখুন) -->
@@ -211,15 +474,33 @@
   <script src="basic_view_part06_europe_america_special.js?v=5"></script>
   <script src="basic_view_part07_capitals_ideologies_geopolitics.js?v=1"></script>
   <script src="basic_view_part08_geopolitics_security_diplomacy.js?v=1"></script>
+  <script src="newspaper_bcs_07_12_2026.js?v=1"></script>
 
   <script>
-    const STORAGE_KEY = "basic_view_all_parts_state_v2";
+    const STORAGE_KEY = "basic_view_all_parts_state_v3";
+    const THEME_KEY = "mahmud_portal_theme_v1";
+    const FONT_KEY = "mahmud_portal_font_v1";
+
     let loadedParts = [];
+    let activeMainTab = "newspaper";
     let activePart = "all";
     let activeTypeFilter = "all";
     let activeSubFilter = "all";
-    let state = { answers: {}, bookmarks: [] };
+    let state = { answers: {}, bookmarks: [], qaMastered: [] };
     let examSession = { active: false, timer: null, secondsLeft: 0, items: [], chosen: {} };
+
+    // Newspaper Module State
+    let npDates = [];
+    let npActiveDate = "";
+    let npSelectedPaper = "all";
+    let npSelectedCategory = "all";
+    let npSubTab = "overview";
+    let npMcqMode = "practice";
+    let npMcqSubFilter = "all";
+    let npQaMode = "list";
+    let npFcIndex = 0;
+    let npFcFlipped = false;
+    let npExam = { active: false, paused: false, timer: null, secondsLeft: 1800, items: [], chosen: {} };
 
     function formatBnDigits(str) {
       return String(str).replace(/([০-৯]+)/g, '<span class="bn-num">$1</span>');
@@ -231,20 +512,38 @@
       return formatBnDigits(cleaned);
     }
 
+    function applyTheme(theme) {
+      const isDark = theme === "dark";
+      document.documentElement.classList.toggle("dark", isDark);
+      const btn = document.getElementById("darkModeBtn");
+      if (btn) btn.innerText = isDark ? "☀️ লাইট" : "🌙 ডার্ক";
+      try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+    }
+
+    function toggleDarkMode() {
+      const isDark = document.documentElement.classList.contains("dark");
+      applyTheme(isDark ? "light" : "dark");
+    }
+
+    function setFontSize(sz) {
+      document.documentElement.classList.remove("font-sm", "font-md", "font-lg");
+      document.documentElement.classList.add("font-" + sz);
+      try { localStorage.setItem(FONT_KEY, sz); } catch (e) {}
+    }
+
     function loadState() {
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
         if (saved && typeof saved === "object") {
           state.answers = saved.answers || {};
           state.bookmarks = Array.isArray(saved.bookmarks) ? saved.bookmarks : [];
+          state.qaMastered = Array.isArray(saved.qaMastered) ? saved.qaMastered : [];
         }
       } catch (e) {}
     }
 
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
     function collectParts() {
@@ -253,8 +552,7 @@
         const p1 = window.BASIC_VIEW_DATA_PART_1;
         const p1Mcqs = [...(p1.bcsQuestions || []), ...(p1.pscQuestions || [])].map(q => ({ ...q, partId: "part1" }));
         loadedParts.push({
-          id: "part1",
-          shortLabel: "পার্ট ০১ (পৃষ্ঠা ১–২৩)",
+          id: "part1", shortLabel: "পার্ট ০১ (১–২৩)",
           types: [
             { id: "bcs_50_35", label: "৫০তম–৩৫তম বিসিএস" },
             { id: "bcs_34_10", label: "৩৪তম–১০তম বিসিএস" },
@@ -264,85 +562,537 @@
           mcqs: p1Mcqs
         });
       }
-      if (window.BASIC_VIEW_DATA_PART_2) {
-        const p2 = window.BASIC_VIEW_DATA_PART_2;
-        const p2Mcqs = (p2.questions || []).map(q => ({ ...q, partId: "part2" }));
-        loadedParts.push({
-          id: "part2",
-          shortLabel: "পার্ট ০২ (পৃষ্ঠা ২৪–৪৫)",
-          types: (p2.metadata && p2.metadata.types) ? p2.metadata.types : [],
-          theory: (p2.theory || []).map(t => ({ ...t, partId: "part2" })),
-          mcqs: p2Mcqs
-        });
-      }
-      if (window.BASIC_VIEW_DATA_PART_3) {
-        const p3 = window.BASIC_VIEW_DATA_PART_3;
-        const p3Mcqs = (p3.questions || []).map(q => ({ ...q, partId: "part3" }));
-        loadedParts.push({
-          id: "part3",
-          shortLabel: "পার্ট ০৩ (পৃষ্ঠা ৪৬–৭৬)",
-          types: (p3.metadata && p3.metadata.types) ? p3.metadata.types : [],
-          theory: (p3.theory || []).map(t => ({ ...t, partId: "part3" })),
-          mcqs: p3Mcqs
-        });
-      }
-      if (window.BASIC_VIEW_DATA_PART_4) {
-        const p4 = window.BASIC_VIEW_DATA_PART_4;
-        const p4Mcqs = (p4.questions || []).map(q => ({ ...q, partId: "part4" }));
-        loadedParts.push({
-          id: "part4",
-          shortLabel: "পার্ট ০৪ (পৃষ্ঠা ৭৭–৯৩)",
-          types: (p4.metadata && p4.metadata.types) ? p4.metadata.types : [],
-          theory: (p4.theory || []).map(t => ({ ...t, partId: "part4" })),
-          mcqs: p4Mcqs
-        });
-      }
-      if (window.BASIC_VIEW_DATA_PART_5) {
-        const p5 = window.BASIC_VIEW_DATA_PART_5;
-        const p5Mcqs = (p5.questions || []).map(q => ({ ...q, partId: "part5" }));
-        loadedParts.push({
-          id: "part5",
-          shortLabel: "পার্ট ০৫ (পৃষ্ঠা ৯৪–১৪৩)",
-          types: (p5.metadata && p5.metadata.types) ? p5.metadata.types : [],
-          theory: (p5.theory || []).map(t => ({ ...t, partId: "part5" })),
-          mcqs: p5Mcqs
-        });
-      }
-      if (window.BASIC_VIEW_DATA_PART_6) {
-        const p6 = window.BASIC_VIEW_DATA_PART_6;
-        const p6Mcqs = (p6.questions || []).map(q => ({ ...q, partId: "part6" }));
-        loadedParts.push({
-          id: "part6",
-          shortLabel: "পার্ট ০৬ (পৃষ্ঠা ১৪৫–১৯৪)",
-          types: (p6.metadata && p6.metadata.types) ? p6.metadata.types : [],
-          theory: (p6.theory || []).map(t => ({ ...t, partId: "part6" })),
-          mcqs: p6Mcqs
-        });
-      }
-      if (window.BASIC_VIEW_DATA_PART_7) {
-        const p7 = window.BASIC_VIEW_DATA_PART_7;
-        const p7Mcqs = (p7.questions || []).map(q => ({ ...q, partId: "part7" }));
-        loadedParts.push({
-          id: "part7",
-          shortLabel: "পার্ট ০৭ (পৃষ্ঠা ১৯৭–২৪৭)",
-          types: (p7.metadata && p7.metadata.types) ? p7.metadata.types : [],
-          theory: (p7.theory || []).map(t => ({ ...t, partId: "part7" })),
-          mcqs: p7Mcqs
-        });
-      }
-      if (window.BASIC_VIEW_DATA_PART_8) {
-        const p8 = window.BASIC_VIEW_DATA_PART_8;
-        const p8Mcqs = (p8.questions || []).map(q => ({ ...q, partId: "part8" }));
-        loadedParts.push({
-          id: "part8",
-          shortLabel: "পার্ট ০৮ (পৃষ্ঠা ২৪৮–৩০১)",
-          types: (p8.metadata && p8.metadata.types) ? p8.metadata.types : [],
-          theory: (p8.theory || []).map(t => ({ ...t, partId: "part8" })),
-          mcqs: p8Mcqs
-        });
+      const partConfigs = [
+        [window.BASIC_VIEW_DATA_PART_2, "part2", "পার্ট ০২ (২৪–৪৫)"],
+        [window.BASIC_VIEW_DATA_PART_3, "part3", "পার্ট ০৩ (৪৬–৭৬)"],
+        [window.BASIC_VIEW_DATA_PART_4, "part4", "পার্ট ০৪ (৭৭–৯৩)"],
+        [window.BASIC_VIEW_DATA_PART_5, "part5", "পার্ট ০৫ (৯৪–১৪৩)"],
+        [window.BASIC_VIEW_DATA_PART_6, "part6", "পার্ট ০৬ (১৪৫–১৯৪)"],
+        [window.BASIC_VIEW_DATA_PART_7, "part7", "পার্ট ০৭ (১৯৭–২৪৭)"],
+        [window.BASIC_VIEW_DATA_PART_8, "part8", "পার্ট ০৮ (২৪৮–৩০১)"]
+      ];
+      partConfigs.forEach(([obj, pid, lbl]) => {
+        if (obj) {
+          loadedParts.push({
+            id: pid, shortLabel: lbl,
+            types: (obj.metadata && obj.metadata.types) ? obj.metadata.types : [],
+            theory: (obj.theory || []).map(t => ({ ...t, partId: pid })),
+            mcqs: (obj.questions || []).map(q => ({ ...q, partId: pid }))
+          });
+        }
+      });
+    }
+
+    function initNewspaperData() {
+      const store = window.BCS_NEWSPAPER_DATA || {};
+      npDates = Object.keys(store).sort().reverse();
+      if (npDates.length) {
+        npActiveDate = npDates[0];
       }
     }
 
+    function getActiveNpObj() {
+      const store = window.BCS_NEWSPAPER_DATA || {};
+      return store[npActiveDate] || null;
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const savedTheme = localStorage.getItem(THEME_KEY) || "light";
+      applyTheme(savedTheme);
+      const savedFont = localStorage.getItem(FONT_KEY) || "md";
+      setFontSize(savedFont);
+
+      loadState();
+      collectParts();
+      initNewspaperData();
+
+      if (!loadedParts.length && !npDates.length) {
+        document.getElementById("missingDataBanner").classList.remove("hidden");
+        return;
+      }
+
+      renderPartSwitcher();
+      populateExamSourceDropdown();
+      renderTheory();
+      renderTypeButtons();
+      renderPractice();
+      renderNewspaperPortal();
+      updateStats();
+
+      window.addEventListener("scroll", () => {
+        const btn = document.getElementById("backToTopBtn");
+        if (btn) btn.classList.toggle("hidden", window.scrollY < 350);
+      });
+    });
+
+    function switchTab(tabName) {
+      activeMainTab = tabName;
+      ["newspaper", "theory", "practice", "exam"].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tabName);
+        document.getElementById(`tab-${t}`).classList.toggle("tab-active", t === tabName);
+      });
+      document.getElementById("partSwitcherWrap").classList.toggle("hidden", tabName === "newspaper");
+      updateStats();
+    }
+
+    // ================= NEWSPAPER PORTAL LOGIC =================
+    function renderNewspaperPortal() {
+      const obj = getActiveNpObj();
+      if (!obj) return;
+
+      document.getElementById("npTotalMcqBadge").innerText = (obj.mcqs || []).length;
+      document.getElementById("npTotalQaBadge").innerText = (obj.writtenQA || []).length;
+
+      // 1. Date buttons
+      const dateWrap = document.getElementById("npDateButtons");
+      dateWrap.innerHTML = npDates.map(dId => {
+        const item = window.BCS_NEWSPAPER_DATA[dId];
+        const active = dId === npActiveDate;
+        return `<button onclick="selectNpDate('${dId}')" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition ${
+          active ? "bg-white text-blue-800 shadow" : "bg-white/15 text-white hover:bg-white/25"
+        }">📅 ${item.dateBn} <span class="opacity-75 font-normal">(${item.banglaDate})</span></button>`;
+      }).join("");
+
+      // 2. Paper selector buttons
+      const paperWrap = document.getElementById("npPaperButtons");
+      const papers = [{ id: "all", name: "উভয় পত্রিকা (সমন্বিত)" }, ...(obj.papers || [])];
+      paperWrap.innerHTML = papers.map(p => {
+        const active = npSelectedPaper === p.id;
+        return `<button onclick="selectNpPaper('${p.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${
+          active ? "bg-amber-400 text-slate-950 shadow" : "bg-white/15 text-white hover:bg-white/25"
+        }">📰 ${p.name}</button>`;
+      }).join("");
+
+      // 3. Category filter pills
+      const catWrap = document.getElementById("npCategoryFilterWrap");
+      const cats = [{ id: "all", label: "সব বিভাগ" }, ...(obj.categories || [])];
+      catWrap.innerHTML = cats.map(c => {
+        const active = npSelectedCategory === c.id;
+        return `<button onclick="selectNpCategory('${c.id}')" class="px-2.5 py-1.5 rounded-lg transition ${
+          active ? "bg-slate-900 dark:bg-blue-600 text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
+        }">${c.label}</button>`;
+      }).join("");
+
+      renderNpOverview();
+      renderNpMcqs();
+      renderNpQAs();
+    }
+
+    function selectNpDate(dId) {
+      npActiveDate = dId;
+      npSelectedPaper = "all";
+      npSelectedCategory = "all";
+      const row = document.getElementById("npPaperSelectorRow");
+      if (row) row.classList.remove("hidden");
+      renderNewspaperPortal();
+    }
+
+    function selectNpPaper(pid) {
+      npSelectedPaper = pid;
+      renderNewspaperPortal();
+    }
+
+    function selectNpCategory(cid) {
+      npSelectedCategory = cid;
+      renderNewspaperPortal();
+    }
+
+    function switchNpSubTab(sub) {
+      npSubTab = sub;
+      ["overview", "mcq", "qa"].forEach(s => {
+        document.getElementById(`npView-${s}`).classList.toggle("hidden", s !== sub);
+        const btn = document.getElementById(`npSub-${s}`);
+        btn.className = s === sub
+          ? "px-4 py-2 rounded-xl bg-blue-700 text-white shadow-sm transition"
+          : "px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition";
+      });
+    }
+
+    function getPaperName(pid) {
+      if (pid === "prothom_alo") return "প্রথম আলো";
+      if (pid === "bonik_barta") return "বণিক বার্তা";
+      return pid;
+    }
+
+    function getCatLabel(cid) {
+      const obj = getActiveNpObj();
+      const found = (obj?.categories || []).find(c => c.id === cid);
+      return found ? found.label : cid;
+    }
+
+    function filterNpList(arr) {
+      return (arr || []).filter(item => {
+        const okPaper = npSelectedPaper === "all" || item.paper === npSelectedPaper;
+        const okCat = npSelectedCategory === "all" || item.category === npSelectedCategory;
+        return okPaper && okCat;
+      });
+    }
+
+    function renderNpOverview() {
+      const obj = getActiveNpObj();
+      const list = filterNpList(obj?.overviews || []);
+      const grid = document.getElementById("npOverviewGrid");
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 text-center text-sm text-slate-500">এই ফিল্টারে কোনো ওভারভিউ পাওয়া যায়নি।</div>`;
+        return;
+      }
+      grid.innerHTML = list.map(ov => `
+        <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+              <span class="px-2.5 py-0.5 rounded-full ${ov.paper === 'prothom_alo' ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800' : 'bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800'}">
+                📰 ${getPaperName(ov.paper)}
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+                ${getCatLabel(ov.category)}
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white leading-snug">${cleanText(ov.title)}</h3>
+            <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${cleanText(ov.summary)}</p>
+          </div>
+          ${Array.isArray(ov.highlights) && ov.highlights.length ? `
+            <ul class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl p-3 space-y-1 text-xs text-slate-700 dark:text-slate-300 list-disc list-inside">
+              ${ov.highlights.map(h => `<li>${cleanText(h)}</li>`).join("")}
+            </ul>
+          ` : ""}
+        </article>
+      `).join("");
+    }
+
+    // --- Newspaper MCQs ---
+    function setNpMcqMode(mode) {
+      npMcqMode = mode;
+      document.getElementById("npMcqPracticeWrap").classList.toggle("hidden", mode !== "practice");
+      document.getElementById("npPracticeControls").classList.toggle("hidden", mode !== "practice");
+      document.getElementById("npMcqExamWrap").classList.toggle("hidden", mode !== "exam");
+      if (mode === "exam") {
+        const eligible = filterNpList(getActiveNpObj()?.mcqs || []);
+        document.getElementById("npExamEligibleCount").innerText = eligible.length;
+      }
+    }
+
+    function setNpMcqSubFilter(sub) {
+      npMcqSubFilter = sub;
+      ["all", "wrong", "bookmark"].forEach(s => {
+        const btn = document.getElementById(`npSubFilter-${s}`);
+        btn.className = s === sub
+          ? "px-2.5 py-1.5 rounded-lg bg-slate-900 dark:bg-blue-600 text-white"
+          : "px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300";
+      });
+      renderNpMcqs();
+    }
+
+    function renderNpMcqs() {
+      const obj = getActiveNpObj();
+      let list = filterNpList(obj?.mcqs || []);
+
+      const wrongCnt = list.filter(q => state.answers[q.id] && state.answers[q.id] !== q.answer).length;
+      const bmkCnt = list.filter(q => state.bookmarks.includes(q.id)).length;
+      document.getElementById("npWrongCount").innerText = wrongCnt;
+      document.getElementById("npBmkCount").innerText = bmkCnt;
+      document.getElementById("npExamEligibleCount").innerText = list.length;
+
+      if (npMcqSubFilter === "wrong") {
+        list = list.filter(q => state.answers[q.id] && state.answers[q.id] !== q.answer);
+      } else if (npMcqSubFilter === "bookmark") {
+        list = list.filter(q => state.bookmarks.includes(q.id));
+      }
+
+      const kw = (document.getElementById("npMcqSearch")?.value || "").trim().toLowerCase();
+      if (kw) {
+        list = list.filter(q => JSON.stringify(q).toLowerCase().includes(kw));
+      }
+
+      const wrap = document.getElementById("npMcqPracticeWrap");
+      if (!list.length) {
+        wrap.innerHTML = `<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 text-center text-sm text-slate-500">কোনো প্রশ্ন পাওয়া যায়নি।</div>`;
+        return;
+      }
+
+      const letters = ["ক", "খ", "গ", "ঘ"];
+      wrap.innerHTML = list.map((q, idx) => {
+        const userAns = state.answers[q.id];
+        const answered = Boolean(userAns);
+        const isBookmarked = state.bookmarks.includes(q.id);
+        return `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-3">
+            <div class="flex items-start justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+                  <span class="bg-blue-700 text-white px-2 py-0.5 rounded-md">প্রশ্ন ${idx + 1}</span>
+                  <span class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2 py-0.5 rounded-md">📰 ${getPaperName(q.paper)}</span>
+                  <span class="bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 px-2 py-0.5 rounded-md">${getCatLabel(q.category)}</span>
+                </div>
+                <h3 class="text-sm md:text-base font-bold text-slate-900 dark:text-white leading-snug">${cleanText(q.question)}</h3>
+              </div>
+              <button onclick="toggleBookmark('${q.id}')" title="বুকমার্ক করুন" class="text-lg px-2 py-1 rounded-lg border transition ${
+                isBookmarked ? "bg-amber-50 dark:bg-amber-950/60 border-amber-300 dark:border-amber-700 text-amber-500" : "bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-400 hover:text-amber-500"
+              }">★</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+              ${letters.map(L => {
+                const optVal = q.options[L] ?? "";
+                let cls = "bg-slate-50 dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-700";
+                if (answered) {
+                  if (L === q.answer) cls = "bg-emerald-50 dark:bg-emerald-950/70 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-bold";
+                  else if (L === userAns) cls = "bg-rose-50 dark:bg-rose-950/70 border-rose-500 text-rose-900 dark:text-rose-200 font-bold";
+                }
+                return `
+                  <button onclick="pickPracticeAnswer('${q.id}', '${L}')" ${answered ? "disabled" : ""} class="w-full text-left px-3.5 py-2.5 rounded-xl border text-xs md:text-sm transition ${cls}">
+                    <span class="font-bold mr-1.5">${L}.</span> ${cleanText(optVal)}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            ${answered ? `
+              <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl p-3.5 text-xs md:text-sm space-y-1">
+                <div class="font-bold ${userAns === q.answer ? "text-emerald-700 dark:text-emerald-400" : "text-rose-700 dark:text-rose-400"}">
+                  ${userAns === q.answer ? "✓ সঠিক উত্তর!" : "✗ ভুল উত্তর!"} সঠিক উত্তর: (${q.answer}) ${cleanText(q.options[q.answer] || "")}
+                </div>
+                <p class="text-slate-700 dark:text-slate-300 leading-relaxed"><strong>ব্যাখ্যা:</strong> ${cleanText(q.explanation || "")}</p>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    // --- 30-Minute Dedicated Newspaper Timed Exam ---
+    function startNpTimedExam(shuffle) {
+      let pool = filterNpList(getActiveNpObj()?.mcqs || []);
+      if (!pool.length) return;
+      if (shuffle) pool = [...pool].sort(() => Math.random() - 0.5);
+
+      clearInterval(npExam.timer);
+      npExam = { active: true, paused: false, timer: null, secondsLeft: 30 * 60, items: pool, chosen: {} };
+
+      document.getElementById("npExamIntroCard").classList.add("hidden");
+      document.getElementById("npExamResultPanel").classList.add("hidden");
+      document.getElementById("npExamRunningPanel").classList.remove("hidden");
+      document.getElementById("npPauseBtn").innerText = "⏸ বিরতি";
+
+      renderNpExamPalette();
+      renderNpExamQuestions();
+      updateNpTimerUI();
+
+      npExam.timer = setInterval(() => {
+        if (npExam.paused) return;
+        npExam.secondsLeft--;
+        updateNpTimerUI();
+        if (npExam.secondsLeft <= 0) {
+          clearInterval(npExam.timer);
+          submitNpExam();
+        }
+      }, 1000);
+    }
+
+    function toggleNpExamPause() {
+      npExam.paused = !npExam.paused;
+      document.getElementById("npPauseBtn").innerText = npExam.paused ? "▶ চালু করুন" : "⏸ বিরতি";
+    }
+
+    function updateNpTimerUI() {
+      const s = Math.max(0, npExam.secondsLeft);
+      const mm = String(Math.floor(s / 60)).padStart(2, "0");
+      const ss = String(s % 60).padStart(2, "0");
+      const box = document.getElementById("npExamTimerBox");
+      box.innerText = `${mm}:${ss}`;
+      box.classList.toggle("timer-urgent", s <= 300 && s > 0);
+    }
+
+    function renderNpExamPalette() {
+      const pal = document.getElementById("npExamPalette");
+      pal.innerHTML = npExam.items.map((q, i) => {
+        const done = Boolean(npExam.chosen[q.id]);
+        return `<a href="#np-ex-q-${i}" class="w-8 h-8 rounded-lg text-xs font-bold flex items-center justify-center border transition ${
+          done ? "bg-blue-700 text-white border-blue-700" : "bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100"
+        }">${i + 1}</a>`;
+      }).join("");
+      document.getElementById("npExamAnsweredLabel").innerText = `${Object.keys(npExam.chosen).length}/${npExam.items.length}`;
+    }
+
+    function renderNpExamQuestions() {
+      const wrap = document.getElementById("npExamQuestionsList");
+      const letters = ["ক", "খ", "গ", "ঘ"];
+      wrap.innerHTML = npExam.items.map((q, i) => {
+        const picked = npExam.chosen[q.id];
+        return `
+          <div id="np-ex-q-${i}" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-3">
+            <div class="text-sm md:text-base font-bold text-slate-900 dark:text-white">
+              <span class="text-blue-700 dark:text-blue-400 mr-1">${i + 1}.</span> ${cleanText(q.question)}
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+              ${letters.map(L => {
+                const active = picked === L;
+                return `
+                  <button onclick="pickNpExamOption('${q.id}', '${L}')" class="w-full text-left px-3.5 py-2.5 rounded-xl border text-xs md:text-sm transition ${
+                    active ? "bg-blue-700 text-white border-blue-700 font-bold" : "bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700"
+                  }">
+                    <span class="font-bold mr-1.5">${L}.</span> ${cleanText(q.options[L] ?? "")}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function pickNpExamOption(qId, letter) {
+      npExam.chosen[qId] = letter;
+      renderNpExamPalette();
+      renderNpExamQuestions();
+    }
+
+    function submitNpExam() {
+      clearInterval(npExam.timer);
+      npExam.active = false;
+      let correct = 0, wrong = 0, skipped = 0;
+      npExam.items.forEach(q => {
+        const ans = npExam.chosen[q.id];
+        if (!ans) skipped++;
+        else if (ans === q.answer) correct++;
+        else wrong++;
+      });
+      const score = correct * 1.0 - wrong * 0.25;
+
+      document.getElementById("npExamRunningPanel").classList.add("hidden");
+      document.getElementById("npExamResultPanel").classList.remove("hidden");
+      document.getElementById("npResTotal").innerText = npExam.items.length;
+      document.getElementById("npResCorrect").innerText = correct;
+      document.getElementById("npResWrong").innerText = wrong;
+      document.getElementById("npResSkipped").innerText = skipped;
+      document.getElementById("npResScore").innerText = score.toFixed(2);
+
+      document.getElementById("npExamReviewList").innerHTML = npExam.items.map((q, i) => {
+        const ans = npExam.chosen[q.id];
+        const isRight = ans === q.answer;
+        return `
+          <div class="bg-white dark:bg-slate-900 border ${isRight ? "border-emerald-300 dark:border-emerald-800" : "border-rose-300 dark:border-rose-800"} rounded-2xl p-4 shadow-sm space-y-2 text-xs md:text-sm">
+            <div class="font-bold text-slate-900 dark:text-white">${i + 1}. ${cleanText(q.question)}</div>
+            <div>আপনার উত্তর: <strong>${ans ? `${ans}. ${cleanText(q.options[ans])}` : "উত্তর দেওয়া হয়নি"}</strong> | সঠিক উত্তর: <strong class="text-emerald-700 dark:text-emerald-400">${q.answer}. ${cleanText(q.options[q.answer])}</strong></div>
+            <p class="text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/70 p-2.5 rounded-xl"><strong>ব্যাখ্যা:</strong> ${cleanText(q.explanation || "")}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function resetNpExamToIntro() {
+      clearInterval(npExam.timer);
+      document.getElementById("npExamResultPanel").classList.add("hidden");
+      document.getElementById("npExamRunningPanel").classList.add("hidden");
+      document.getElementById("npExamIntroCard").classList.remove("hidden");
+    }
+
+    // --- 20 Written Q&A + Flashcards ---
+    function setNpQaMode(mode) {
+      npQaMode = mode;
+      document.getElementById("npQaListWrap").classList.toggle("hidden", mode !== "list");
+      document.getElementById("npQaFlashcardWrap").classList.toggle("hidden", mode !== "flashcard");
+      if (mode === "flashcard") renderFlashcard();
+    }
+
+    function renderNpQAs() {
+      const list = filterNpList(getActiveNpObj()?.writtenQA || []);
+      const masteredInList = list.filter(item => state.qaMastered.includes(item.id)).length;
+      document.getElementById("npQaMasteredCount").innerText = masteredInList;
+      document.getElementById("npQaTotalCount").innerText = list.length;
+
+      const wrap = document.getElementById("npQaListWrap");
+      if (!list.length) {
+        wrap.innerHTML = `<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 text-center text-sm text-slate-500">এই ফিল্টারে কোনো প্রশ্নোত্তর পাওয়া যায়নি।</div>`;
+        return;
+      }
+
+      wrap.innerHTML = list.map((qa, idx) => {
+        const mastered = state.qaMastered.includes(qa.id);
+        return `
+          <div class="bg-white dark:bg-slate-900 border ${mastered ? 'border-emerald-300 dark:border-emerald-800' : 'border-slate-200 dark:border-slate-800'} rounded-2xl shadow-sm overflow-hidden">
+            <div class="px-5 py-4 flex items-start justify-between gap-3 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/60 transition" onclick="toggleSingleNpQa('np-qa-body-${idx}')">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+                  <span class="bg-indigo-600 text-white px-2 py-0.5 rounded-md">প্রশ্ন ${idx + 1}</span>
+                  <span class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2 py-0.5 rounded-md">📰 ${getPaperName(qa.paper)}</span>
+                  <span class="bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 px-2 py-0.5 rounded-md">${getCatLabel(qa.category)}</span>
+                </div>
+                <h3 class="text-sm md:text-base font-bold text-slate-900 dark:text-white">${cleanText(qa.question)}</h3>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button onclick="event.stopPropagation(); toggleQaMaster('${qa.id}')" class="text-xs font-bold px-2.5 py-1 rounded-lg border transition ${
+                  mastered ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-500'
+                }">${mastered ? '✓ পড়েছি' : 'চিহ্নিত করুন'}</button>
+                <span class="text-slate-400 font-bold text-lg">▾</span>
+              </div>
+            </div>
+            <div id="np-qa-body-${idx}" class="np-qa-body hidden px-5 pb-5 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-3 text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+              <p class="bg-blue-50/70 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900/50 p-3.5 rounded-xl"><strong>উত্তর:</strong> ${cleanText(qa.answer)}</p>
+              ${Array.isArray(qa.keyPoints) && qa.keyPoints.length ? `
+                <div class="flex flex-wrap gap-1.5">
+                  ${qa.keyPoints.map(kp => `<span class="text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 px-2.5 py-1 rounded-lg">• ${cleanText(kp)}</span>`).join("")}
+                </div>
+              ` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      if (npQaMode === "flashcard") renderFlashcard();
+    }
+
+    function toggleSingleNpQa(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle("hidden");
+    }
+
+    function toggleAllNpQa(open) {
+      document.querySelectorAll(".np-qa-body").forEach(el => el.classList.toggle("hidden", !open));
+    }
+
+    function toggleQaMaster(qaId) {
+      const i = state.qaMastered.indexOf(qaId);
+      if (i >= 0) state.qaMastered.splice(i, 1);
+      else state.qaMastered.push(qaId);
+      saveState();
+      renderNpQAs();
+    }
+
+    function renderFlashcard() {
+      const list = filterNpList(getActiveNpObj()?.writtenQA || []);
+      if (!list.length) return;
+      if (npFcIndex >= list.length) npFcIndex = 0;
+      if (npFcIndex < 0) npFcIndex = list.length - 1;
+      const item = list[npFcIndex];
+      const mastered = state.qaMastered.includes(item.id);
+
+      document.getElementById("fcMetaBadge").innerText = `কার্ড ${npFcIndex + 1}/${list.length} • ${getPaperName(item.paper)} • ${getCatLabel(item.category)}`;
+      document.getElementById("fcSideLabel").innerText = npFcFlipped ? "উত্তর (প্রশ্নে ফিরতে ক্লিক করুন)" : "প্রশ্ন (উত্তর দেখতে ক্লিক করুন)";
+      document.getElementById("fcContent").innerHTML = npFcFlipped
+        ? `<div class="space-y-3 font-normal text-sm sm:text-base"><p>${cleanText(item.answer)}</p><div class="flex flex-wrap gap-1.5 pt-2">${(item.keyPoints || []).map(k => `<span class="text-xs font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 px-2.5 py-1 rounded-lg">• ${cleanText(k)}</span>`).join("")}</div></div>`
+        : cleanText(item.question);
+      const mBtn = document.getElementById("fcMasterBtn");
+      mBtn.innerText = mastered ? "✓ পড়েছি (অপসারণ করুন)" : "✓ পড়েছি হিসেবে চিহ্নিত করুন";
+    }
+
+    function flipFlashcard() {
+      npFcFlipped = !npFcFlipped;
+      renderFlashcard();
+    }
+
+    function stepFlashcard(delta) {
+      npFcIndex += delta;
+      npFcFlipped = false;
+      renderFlashcard();
+    }
+
+    function toggleCurrentFcMaster() {
+      const list = filterNpList(getActiveNpObj()?.writtenQA || []);
+      if (!list.length) return;
+      toggleQaMaster(list[npFcIndex].id);
+    }
+
+    // ================= BASIC VIEW (PARTS 01-08) LOGIC =================
     function getCurrentTheories() {
       if (activePart === "all") return loadedParts.flatMap(p => p.theory);
       const found = loadedParts.find(p => p.id === activePart);
@@ -361,36 +1111,12 @@
       return found ? found.types : [];
     }
 
-    window.addEventListener("DOMContentLoaded", () => {
-      loadState();
-      collectParts();
-
-      if (!loadedParts.length) {
-        document.getElementById("missingDataBanner").classList.remove("hidden");
-        return;
-      }
-
-      renderPartSwitcher();
-      populateExamSourceDropdown();
-      renderTheory();
-      renderTypeButtons();
-      updateStats();
-      renderPractice();
-    });
-
-    function switchTab(tabName) {
-      ["theory", "practice", "exam"].forEach(t => {
-        document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tabName);
-        document.getElementById(`tab-${t}`).classList.toggle("tab-active", t === tabName);
-      });
-    }
-
     function renderPartSwitcher() {
       const wrap = document.getElementById("partSwitcherWrap");
       const btns = [{ id: "all", label: "সব পার্ট" }, ...loadedParts.map(p => ({ id: p.id, label: p.shortLabel }))];
       wrap.innerHTML = btns.map(b => `
         <button onclick="selectPart('${b.id}')" class="px-2.5 py-1 rounded-lg border transition ${
-          activePart === b.id ? "bg-blue-700 text-white border-blue-700" : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+          activePart === b.id ? "bg-blue-700 text-white border-blue-700" : "bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700"
         }">${b.label}</button>
       `).join("");
     }
@@ -423,13 +1149,10 @@
       const container = document.getElementById("theoryAccordionContainer");
       const kw = (document.getElementById("theorySearchInput")?.value || "").trim().toLowerCase();
       let sections = getCurrentTheories();
-
-      if (kw) {
-        sections = sections.filter(sec => JSON.stringify(sec).toLowerCase().includes(kw));
-      }
+      if (kw) sections = sections.filter(sec => JSON.stringify(sec).toLowerCase().includes(kw));
 
       if (!sections.length) {
-        container.innerHTML = `<div class="bg-white border border-slate-200 rounded-2xl p-8 text-center text-sm text-slate-500">কোনো থিওরি পাওয়া যায়নি।</div>`;
+        container.innerHTML = `<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 text-center text-sm text-slate-500">কোনো থিওরি পাওয়া যায়নি।</div>`;
         return;
       }
 
@@ -441,40 +1164,36 @@
         const lines = Array.isArray(sec.content) ? sec.content : (Array.isArray(sec.details) ? sec.details : []);
 
         html += `
-          <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
-            <button onclick="toggleTheoryCard('th-body-${idx}')" class="w-full text-left px-5 py-4 bg-slate-50 hover:bg-slate-100 flex items-center justify-between gap-2 transition">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
+            <button onclick="toggleTheoryCard('th-body-${idx}')" class="w-full text-left px-5 py-4 bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-between gap-2 transition">
               <div>
-                ${pageBadge ? `<span class="text-xs font-bold text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-full mr-2">${pageBadge}</span>` : ""}
-                <span class="text-base md:text-lg font-bold text-slate-900">${headingText}</span>
+                ${pageBadge ? `<span class="text-xs font-bold text-blue-700 dark:text-blue-300 bg-blue-100 dark:bg-blue-950 px-2.5 py-0.5 rounded-full mr-2">${pageBadge}</span>` : ""}
+                <span class="text-base md:text-lg font-bold text-slate-900 dark:text-white">${headingText}</span>
               </div>
               <span class="text-slate-500 font-bold text-lg">▾</span>
             </button>
 
-            <div id="th-body-${idx}" class="theory-body p-5 space-y-4 text-sm text-slate-800 leading-relaxed">
-              ${noteText ? `<div class="bg-amber-50 border border-amber-200 text-amber-950 p-3.5 rounded-xl">${noteText}</div>` : ""}
+            <div id="th-body-${idx}" class="theory-body p-5 space-y-4 text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+              ${noteText ? `<div class="bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-amber-950 dark:text-amber-200 p-3.5 rounded-xl">${noteText}</div>` : ""}
 
-              ${lines.length ? `
-                <ul class="list-disc list-inside space-y-2">
-                  ${lines.map(line => `<li>${cleanText(line)}</li>`).join("")}
-                </ul>
-              ` : ""}
+              ${lines.length ? `<ul class="list-disc list-inside space-y-2">${lines.map(line => `<li>${cleanText(line)}</li>`).join("")}</ul>` : ""}
 
               ${Array.isArray(sec.tables) && sec.tables.length ? `
                 <div class="space-y-5 pt-2">
                   ${sec.tables.map(tbl => `
-                    <div class="border border-slate-200 rounded-xl overflow-hidden bg-white shadow-sm">
-                      ${tbl.title ? `<div class="bg-blue-50 border-b border-blue-100 px-4 py-2.5 text-sm font-bold text-blue-900">${cleanText(tbl.title)}</div>` : ""}
+                    <div class="border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden bg-white dark:bg-slate-900 shadow-sm">
+                      ${tbl.title ? `<div class="bg-blue-50 dark:bg-blue-950/60 border-b border-blue-100 dark:border-blue-900 px-4 py-2.5 text-sm font-bold text-blue-900 dark:text-blue-200">${cleanText(tbl.title)}</div>` : ""}
                       <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse text-xs md:text-sm">
                           <thead>
-                            <tr class="bg-slate-100 text-slate-800 border-b border-slate-200">
+                            <tr class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border-b border-slate-200 dark:border-slate-700">
                               ${(tbl.headers || []).map(h => `<th class="px-3.5 py-2.5 font-bold whitespace-nowrap">${cleanText(h)}</th>`).join("")}
                             </tr>
                           </thead>
-                          <tbody class="divide-y divide-slate-100">
+                          <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
                             ${(tbl.rows || []).map((row, rIdx) => `
-                              <tr class="${rIdx % 2 === 1 ? 'bg-slate-50/70' : 'bg-white'} hover:bg-blue-50/40 transition">
-                                ${row.map(cell => `<td class="px-3.5 py-2.5 text-slate-800 align-top leading-relaxed">${cleanText(cell)}</td>`).join("")}
+                              <tr class="${rIdx % 2 === 1 ? 'bg-slate-50/70 dark:bg-slate-800/40' : 'bg-white dark:bg-slate-900'} hover:bg-blue-50/40 dark:hover:bg-blue-950/30 transition">
+                                ${row.map(cell => `<td class="px-3.5 py-2.5 text-slate-800 dark:text-slate-200 align-top leading-relaxed">${cleanText(cell)}</td>`).join("")}
                               </tr>
                             `).join("")}
                           </tbody>
@@ -487,18 +1206,16 @@
 
               ${Array.isArray(sec.maps) && sec.maps.length ? `
                 <div class="space-y-3 pt-3">
-                  <div class="text-sm font-bold text-emerald-800 flex items-center gap-1.5">
-                    🗺️ বইয়ের মূল মানচিত্রসমূহ (বড় করে দেখতে ছবির ওপর ক্লিক করুন)
-                  </div>
+                  <div class="text-sm font-bold text-emerald-800 dark:text-emerald-400">🗺️ বইয়ের মূল মানচিত্রসমূহ (বড় করে দেখতে ছবির ওপর ক্লিক করুন)</div>
                   <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    ${sec.maps.map((m, mIdx) => `
-                      <div class="border border-slate-200 rounded-xl overflow-hidden bg-white shadow-sm hover:shadow-md transition">
-                        <div class="bg-emerald-50 border-b border-emerald-100 px-3.5 py-2 text-xs md:text-sm font-bold text-emerald-900 flex items-center justify-between gap-2">
+                    ${sec.maps.map(m => `
+                      <div class="border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden bg-white dark:bg-slate-900 shadow-sm">
+                        <div class="bg-emerald-50 dark:bg-emerald-950/60 border-b border-emerald-100 dark:border-emerald-900 px-3.5 py-2 text-xs md:text-sm font-bold text-emerald-900 dark:text-emerald-200 flex items-center justify-between gap-2">
                           <span>${cleanText(m.title)}</span>
                           <button onclick="openMapModal(this)" data-src="${m.src}" data-title="${cleanText(m.title).replace(/"/g, '&quot;')}" class="text-xs bg-emerald-700 hover:bg-emerald-800 text-white px-2.5 py-1 rounded-lg whitespace-nowrap">জুম করুন</button>
                         </div>
-                        <div class="p-2 bg-slate-50 cursor-pointer" onclick="openMapModal(this.previousElementSibling.querySelector('button'))">
-                          <img src="${m.src}" alt="${m.title}" loading="lazy" class="w-full h-auto rounded-lg border border-slate-200" />
+                        <div class="p-2 bg-slate-50 dark:bg-slate-800 cursor-pointer" onclick="openMapModal(this.previousElementSibling.querySelector('button'))">
+                          <img src="${m.src}" alt="${m.title}" loading="lazy" class="w-full h-auto rounded-lg border border-slate-200 dark:border-slate-700" />
                         </div>
                       </div>
                     `).join("")}
@@ -508,44 +1225,31 @@
 
               ${Array.isArray(sec.civilizations) ? `
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  ${sec.civilizations.map(c => {
-                    const loc = cleanText(c.location || c.origin || "");
-                    const per = cleanText(c.period || "");
-                    const contrib = cleanText(c.contributions || "");
-                    const extraInfo = cleanText(c.extra || c.specialNotes || "");
-                    return `
-                      <div class="border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-1.5">
-                        <h3 class="font-bold text-blue-800 text-base">${cleanText(c.name)}</h3>
-                        ${loc ? `<p><strong>অবস্থান ও উৎস:</strong> ${loc}</p>` : ""}
-                        ${per ? `<p><strong>সময়কাল:</strong> ${per}</p>` : ""}
-                        ${contrib ? `<p><strong>প্রধান অবদানসমূহ:</strong> ${contrib}</p>` : ""}
-                        ${extraInfo ? `<p class="text-slate-600"><strong>বিশেষ তথ্য ও নোট:</strong> ${extraInfo}</p>` : ""}
-                      </div>
-                    `;
-                  }).join("")}
+                  ${sec.civilizations.map(c => `
+                    <div class="border border-slate-200 dark:border-slate-700 rounded-xl p-4 bg-slate-50 dark:bg-slate-800/60 space-y-1.5">
+                      <h3 class="font-bold text-blue-800 dark:text-blue-400 text-base">${cleanText(c.name)}</h3>
+                      ${c.location || c.origin ? `<p><strong>অবস্থান ও উৎস:</strong> ${cleanText(c.location || c.origin)}</p>` : ""}
+                      ${c.period ? `<p><strong>সময়কাল:</strong> ${cleanText(c.period)}</p>` : ""}
+                      ${c.contributions ? `<p><strong>প্রধান অবদানসমূহ:</strong> ${cleanText(c.contributions)}</p>` : ""}
+                      ${c.extra || c.specialNotes ? `<p class="text-slate-600 dark:text-slate-400"><strong>বিশেষ তথ্য:</strong> ${cleanText(c.extra || c.specialNotes)}</p>` : ""}
+                    </div>
+                  `).join("")}
                 </div>
               ` : ""}
 
               ${Array.isArray(sec.philosophers) ? `
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                   ${sec.philosophers.map(p => {
-                    const metaInfo = cleanText(p.meta || p.title || "");
-                    const pts = Array.isArray(p.points)
-                      ? p.points
-                      : [
-                          ...(Array.isArray(p.books) && p.books.length ? ["গ্রন্থ: " + p.books.join(", ")] : []),
-                          ...(Array.isArray(p.thoughts) ? p.thoughts : []),
-                          ...(Array.isArray(p.famousQuotes) ? p.famousQuotes : [])
-                        ];
+                    const pts = Array.isArray(p.points) ? p.points : [
+                      ...(Array.isArray(p.books) && p.books.length ? ["গ্রন্থ: " + p.books.join(", ")] : []),
+                      ...(Array.isArray(p.thoughts) ? p.thoughts : []),
+                      ...(Array.isArray(p.famousQuotes) ? p.famousQuotes : [])
+                    ];
                     return `
-                      <div class="border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-2">
-                        <h3 class="font-bold text-blue-800 text-base">${cleanText(p.name)}</h3>
-                        ${metaInfo ? `<p class="text-xs bg-white border border-slate-200 p-2.5 rounded-lg text-slate-700">${metaInfo}</p>` : ""}
-                        ${pts.length ? `
-                          <ul class="list-disc list-inside space-y-1 text-xs md:text-sm">
-                            ${pts.map(pt => `<li>${cleanText(pt)}</li>`).join("")}
-                          </ul>
-                        ` : ""}
+                      <div class="border border-slate-200 dark:border-slate-700 rounded-xl p-4 bg-slate-50 dark:bg-slate-800/60 space-y-2">
+                        <h3 class="font-bold text-blue-800 dark:text-blue-400 text-base">${cleanText(p.name)}</h3>
+                        ${p.meta || p.title ? `<p class="text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-2.5 rounded-lg">${cleanText(p.meta || p.title)}</p>` : ""}
+                        ${pts.length ? `<ul class="list-disc list-inside space-y-1 text-xs md:text-sm">${pts.map(pt => `<li>${cleanText(pt)}</li>`).join("")}</ul>` : ""}
                       </div>
                     `;
                   }).join("")}
@@ -555,7 +1259,6 @@
           </div>
         `;
       });
-
       container.innerHTML = html;
     }
 
@@ -565,28 +1268,22 @@
     }
 
     function expandAllTheory(open) {
-      document.querySelectorAll(".theory-body").forEach(el => {
-        el.classList.toggle("hidden", !open);
-      });
+      document.querySelectorAll(".theory-body").forEach(el => el.classList.toggle("hidden", !open));
     }
 
     function renderTypeButtons() {
       const mcqs = getCurrentMcqs();
       const types = getCurrentTypes();
       const filters = [{ key: "all", label: `সব প্রশ্ন (${mcqs.length})` }];
-
       types.forEach(t => {
         const cnt = mcqs.filter(q => q.type === t.id).length;
         if (cnt > 0) filters.push({ key: t.id, label: `${t.label} (${cnt})` });
       });
-
-      const wrap = document.getElementById("typeFilterButtons");
-      wrap.innerHTML = filters.map(f => {
-        const isActive = activeTypeFilter === f.key;
-        return `<button onclick="selectTypeFilter('${f.key}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
-          isActive ? "bg-blue-700 text-white shadow" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-        }">${f.label}</button>`;
-      }).join("");
+      document.getElementById("typeFilterButtons").innerHTML = filters.map(f => `
+        <button onclick="selectTypeFilter('${f.key}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+          activeTypeFilter === f.key ? "bg-blue-700 text-white shadow" : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
+        }">${f.label}</button>
+      `).join("");
     }
 
     function selectTypeFilter(key) {
@@ -600,40 +1297,27 @@
       ["all", "wrong", "bookmark"].forEach(s => {
         const btn = document.getElementById(`subFilter-${s}`);
         btn.className = s === sub
-          ? "px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white"
-          : "px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200";
+          ? "px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 dark:bg-blue-600 text-white"
+          : "px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300";
       });
       renderPractice();
     }
 
     function getFilteredMcqs() {
       let list = getCurrentMcqs();
-      if (activeTypeFilter !== "all") {
-        list = list.filter(q => q.type === activeTypeFilter);
-      }
-      if (activeSubFilter === "wrong") {
-        list = list.filter(q => state.answers[q.id] && state.answers[q.id] !== q.answer);
-      } else if (activeSubFilter === "bookmark") {
-        list = list.filter(q => state.bookmarks.includes(q.id));
-      }
-
+      if (activeTypeFilter !== "all") list = list.filter(q => q.type === activeTypeFilter);
+      if (activeSubFilter === "wrong") list = list.filter(q => state.answers[q.id] && state.answers[q.id] !== q.answer);
+      else if (activeSubFilter === "bookmark") list = list.filter(q => state.bookmarks.includes(q.id));
       const kw = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-      if (kw) {
-        list = list.filter(q => {
-          const optText = Object.values(q.options || {}).join(" ");
-          const blob = `${formatBnDigits(q.question)} ${q.examTag || ""} ${formatBnDigits(q.explanation || "")} ${optText}`.toLowerCase();
-          return blob.includes(kw);
-        });
-      }
+      if (kw) list = list.filter(q => JSON.stringify(q).toLowerCase().includes(kw));
       return list;
     }
 
     function renderPractice() {
       const list = getFilteredMcqs();
       const wrap = document.getElementById("practiceList");
-
       if (!list.length) {
-        wrap.innerHTML = `<div class="bg-white border border-slate-200 rounded-2xl p-8 text-center text-sm text-slate-500">এই ফিল্টার বা সার্চে কোনো প্রশ্ন পাওয়া যায়নি।</div>`;
+        wrap.innerHTML = `<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 text-center text-sm text-slate-500">এই ফিল্টার বা সার্চে কোনো প্রশ্ন পাওয়া যায়নি।</div>`;
         return;
       }
 
@@ -642,32 +1326,29 @@
         const userAns = state.answers[q.id];
         const answered = Boolean(userAns);
         const isBookmarked = state.bookmarks.includes(q.id);
-
         return `
-          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-3">
             <div class="flex items-start justify-between gap-3">
               <div class="space-y-1">
-                <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500">
+                <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400">
                   <span>${formatBnDigits(q.page || "")}</span>
                   <span>•</span>
                   <span>প্রশ্ন নং: ${formatBnDigits(q.num || (idx + 1))}</span>
-                  ${q.examTag ? `<span class="bg-blue-50 text-blue-800 border border-blue-200 px-2 py-0.5 rounded-md">${formatBnDigits(q.examTag)}</span>` : ""}
+                  ${q.examTag ? `<span class="bg-blue-50 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800 px-2 py-0.5 rounded-md">${formatBnDigits(q.examTag)}</span>` : ""}
                 </div>
-                <h3 class="text-sm md:text-base font-bold text-slate-900">${formatBnDigits(q.question)}</h3>
+                <h3 class="text-sm md:text-base font-bold text-slate-900 dark:text-white">${formatBnDigits(q.question)}</h3>
               </div>
-
               <button onclick="toggleBookmark('${q.id}')" title="বুকমার্ক করুন" class="text-lg px-2 py-1 rounded-lg border ${
-                isBookmarked ? "bg-amber-50 border-amber-300 text-amber-500" : "bg-slate-50 border-slate-200 text-slate-400 hover:text-amber-500"
+                isBookmarked ? "bg-amber-50 dark:bg-amber-950/60 border-amber-300 dark:border-amber-700 text-amber-500" : "bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-400 hover:text-amber-500"
               }">★</button>
             </div>
-
             <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
               ${letters.map(L => {
                 const optVal = q.options[L] ?? "";
-                let cls = "bg-slate-50 border-slate-200 text-slate-800 hover:bg-slate-100";
+                let cls = "bg-slate-50 dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700";
                 if (answered) {
-                  if (L === q.answer) cls = "bg-emerald-50 border-emerald-500 text-emerald-900 font-bold";
-                  else if (L === userAns) cls = "bg-rose-50 border-rose-500 text-rose-900 font-bold";
+                  if (L === q.answer) cls = "bg-emerald-50 dark:bg-emerald-950/70 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-bold";
+                  else if (L === userAns) cls = "bg-rose-50 dark:bg-rose-950/70 border-rose-500 text-rose-900 dark:text-rose-200 font-bold";
                 }
                 return `
                   <button onclick="pickPracticeAnswer('${q.id}', '${L}')" ${answered ? "disabled" : ""} class="w-full text-left px-3.5 py-2.5 rounded-xl border text-xs md:text-sm transition ${cls}">
@@ -676,13 +1357,12 @@
                 `;
               }).join("")}
             </div>
-
             ${answered ? `
-              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs md:text-sm space-y-1">
-                <div class="font-bold ${userAns === q.answer ? "text-emerald-700" : "text-rose-700"}">
+              <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl p-3.5 text-xs md:text-sm space-y-1">
+                <div class="font-bold ${userAns === q.answer ? "text-emerald-700 dark:text-emerald-400" : "text-rose-700 dark:text-rose-400"}">
                   ${userAns === q.answer ? "✓ সঠিক উত্তর!" : "✗ ভুল উত্তর!"} সঠিক উত্তর: (${q.answer}) ${q.options[q.answer] || ""}
                 </div>
-                <p class="text-slate-700 leading-relaxed"><strong>ব্যাখ্যা:</strong> ${formatBnDigits(q.explanation || "")}</p>
+                <p class="text-slate-700 dark:text-slate-300 leading-relaxed"><strong>ব্যাখ্যা:</strong> ${formatBnDigits(q.explanation || "")}</p>
               </div>
             ` : ""}
           </div>
@@ -694,7 +1374,8 @@
       state.answers[qId] = letter;
       saveState();
       updateStats();
-      renderPractice();
+      if (activeMainTab === "newspaper") renderNpMcqs();
+      else renderPractice();
     }
 
     function toggleBookmark(qId) {
@@ -703,14 +1384,13 @@
       else state.bookmarks.push(qId);
       saveState();
       updateStats();
-      renderPractice();
+      if (activeMainTab === "newspaper") renderNpMcqs();
+      else renderPractice();
     }
 
     function updateStats() {
-      const mcqs = getCurrentMcqs();
-      let correct = 0;
-      let wrong = 0;
-      let bmk = 0;
+      const mcqs = activeMainTab === "newspaper" ? (getActiveNpObj()?.mcqs || []) : getCurrentMcqs();
+      let correct = 0, wrong = 0, bmk = 0;
       mcqs.forEach(q => {
         const a = state.answers[q.id];
         if (a) {
@@ -722,53 +1402,46 @@
       const attempted = correct + wrong;
       const total = mcqs.length;
       const pct = total ? Math.round((attempted / total) * 100) : 0;
+      const acc = attempted ? Math.round((correct / attempted) * 100) : 0;
 
       document.getElementById("statCorrect").innerText = correct;
       document.getElementById("statWrong").innerText = wrong;
+      document.getElementById("statAccuracy").innerText = acc + "%";
       document.getElementById("statAttempted").innerText = attempted;
       document.getElementById("statTotal").innerText = total;
       document.getElementById("progressBarFill").style.width = pct + "%";
-      document.getElementById("countWrongBtn").innerText = wrong;
-      document.getElementById("countBookmarkBtn").innerText = bmk;
+      if (activeMainTab !== "newspaper") {
+        document.getElementById("countWrongBtn").innerText = wrong;
+        document.getElementById("countBookmarkBtn").innerText = bmk;
+      }
     }
 
     function resetAllProgress() {
-      if (!confirm("আপনার সংরক্ষিত উত্তর ও বুকমার্ক মুছে ফেলতে চান?")) return;
-      state = { answers: {}, bookmarks: [] };
+      if (!confirm("আপনার সংরক্ষিত সব উত্তর, বুকমার্ক ও পড়া চিহ্ন মুছে ফেলতে চান?")) return;
+      state = { answers: {}, bookmarks: [], qaMastered: [] };
       saveState();
       updateStats();
       renderPractice();
+      renderNpMcqs();
+      renderNpQAs();
     }
 
-    // ================= EXAM MODE =================
+    // ================= BASIC VIEW EXAM MODE =================
     function beginExam() {
       const count = parseInt(document.getElementById("examQCount").value, 10) || 25;
       const src = document.getElementById("examSourceType").value;
       const allPool = loadedParts.flatMap(p => p.mcqs);
-
       let pool = allPool;
-      if (src.startsWith("part:")) {
-        const pid = src.slice(5);
-        pool = allPool.filter(q => q.partId === pid);
-      } else if (src.startsWith("type:")) {
-        const tid = src.slice(5);
-        pool = allPool.filter(q => q.type === tid);
-      }
+      if (src.startsWith("part:")) pool = allPool.filter(q => q.partId === src.slice(5));
+      else if (src.startsWith("type:")) pool = allPool.filter(q => q.type === src.slice(5));
       if (!pool.length) pool = allPool;
 
       const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(count, pool.length));
-      examSession = {
-        active: true,
-        timer: null,
-        secondsLeft: shuffled.length * 36,
-        items: shuffled,
-        chosen: {}
-      };
+      examSession = { active: true, timer: null, secondsLeft: shuffled.length * 36, items: shuffled, chosen: {} };
 
       document.getElementById("examSetupBox").classList.add("hidden");
       document.getElementById("examResultBox").classList.add("hidden");
       document.getElementById("examActiveBox").classList.remove("hidden");
-
       renderExamPalette();
       renderExamQuestions();
       startExamCountdown();
@@ -789,43 +1462,31 @@
 
     function updateTimerLabel() {
       const s = Math.max(0, examSession.secondsLeft);
-      const mm = String(Math.floor(s / 60)).padStart(2, "0");
-      const ss = String(s % 60).padStart(2, "0");
-      document.getElementById("examCountdown").innerText = `${mm}:${ss}`;
+      document.getElementById("examCountdown").innerText = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
     }
 
     function renderExamPalette() {
-      const pal = document.getElementById("examPalette");
-      pal.innerHTML = examSession.items.map((q, i) => {
-        const done = Boolean(examSession.chosen[q.id]);
-        return `<a href="#exam-q-${i}" class="w-8 h-8 rounded-lg text-xs font-bold flex items-center justify-center border ${
-          done ? "bg-blue-700 text-white border-blue-700" : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
-        }">${i + 1}</a>`;
-      }).join("");
+      document.getElementById("examPalette").innerHTML = examSession.items.map((q, i) => `
+        <a href="#exam-q-${i}" class="w-8 h-8 rounded-lg text-xs font-bold flex items-center justify-center border ${
+          examSession.chosen[q.id] ? "bg-blue-700 text-white border-blue-700" : "bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700"
+        }">${i + 1}</a>
+      `).join("");
       document.getElementById("examAnsweredTracker").innerText = `${Object.keys(examSession.chosen).length}/${examSession.items.length}`;
     }
 
     function renderExamQuestions() {
-      const wrap = document.getElementById("examQuestionsWrap");
       const letters = ["ক", "খ", "গ", "ঘ"];
-      wrap.innerHTML = examSession.items.map((q, i) => {
+      document.getElementById("examQuestionsWrap").innerHTML = examSession.items.map((q, i) => {
         const picked = examSession.chosen[q.id];
         return `
-          <div id="exam-q-${i}" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
-            <div class="text-sm md:text-base font-bold text-slate-900">
-              <span class="text-blue-700 mr-1">${i + 1}.</span> ${formatBnDigits(q.question)}
-            </div>
+          <div id="exam-q-${i}" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-3">
+            <div class="text-sm md:text-base font-bold text-slate-900 dark:text-white"><span class="text-blue-700 dark:text-blue-400 mr-1">${i + 1}.</span> ${formatBnDigits(q.question)}</div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
-              ${letters.map(L => {
-                const active = picked === L;
-                return `
-                  <button onclick="chooseExamOption('${q.id}', '${L}')" class="w-full text-left px-3.5 py-2.5 rounded-xl border text-xs md:text-sm transition ${
-                    active ? "bg-blue-700 text-white border-blue-700 font-bold" : "bg-slate-50 text-slate-800 border-slate-200 hover:bg-slate-100"
-                  }">
-                    <span class="font-bold mr-1.5">${L}.</span> ${q.options[L] ?? ""}
-                  </button>
-                `;
-              }).join("")}
+              ${letters.map(L => `
+                <button onclick="chooseExamOption('${q.id}', '${L}')" class="w-full text-left px-3.5 py-2.5 rounded-xl border text-xs md:text-sm transition ${
+                  picked === L ? "bg-blue-700 text-white border-blue-700 font-bold" : "bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700"
+                }"><span class="font-bold mr-1.5">${L}.</span> ${q.options[L] ?? ""}</button>
+              `).join("")}
             </div>
           </div>
         `;
@@ -840,35 +1501,27 @@
 
     function finishExam() {
       clearInterval(examSession.timer);
-      let correct = 0;
-      let wrong = 0;
-
+      let correct = 0, wrong = 0;
       examSession.items.forEach(q => {
         const ans = examSession.chosen[q.id];
-        if (ans) {
-          if (ans === q.answer) correct++;
-          else wrong++;
-        }
+        if (ans) { if (ans === q.answer) correct++; else wrong++; }
       });
-
       const score = correct * 1.0 - wrong * 0.25;
       document.getElementById("examActiveBox").classList.add("hidden");
       document.getElementById("examResultBox").classList.remove("hidden");
-
       document.getElementById("sumTotal").innerText = examSession.items.length;
       document.getElementById("sumCorrect").innerText = correct;
       document.getElementById("sumWrong").innerText = wrong;
       document.getElementById("sumScore").innerText = score.toFixed(2);
 
-      const revWrap = document.getElementById("examReviewWrap");
-      revWrap.innerHTML = examSession.items.map((q, i) => {
+      document.getElementById("examReviewWrap").innerHTML = examSession.items.map((q, i) => {
         const ans = examSession.chosen[q.id];
         const isRight = ans === q.answer;
         return `
-          <div class="bg-white border ${isRight ? "border-emerald-300" : "border-rose-300"} rounded-2xl p-4 shadow-sm space-y-2 text-xs md:text-sm">
-            <div class="font-bold text-slate-900">${i + 1}. ${formatBnDigits(q.question)}</div>
-            <div>আপনার উত্তর: <strong>${ans ? `${ans}. ${q.options[ans]}` : "উত্তর দেওয়া হয়নি"}</strong> | সঠিক উত্তর: <strong class="text-emerald-700">${q.answer}. ${q.options[q.answer]}</strong></div>
-            <p class="text-slate-700 bg-slate-50 p-2.5 rounded-xl"><strong>ব্যাখ্যা:</strong> ${formatBnDigits(q.explanation || "")}</p>
+          <div class="bg-white dark:bg-slate-900 border ${isRight ? "border-emerald-300 dark:border-emerald-800" : "border-rose-300 dark:border-rose-800"} rounded-2xl p-4 shadow-sm space-y-2 text-xs md:text-sm">
+            <div class="font-bold text-slate-900 dark:text-white">${i + 1}. ${formatBnDigits(q.question)}</div>
+            <div>আপনার উত্তর: <strong>${ans ? `${ans}. ${q.options[ans]}` : "উত্তর দেওয়া হয়নি"}</strong> | সঠিক উত্তর: <strong class="text-emerald-700 dark:text-emerald-400">${q.answer}. ${q.options[q.answer]}</strong></div>
+            <p class="text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/70 p-2.5 rounded-xl"><strong>ব্যাখ্যা:</strong> ${formatBnDigits(q.explanation || "")}</p>
           </div>
         `;
       }).join("");
@@ -885,6 +1538,7 @@
       document.getElementById("mapModalTitle").innerText = btn.getAttribute("data-title") || "মানচিত্র";
       document.getElementById("mapModal").classList.remove("hidden");
     }
+
     function closeMapModal() {
       document.getElementById("mapModal").classList.add("hidden");
       document.getElementById("mapModalImg").src = "";
@@ -893,12 +1547,12 @@
 
   <!-- Map Zoom Lightbox Modal -->
   <div id="mapModal" onclick="if(event.target===this) closeMapModal()" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
-    <div class="bg-white rounded-2xl max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between gap-3">
         <span id="mapModalTitle" class="text-sm md:text-base font-bold truncate">মানচিত্র</span>
         <button onclick="closeMapModal()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg">বন্ধ করুন ✕</button>
       </div>
-      <div class="p-3 overflow-auto bg-slate-100 flex-grow flex items-start justify-center">
+      <div class="p-3 overflow-auto bg-slate-100 dark:bg-slate-950 flex-grow flex items-start justify-center">
         <img id="mapModalImg" src="" alt="Map" class="max-w-full h-auto rounded-lg shadow" />
       </div>
     </div>
