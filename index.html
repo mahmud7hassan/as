@@ -25,7 +25,7 @@
         </div>
         <div>
           <h1 class="text-lg md:text-xl font-bold text-slate-900 leading-tight">MAHMUD SUST EEE — আন্তর্জাতিক বিষয়াবলি</h1>
-          <p id="headerSubtitle" class="text-xs text-slate-600 font-medium">Created by Mahmud (SUST EEE) • পার্ট ০১ – ০৬ (পৃষ্ঠা ১–১৯৪)</p>
+          <p id="headerSubtitle" class="text-xs text-slate-600 font-medium">Created by Mahmud (SUST EEE)</p>
         </div>
       </div>
 
@@ -209,6 +209,7 @@
   <script src="basic_view_part04_regional_system.js"></script>
   <script src="basic_view_part05_world_asia_africa.js?v=5"></script>
   <script src="basic_view_part06_europe_america_special.js?v=5"></script>
+  <script src="basic_view_part07_capitals_ideologies_geopolitics.js?v=1"></script>
 
   <script>
     const STORAGE_KEY = "basic_view_all_parts_state_v2";
@@ -315,6 +316,17 @@
           types: (p6.metadata && p6.metadata.types) ? p6.metadata.types : [],
           theory: (p6.theory || []).map(t => ({ ...t, partId: "part6" })),
           mcqs: p6Mcqs
+        });
+      }
+      if (window.BASIC_VIEW_DATA_PART_7) {
+        const p7 = window.BASIC_VIEW_DATA_PART_7;
+        const p7Mcqs = (p7.questions || []).map(q => ({ ...q, partId: "part7" }));
+        loadedParts.push({
+          id: "part7",
+          shortLabel: "পার্ট ০৭ (পৃষ্ঠা ১৯৭–২৪৭)",
+          types: (p7.metadata && p7.metadata.types) ? p7.metadata.types : [],
+          theory: (p7.theory || []).map(t => ({ ...t, partId: "part7" })),
+          mcqs: p7Mcqs
         });
       }
     }
