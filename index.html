@@ -1,440 +1,615 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Basic View — আন্তর্জাতিক বিষয়াবলি ও বিশ্ব সভ্যতা</title>
-
-  <!-- Tailwind CSS CDN -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basic View — আন্তর্জাতিক বিষয়াবলি (টাইপ ভিত্তিক ইন্টারেক্টিভ পোর্টাল)</title>
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Hind Siliguri -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- KaTeX for math equations -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
-
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     body { font-family: 'Hind Siliguri', sans-serif; }
-    .tab-active { border-bottom: 3px solid #2563eb; color: #2563eb; font-weight: 700; }
+    .tab-active { border-bottom: 3px solid #1d4ed8; color: #1d4ed8; font-weight: 700; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col">
 
-  <!-- Header -->
+  <!-- Top Header -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 bg-blue-600 text-white rounded-xl flex items-center justify-center font-bold text-xl shadow">
+        <div class="w-11 h-11 rounded-xl bg-blue-700 text-white font-bold text-xl flex items-center justify-center shadow">
           BV
         </div>
         <div>
-          <h1 class="text-xl font-bold text-slate-900 leading-tight">Basic View — সাধারণ জ্ঞান</h1>
-          <p class="text-xs text-slate-500 font-medium">আন্তর্জাতিক বিষয়াবলি • পার্ট ০১: বিশ্ব সভ্যতা ও প্রাচীন ইতিহাস</p>
+          <h1 class="text-lg md:text-xl font-bold text-slate-900 leading-tight">Basic View — আন্তর্জাতিক বিষয়াবলি</h1>
+          <p class="text-xs text-slate-600 font-medium">নাঈম হোসেন • পার্ট ০১ (পৃষ্ঠা ১–২৫): বিশ্ব সভ্যতা, প্রাচীন ইতিহাস ও প্রশ্নব্যাংক</p>
         </div>
       </div>
 
-      <!-- Live Counters -->
-      <div class="flex items-center gap-4 text-sm font-semibold bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">
-        <div>মোট MCQ: <span id="totalMcqCount" class="text-blue-600">0</span></div>
-        <div class="w-px h-4 bg-slate-300"></div>
-        <div>উত্তর দেওয়া হয়েছে: <span id="answeredCount" class="text-emerald-600">0</span></div>
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm font-semibold">
+        <div class="bg-blue-50 text-blue-800 border border-blue-200 px-3 py-1.5 rounded-lg">
+          সঠিক: <span id="statCorrect">0</span> | ভুল: <span id="statWrong">0</span>
+        </div>
+        <div class="bg-slate-100 text-slate-800 border border-slate-200 px-3 py-1.5 rounded-lg">
+          অগ্রগতি: <span id="statAttempted">0</span>/<span id="statTotal">0</span>
+        </div>
+        <button onclick="resetAllProgress()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-3 py-1.5 rounded-lg transition">
+          রিসেট
+        </button>
       </div>
     </div>
 
-    <!-- Navigation Tabs -->
-    <div class="max-w-7xl mx-auto px-4 flex gap-6 border-t border-slate-100 text-sm font-semibold">
-      <button onclick="switchTab('theory')" id="tabBtn-theory" class="py-3 px-1 text-slate-600 hover:text-blue-600 tab-active transition-all">
-        📖 সম্পূর্ণ থিওরি ও চার্ট
+    <!-- Progress Bar -->
+    <div class="w-full bg-slate-200 h-1.5">
+      <div id="progressBarFill" class="bg-blue-700 h-1.5 transition-all duration-300" style="width: 0%;"></div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="max-w-7xl mx-auto px-4 flex gap-6 text-sm font-semibold overflow-x-auto">
+      <button id="tab-theory" onclick="switchTab('theory')" class="py-3 px-1 text-slate-600 hover:text-blue-700 tab-active whitespace-nowrap">
+        📖 পূর্ণাঙ্গ থিওরি ও চার্ট
       </button>
-      <button onclick="switchTab('practice')" id="tabBtn-practice" class="py-3 px-1 text-slate-600 hover:text-blue-600 transition-all">
-        ✍️ MCQ প্র্যাকটিস মোড
+      <button id="tab-practice" onclick="switchTab('practice')" class="py-3 px-1 text-slate-600 hover:text-blue-700 whitespace-nowrap">
+        ✍️ টাইপ ভিত্তিক MCQ প্র্যাকটিস
       </button>
-      <button onclick="switchTab('exam')" id="tabBtn-exam" class="py-3 px-1 text-slate-600 hover:text-blue-600 transition-all">
-        ⏱️ লাইভ মক টেস্ট / এক্সাম
+      <button id="tab-exam" onclick="switchTab('exam')" class="py-3 px-1 text-slate-600 hover:text-blue-700 whitespace-nowrap">
+        ⏱️ লাইভ মক টেস্ট ও রিভিউ
       </button>
     </div>
   </header>
 
-  <!-- Main Container -->
-  <main class="max-w-7xl mx-auto px-4 py-6 flex-grow w-full">
+  <main class="max-w-7xl mx-auto px-4 py-6 flex-grow w-full space-y-6">
 
-    <!-- Status / Error Alert -->
-    <div id="dataStatusAlert" class="hidden mb-4 bg-rose-50 border border-rose-200 text-rose-800 p-4 rounded-xl text-sm"></div>
-
-    <!-- Tab 1: Theory View -->
-    <div id="view-theory" class="space-y-6">
-      <div class="bg-blue-50 border border-blue-200 p-4 rounded-xl text-blue-900 text-sm leading-relaxed">
-        <strong>📌 অধ্যায় নির্দেশিকা:</strong> আন্তর্জাতিক বিষয়াবলিতে বিশ্ব সভ্যতা, প্রাচীন ইতিহাস এবং গ্রিক দার্শনিকত্রয়ের দর্শন ও রাষ্ট্রচিন্তা থেকে প্রায় প্রতি বিসিএসেই প্রশ্ন আসে। নিচে বইয়ের পৃষ্ঠা ১–২৫ এর সমস্ত তথ্য ও চার্ট সম্পূর্ণ অপরিবর্তিত রাখা হয়েছে।
-      </div>
-      <div id="theoryContainer" class="space-y-6"></div>
+    <!-- Missing Data File Banner -->
+    <div id="missingDataBanner" class="hidden bg-rose-50 border border-rose-300 text-rose-900 p-4 rounded-xl text-sm">
+      <strong>ফাইল পাওয়া যায়নি:</strong> <code>basic_view_part01_civilization.js</code> ফাইলটি <code>index.html</code>-এর একই ফোল্ডারে বা GitHub Repository-এর রুট ডিরেক্টরিতে রাখুন।
     </div>
 
-    <!-- Tab 2: Practice Mode -->
-    <div id="view-practice" class="hidden space-y-4">
-      <!-- Search & Filters -->
-      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-wrap gap-3 items-center justify-between">
-        <input type="text" id="practiceSearch" oninput="filterPracticeQuestions()" placeholder="প্রশ্ন বা টপিক খুঁজুন..." class="border border-slate-300 rounded-lg px-3 py-2 text-sm w-full md:w-80 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+    <!-- ================= TAB 1: THEORY ================= -->
+    <section id="view-theory" class="space-y-6">
+      <div id="theoryAccordionContainer" class="space-y-4"></div>
+    </section>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <button onclick="setPracticeFilter('all')" id="btnFilter-all" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-blue-600 text-white">সব প্রশ্ন (<span id="countAll">0</span>)</button>
-          <button onclick="setPracticeFilter('bcs')" id="btnFilter-bcs" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">বিগত বিসিএস (<span id="countBcs">0</span>)</button>
-          <button onclick="setPracticeFilter('psc')" id="btnFilter-psc" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">পিএসসি ও ভর্তি (<span id="countPsc">0</span>)</button>
+    <!-- ================= TAB 2: PRACTICE ================= -->
+    <section id="view-practice" class="hidden space-y-4">
+
+      <!-- Type Filter Bar -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-sm font-bold text-slate-800">টাইপ নির্বাচন করুন:</span>
+          <div id="typeFilterButtons" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+          <input
+            type="text"
+            id="searchInput"
+            oninput="renderPractice()"
+            placeholder="প্রশ্ন, অপশন, পরীক্ষার নাম বা ব্যাখ্যার যেকোনো শব্দ দিয়ে খুঁজুন..."
+            class="border border-slate-300 rounded-xl px-3.5 py-2 text-sm w-full md:w-96 focus:outline-none focus:ring-2 focus:ring-blue-600"
+          />
+
+          <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+            <button id="subFilter-all" onclick="setSubFilter('all')" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white">সবগুলো</button>
+            <button id="subFilter-wrong" onclick="setSubFilter('wrong')" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-rose-50 hover:text-rose-700">ভুল করা প্রশ্ন (<span id="countWrongBtn">0</span>)</button>
+            <button id="subFilter-bookmark" onclick="setSubFilter('bookmark')" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-amber-50 hover:text-amber-700">বুকমার্ক ★ (<span id="countBookmarkBtn">0</span>)</button>
+          </div>
         </div>
       </div>
 
-      <!-- Question Cards List -->
-      <div id="practiceQuestionsList" class="space-y-4"></div>
-    </div>
+      <div id="practiceList" class="space-y-4"></div>
+    </section>
 
-    <!-- Tab 3: Mock Test Exam Mode -->
-    <div id="view-exam" class="hidden space-y-6">
-      <div id="examSetupCard" class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm max-w-2xl mx-auto text-center space-y-4">
-        <h2 class="text-2xl font-bold text-slate-800">মক টেস্ট সিমুলেটর</h2>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          বিশ্ব সভ্যতা ও প্রাচীন ইতিহাস অংশের ওপর ২৫টি এলোমেলো (Random) প্রশ্ন নিয়ে গঠিত টেস্ট। প্রতিটি সঠিক উত্তরে +১.০০ এবং প্রতিটি ভুল উত্তরে -০.২৫ মার্কিং থাকবে।
+    <!-- ================= TAB 3: EXAM ================= -->
+    <section id="view-exam" class="hidden space-y-6">
+      <div id="examSetupBox" class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm max-w-2xl mx-auto space-y-4">
+        <h2 class="text-xl font-bold text-slate-900">লাইভ মক টেস্ট সেটআপ</h2>
+        <p class="text-sm text-slate-600">
+          সঠিক উত্তরে <strong>+১.০০</strong> নম্বর এবং ভুল উত্তরে <strong>-০.২৫</strong> নেগেটিভ মার্কিং প্রযোজ্য। পরীক্ষা শেষে প্রতিটি প্রশ্নের সঠিক উত্তর, আপনার উত্তর ও পূর্ণাঙ্গ ব্যাখ্যা দেখতে পারবেন।
         </p>
-        <div class="flex justify-center gap-4 py-2">
-          <div class="bg-slate-50 border border-slate-200 px-4 py-2 rounded-xl text-xs font-bold text-slate-700">প্রশ্ন: ২৫টি</div>
-          <div class="bg-slate-50 border border-slate-200 px-4 py-2 rounded-xl text-xs font-bold text-slate-700">সময়: ১৫ মিনিট</div>
-          <div class="bg-slate-50 border border-slate-200 px-4 py-2 rounded-xl text-xs font-bold text-slate-700">নেগেটিভ: ০.২৫</div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">প্রশ্নের সংখ্যা</label>
+            <select id="examQCount" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold">
+              <option value="15">১৫টি প্রশ্ন (১০ মিনিট)</option>
+              <option value="25" selected>২৫টি প্রশ্ন (১৫ মিনিট)</option>
+              <option value="50">৫০টি প্রশ্ন (৩০ মিনিট)</option>
+              <option value="100">১০০টি প্রশ্ন (৬০ মিনিট)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">প্রশ্নের উৎস / টাইপ</label>
+            <select id="examSourceType" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold">
+              <option value="all">সব প্রশ্ন (বিসিএস + পিএসসি)</option>
+              <option value="bcs_50_35">৫০তম - ৩৫তম বিসিএস</option>
+              <option value="bcs_34_10">৩৪তম - ১০তম বিসিএস</option>
+              <option value="psc_all">পিএসসি ও অন্যান্য পরীক্ষা (০১-১৮৪)</option>
+            </select>
+          </div>
         </div>
-        <button onclick="startExam(25, 15)" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-6 rounded-xl shadow transition-all">
+
+        <button onclick="beginExam()" class="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold py-3 rounded-xl shadow transition">
           পরীক্ষা শুরু করুন
         </button>
       </div>
 
-      <!-- Live Exam Screen -->
-      <div id="liveExamArea" class="hidden space-y-4">
-        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex items-center justify-between">
-          <div class="text-sm font-bold text-slate-700">চলমান পরীক্ষা: <span id="examProgressText">১/২৫</span></div>
-          <div class="text-base font-bold text-rose-600 bg-rose-50 px-3 py-1 rounded-lg border border-rose-200" id="examTimerDisplay">15:00</div>
-          <button onclick="submitExam()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-4 py-2 rounded-lg">পরীক্ষা সমাপ্ত করুন</button>
+      <!-- Active Exam -->
+      <div id="examActiveBox" class="hidden space-y-4">
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm sticky top-20 z-30 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-sm font-bold text-slate-800">
+            উত্তর দিয়েছেন: <span id="examAnsweredTracker" class="text-blue-700">0/0</span>
+          </div>
+          <div id="examCountdown" class="bg-rose-50 text-rose-700 border border-rose-200 px-3.5 py-1 rounded-lg font-bold text-base">
+            15:00
+          </div>
+          <button onclick="finishExam()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl">
+            পরীক্ষা জমা দিন
+          </button>
         </div>
-        <div id="examQuestionsContainer" class="space-y-4"></div>
+
+        <!-- Question Palette -->
+        <div id="examPalette" class="bg-white border border-slate-200 rounded-2xl p-3 shadow-sm flex flex-wrap gap-1.5"></div>
+
+        <div id="examQuestionsWrap" class="space-y-4"></div>
       </div>
 
-      <!-- Exam Result Screen -->
-      <div id="examResultCard" class="hidden bg-white border border-slate-200 rounded-2xl p-6 shadow-sm max-w-2xl mx-auto text-center space-y-4">
-        <h2 class="text-2xl font-bold text-slate-800">পরীক্ষার ফলাফল</h2>
-        <div class="grid grid-cols-4 gap-2 text-center py-2">
-          <div class="bg-blue-50 border border-blue-200 p-3 rounded-xl"><div class="text-xs text-blue-600 font-bold">মোট প্রশ্ন</div><div id="resTotal" class="text-xl font-bold">২৫</div></div>
-          <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-xl"><div class="text-xs text-emerald-600 font-bold">সঠিক উত্তর</div><div id="resCorrect" class="text-xl font-bold text-emerald-600">০</div></div>
-          <div class="bg-rose-50 border border-rose-200 p-3 rounded-xl"><div class="text-xs text-rose-600 font-bold">ভুল উত্তর</div><div id="resWrong" class="text-xl font-bold text-rose-600">০</div></div>
-          <div class="bg-amber-50 border border-amber-200 p-3 rounded-xl"><div class="text-xs text-amber-600 font-bold">প্রাপ্ত স্কোর</div><div id="resScore" class="text-xl font-bold text-amber-600">০</div></div>
+      <!-- Exam Result & Review -->
+      <div id="examResultBox" class="hidden space-y-6">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm max-w-3xl mx-auto text-center space-y-4">
+          <h2 class="text-2xl font-bold text-slate-900">পরীক্ষার ফলাফল</h2>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-slate-50 border border-slate-200 p-3 rounded-xl">
+              <div class="text-xs text-slate-500 font-bold">মোট প্রশ্ন</div>
+              <div id="sumTotal" class="text-xl font-bold text-slate-900">0</div>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-xl">
+              <div class="text-xs text-emerald-700 font-bold">সঠিক উত্তর</div>
+              <div id="sumCorrect" class="text-xl font-bold text-emerald-700">0</div>
+            </div>
+            <div class="bg-rose-50 border border-rose-200 p-3 rounded-xl">
+              <div class="text-xs text-rose-700 font-bold">ভুল উত্তর</div>
+              <div id="sumWrong" class="text-xl font-bold text-rose-700">0</div>
+            </div>
+            <div class="bg-blue-50 border border-blue-200 p-3 rounded-xl">
+              <div class="text-xs text-blue-700 font-bold">প্রাপ্ত স্কোর</div>
+              <div id="sumScore" class="text-xl font-bold text-blue-700">0.00</div>
+            </div>
+          </div>
+          <button onclick="backToExamSetup()" class="bg-blue-700 hover:bg-blue-800 text-white font-bold px-6 py-2.5 rounded-xl text-sm">
+            নতুন মক টেস্ট দিন
+          </button>
         </div>
-        <button onclick="resetExam()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-xl text-sm">আবার পরীক্ষা দিন</button>
+
+        <div id="examReviewWrap" class="space-y-4"></div>
       </div>
-    </div>
+    </section>
 
   </main>
 
   <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
-    Basic View (নাঈম হোসেন) • GitHub Pages Ready Interactive Portal
+    Basic View (নাঈম হোসেন) • পার্ট ০১ (পৃষ্ঠা ১–২৫) • GitHub Pages Interactive Study & Exam Portal
   </footer>
 
-  <!-- ডেটা ফাইল লিংক করা (index.html ও basic_view_part01_civilization.js একই ফোল্ডারে থাকতে হবে) -->
+  <!-- পার্ট ০১ ডেটা ফাইল (window.BASIC_VIEW_DATA_PART_1) -->
   <script src="basic_view_part01_civilization.js"></script>
 
-  <!-- মূল অ্যাপ্লিকেশন লজিক: গ্লোবাল ভ্যারিয়েবল window.BASIC_VIEW_DATA_PART_1 রিড করা হচ্ছে -->
   <script>
-    let currentTab = 'theory';
-    let practiceFilter = 'all';
-    let userAnswers = {};
-    let examData = { active: false, timer: null, timeLeft: 0, questions: [], answers: {} };
+    const STORAGE_KEY = "basic_view_part1_state_v1";
+    let allMcqs = [];
+    let activeTypeFilter = "all";
+    let activeSubFilter = "all";
+    let state = { answers: {}, bookmarks: [] };
+    let examSession = { active: false, timer: null, secondsLeft: 0, items: [], chosen: {} };
 
-    // গ্লোবাল ডেটা অবজেক্ট রিড করার হেল্পার ফাংশন
-    function getPart1Dataset() {
-      const data = window.BASIC_VIEW_DATA_PART_1;
-      if (!data) return null;
-      return {
-        metadata: data.metadata || {},
-        theory: Array.isArray(data.theory) ? data.theory : [],
-        bcsQuestions: Array.isArray(data.bcsQuestions) ? data.bcsQuestions : [],
-        pscQuestions: Array.isArray(data.pscQuestions) ? data.pscQuestions : []
-      };
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && typeof saved === "object") {
+          state.answers = saved.answers || {};
+          state.bookmarks = Array.isArray(saved.bookmarks) ? saved.bookmarks : [];
+        }
+      } catch (e) {}
     }
 
-    function getAllQuestions() {
-      const dataset = getPart1Dataset();
-      if (!dataset) return [];
-      return [...dataset.bcsQuestions, ...dataset.pscQuestions];
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      const dataset = getPart1Dataset();
-      const alertBox = document.getElementById('dataStatusAlert');
-
-      if (!dataset) {
-        alertBox.classList.remove('hidden');
-        alertBox.innerHTML = '<strong>সতর্কতা:</strong> <code>basic_view_part01_civilization.js</code> ফাইলটি লোড হয়নি। নিশ্চিত করুন যে <code>index.html</code> এবং <code>basic_view_part01_civilization.js</code> একই ফোল্ডারে বা GitHub Repository-এর রুট ডিরেক্টরিতে আছে।';
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      const raw = window.BASIC_VIEW_DATA_PART_1;
+      if (!raw) {
+        document.getElementById("missingDataBanner").classList.remove("hidden");
         return;
       }
 
-      alertBox.classList.add('hidden');
-      initApp(dataset);
+      const bcsList = Array.isArray(raw.bcsQuestions) ? raw.bcsQuestions : [];
+      const pscList = Array.isArray(raw.pscQuestions) ? raw.pscQuestions : [];
+      allMcqs = [...bcsList, ...pscList];
+
+      renderTheory(raw.theory || []);
+      renderTypeButtons(bcsList.length, pscList.length);
+      updateStats();
+      renderPractice();
     });
 
-    function initApp(dataset) {
-      const bcsCount = dataset.bcsQuestions.length;
-      const pscCount = dataset.pscQuestions.length;
-      const totalCount = bcsCount + pscCount;
-
-      document.getElementById('totalMcqCount').innerText = totalCount;
-      document.getElementById('countAll').innerText = totalCount;
-      document.getElementById('countBcs').innerText = bcsCount;
-      document.getElementById('countPsc').innerText = pscCount;
-
-      renderTheory(dataset.theory);
-      renderPractice(dataset);
-    }
-
-    function switchTab(tab) {
-      currentTab = tab;
-      ['theory', 'practice', 'exam'].forEach(t => {
-        document.getElementById(`view-${t}`).classList.add('hidden');
-        document.getElementById(`tabBtn-${t}`).classList.remove('tab-active');
+    function switchTab(tabName) {
+      ["theory", "practice", "exam"].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tabName);
+        document.getElementById(`tab-${t}`).classList.toggle("tab-active", t === tabName);
       });
-      document.getElementById(`view-${tab}`).classList.remove('hidden');
-      document.getElementById(`tabBtn-${tab}`).classList.add('tab-active');
     }
 
-    function renderTheory(theories) {
-      const container = document.getElementById('theoryContainer');
-      let html = '';
+    function renderTheory(theorySections) {
+      const container = document.getElementById("theoryAccordionContainer");
+      let html = "";
 
-      theories.forEach(section => {
-        html += `<div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
-          <h2 class="text-xl font-bold text-slate-800 border-b border-slate-100 pb-2">${section.topic}</h2>`;
+      theorySections.forEach((sec, idx) => {
+        html += `
+          <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+            <button onclick="toggleTheoryCard('th-body-${idx}')" class="w-full text-left px-5 py-4 bg-slate-50 hover:bg-slate-100 flex items-center justify-between gap-2 transition">
+              <div>
+                <span class="text-xs font-bold text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-full mr-2">${sec.page || ""}</span>
+                <span class="text-base md:text-lg font-bold text-slate-900">${sec.title}</span>
+              </div>
+              <span id="th-icon-${idx}" class="text-slate-500 font-bold text-lg">−</span>
+            </button>
 
-        if (section.details) {
-          html += `<ul class="list-disc list-inside space-y-1.5 text-slate-700 text-sm">`;
-          section.details.forEach(d => html += `<li>${d}</li>`);
-          html += `</ul>`;
-        }
+            <div id="th-body-${idx}" class="p-5 space-y-4 text-sm text-slate-800 leading-relaxed">
+              ${sec.note ? `<div class="bg-amber-50 border border-amber-200 text-amber-950 p-3.5 rounded-xl">${sec.note}</div>` : ""}
 
-        if (section.civilizations) {
-          html += `<div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">`;
-          section.civilizations.forEach(civ => {
-            html += `<div class="border border-slate-100 bg-slate-50 p-4 rounded-xl space-y-1.5">
-              <h3 class="font-bold text-blue-700 text-base">${civ.name}</h3>
-              <p class="text-xs text-slate-600"><strong>অবস্থান:</strong> ${civ.origin}</p>
-              <p class="text-xs text-slate-600"><strong>কাল:</strong> ${civ.period}</p>
-              <p class="text-xs text-slate-700"><strong>প্রধান অবদান:</strong> ${civ.contributions}</p>
-              <p class="text-xs text-slate-500 italic"><strong>নোট:</strong> ${civ.specialNotes}</p>
-            </div>`;
-          });
-          html += `</div>`;
-        }
+              ${Array.isArray(sec.content) ? `
+                <ul class="list-disc list-inside space-y-2">
+                  ${sec.content.map(line => `<li>${line}</li>`).join("")}
+                </ul>
+              ` : ""}
 
-        if (section.philosophers) {
-          html += `<div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">`;
-          section.philosophers.forEach(p => {
-            html += `<div class="border border-slate-100 bg-slate-50 p-4 rounded-xl space-y-2">
-              <h3 class="font-bold text-blue-700 text-base">${p.name || 'দার্শনিক'}</h3>
-              ${p.title ? `<p class="text-xs text-slate-600 font-semibold">${p.title}</p>` : ''}
-              ${p.institution ? `<p class="text-xs text-slate-600"><strong>প্রতিষ্ঠান:</strong> ${p.institution}</p>` : ''}
-              ${p.books ? `<p class="text-xs text-slate-600"><strong>গ্রন্থ:</strong> ${p.books.join(', ')}</p>` : ''}
-              ${p.famousQuotes ? `<div class="text-xs text-slate-700 bg-white p-2.5 rounded border border-slate-200"><strong>বিখ্যাত উক্তি:</strong><ul class="list-disc list-inside mt-1 space-y-1">${p.famousQuotes.slice(0, 4).map(q => `<li>${q}</li>`).join('')}</ul></div>` : ''}
-              ${p.thoughts ? `<div class="text-xs text-slate-700 bg-white p-2.5 rounded border border-slate-200"><strong>রাষ্ট্রচিন্তা:</strong><ul class="list-disc list-inside mt-1 space-y-1">${p.thoughts.map(t => `<li>${t}</li>`).join('')}</ul></div>` : ''}
-            </div>`;
-          });
-          html += `</div>`;
-        }
+              ${Array.isArray(sec.civilizations) ? `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  ${sec.civilizations.map(c => `
+                    <div class="border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-1.5">
+                      <h3 class="font-bold text-blue-800 text-base">${c.name}</h3>
+                      <p><strong>অবস্থান ও উৎস:</strong> ${c.location}</p>
+                      <p><strong>সময়কাল:</strong> ${c.period}</p>
+                      <p><strong>প্রধান অবদানসমূহ:</strong> ${c.contributions}</p>
+                      <p class="text-slate-600"><strong>বিশেষ তথ্য ও নোট:</strong> ${c.extra}</p>
+                    </div>
+                  `).join("")}
+                </div>
+              ` : ""}
 
-        html += `</div>`;
+              ${Array.isArray(sec.philosophers) ? `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  ${sec.philosophers.map(p => `
+                    <div class="border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-2">
+                      <h3 class="font-bold text-blue-800 text-base">${p.name}</h3>
+                      <p class="text-xs bg-white border border-slate-200 p-2.5 rounded-lg text-slate-700">${p.meta}</p>
+                      <ul class="list-disc list-inside space-y-1 text-xs md:text-sm">
+                        ${(p.points || []).map(pt => `<li>${pt}</li>`).join("")}
+                      </ul>
+                    </div>
+                  `).join("")}
+                </div>
+              ` : ""}
+            </div>
+          </div>
+        `;
       });
 
       container.innerHTML = html;
     }
 
-    function renderPractice(dataset = getPart1Dataset()) {
-      const container = document.getElementById('practiceQuestionsList');
-      if (!dataset) {
-        container.innerHTML = '';
+    function toggleTheoryCard(bodyId) {
+      const el = document.getElementById(bodyId);
+      if (el) el.classList.toggle("hidden");
+    }
+
+    function renderTypeButtons(bcsCount, pscCount) {
+      const bcs50_35 = allMcqs.filter(q => q.type === "bcs_50_35").length;
+      const bcs34_10 = allMcqs.filter(q => q.type === "bcs_34_10").length;
+
+      const filters = [
+        { key: "all", label: `সব প্রশ্ন (${allMcqs.length})` },
+        { key: "bcs_50_35", label: `৫০তম–৩৫তম বিসিএস (${bcs50_35})` },
+        { key: "bcs_34_10", label: `৩৪তম–১০তম বিসিএস (${bcs34_10})` },
+        { key: "psc_all", label: `পিএসসি ও অন্যান্য পরীক্ষা ০১–১৮৪ (${pscCount})` }
+      ];
+
+      const wrap = document.getElementById("typeFilterButtons");
+      wrap.innerHTML = filters.map(f => {
+        const isActive = activeTypeFilter === f.key;
+        return `<button onclick="selectTypeFilter('${f.key}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+          isActive ? "bg-blue-700 text-white shadow" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+        }">${f.label}</button>`;
+      }).join("");
+    }
+
+    function selectTypeFilter(key) {
+      activeTypeFilter = key;
+      const bcsCount = allMcqs.filter(q => q.type.startsWith("bcs")).length;
+      const pscCount = allMcqs.filter(q => q.type === "psc_all").length;
+      renderTypeButtons(bcsCount, pscCount);
+      renderPractice();
+    }
+
+    function setSubFilter(sub) {
+      activeSubFilter = sub;
+      ["all", "wrong", "bookmark"].forEach(s => {
+        const btn = document.getElementById(`subFilter-${s}`);
+        if (s === sub) {
+          btn.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white";
+        } else {
+          btn.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200";
+        }
+      });
+      renderPractice();
+    }
+
+    function getFilteredMcqs() {
+      let list = allMcqs;
+      if (activeTypeFilter !== "all") {
+        list = list.filter(q => q.type === activeTypeFilter);
+      }
+      if (activeSubFilter === "wrong") {
+        list = list.filter(q => state.answers[q.id] && state.answers[q.id] !== q.answer);
+      } else if (activeSubFilter === "bookmark") {
+        list = list.filter(q => state.bookmarks.includes(q.id));
+      }
+
+      const kw = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      if (kw) {
+        list = list.filter(q => {
+          const optText = Object.values(q.options || {}).join(" ");
+          const blob = `${q.question} ${q.examTag || ""} ${q.explanation || ""} ${optText}`.toLowerCase();
+          return blob.includes(kw);
+        });
+      }
+      return list;
+    }
+
+    function renderPractice() {
+      const list = getFilteredMcqs();
+      const wrap = document.getElementById("practiceList");
+
+      if (!list.length) {
+        wrap.innerHTML = `<div class="bg-white border border-slate-200 rounded-2xl p-8 text-center text-sm text-slate-500">এই ফিল্টার বা সার্চে কোনো প্রশ্ন পাওয়া যায়নি।</div>`;
         return;
       }
 
-      let list = [];
-      if (practiceFilter === 'all') list = [...dataset.bcsQuestions, ...dataset.pscQuestions];
-      else if (practiceFilter === 'bcs') list = dataset.bcsQuestions;
-      else if (practiceFilter === 'psc') list = dataset.pscQuestions;
+      const letters = ["ক", "খ", "গ", "ঘ"];
+      wrap.innerHTML = list.map((q, idx) => {
+        const userAns = state.answers[q.id];
+        const answered = Boolean(userAns);
+        const isBookmarked = state.bookmarks.includes(q.id);
 
-      const keyword = (document.getElementById('practiceSearch').value || '').trim().toLowerCase();
-      if (keyword) {
-        list = list.filter(q =>
-          q.question.toLowerCase().includes(keyword) ||
-          (q.explanation && q.explanation.toLowerCase().includes(keyword))
-        );
-      }
-
-      const optLetters = ['ক', 'খ', 'গ', 'ঘ'];
-      let html = '';
-
-      list.forEach((q, idx) => {
-        const uAns = userAnswers[q.id];
-        const isAnswered = uAns !== undefined;
-
-        html += `<div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-3">
-          <div class="flex items-start justify-between gap-2">
-            <div class="text-sm font-bold text-slate-800">
-              <span class="text-blue-600 mr-1">${idx + 1}.</span> ${q.question}
-            </div>
-            ${q.bcs ? `<span class="bg-blue-50 text-blue-700 text-[11px] font-bold px-2 py-0.5 rounded border border-blue-200 shrink-0">${q.bcs}</span>` : ''}
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
-            ${q.options.map((opt, oIdx) => {
-              const letter = optLetters[oIdx];
-              let btnClass = "border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700";
-
-              if (isAnswered) {
-                if (letter === q.answer) {
-                  btnClass = "border-emerald-500 bg-emerald-50 text-emerald-800 font-bold";
-                } else if (uAns === letter) {
-                  btnClass = "border-rose-500 bg-rose-50 text-rose-800 font-bold";
-                }
-              }
-
-              return `<button onclick="handlePracticeAnswer('${q.id}', '${letter}')" ${isAnswered ? 'disabled' : ''} class="w-full text-left p-2.5 rounded-lg text-xs md:text-sm font-medium transition-all ${btnClass}">
-                <span class="font-bold mr-1.5">${letter}.</span> ${opt}
-              </button>`;
-            }).join('')}
-          </div>
-
-          ${isAnswered ? `
-            <div class="text-xs bg-slate-50 border border-slate-200 p-3 rounded-lg text-slate-700 mt-2 space-y-1">
-              <div class="font-bold ${uAns === q.answer ? 'text-emerald-700' : 'text-rose-600'}">
-                ${uAns === q.answer ? '✓ সঠিক উত্তর!' : '✗ ভুল উত্তর!'} সঠিক উত্তর: ${q.answer}
+        return `
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+            <div class="flex items-start justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500">
+                  <span>${q.page || ""}</span>
+                  <span>•</span>
+                  <span>প্রশ্ন নং: ${q.num || (idx + 1)}</span>
+                  ${q.examTag ? `<span class="bg-blue-50 text-blue-800 border border-blue-200 px-2 py-0.5 rounded-md">${q.examTag}</span>` : ""}
+                </div>
+                <h3 class="text-sm md:text-base font-bold text-slate-900">${q.question}</h3>
               </div>
-              <p class="text-slate-600">${q.explanation || 'কোনো ব্যাখ্যা নেই।'}</p>
+
+              <button onclick="toggleBookmark('${q.id}')" title="বুকমার্ক করুন" class="text-lg px-2 py-1 rounded-lg border ${
+                isBookmarked ? "bg-amber-50 border-amber-300 text-amber-500" : "bg-slate-50 border-slate-200 text-slate-400 hover:text-amber-500"
+              }">★</button>
             </div>
-          ` : ''}
-        </div>`;
-      });
 
-      container.innerHTML = html || `<div class="text-center py-10 text-slate-400 text-sm">কোনো প্রশ্ন পাওয়া যায়নি।</div>`;
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+              ${letters.map(L => {
+                const optVal = q.options[L] ?? "";
+                let cls = "bg-slate-50 border-slate-200 text-slate-800 hover:bg-slate-100";
+                if (answered) {
+                  if (L === q.answer) cls = "bg-emerald-50 border-emerald-500 text-emerald-900 font-bold";
+                  else if (L === userAns) cls = "bg-rose-50 border-rose-500 text-rose-900 font-bold";
+                }
+                return `
+                  <button onclick="pickPracticeAnswer('${q.id}', '${L}')" ${answered ? "disabled" : ""} class="w-full text-left px-3.5 py-2.5 rounded-xl border text-xs md:text-sm transition ${cls}">
+                    <span class="font-bold mr-1.5">${L}.</span> ${optVal}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            ${answered ? `
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs md:text-sm space-y-1">
+                <div class="font-bold ${userAns === q.answer ? "text-emerald-700" : "text-rose-700"}">
+                  ${userAns === q.answer ? "✓ সঠিক উত্তর!" : "✗ ভুল উত্তর!"} সঠিক উত্তর: (${q.answer}) ${q.options[q.answer] || ""}
+                </div>
+                <p class="text-slate-700 leading-relaxed"><strong>ব্যাখ্যা:</strong> ${q.explanation || ""}</p>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
     }
 
-    function handlePracticeAnswer(qId, selected) {
-      userAnswers[qId] = selected;
-      document.getElementById('answeredCount').innerText = Object.keys(userAnswers).length;
+    function pickPracticeAnswer(qId, letter) {
+      state.answers[qId] = letter;
+      saveState();
+      updateStats();
       renderPractice();
     }
 
-    function setPracticeFilter(type) {
-      practiceFilter = type;
-      ['all', 'bcs', 'psc'].forEach(t => {
-        const btn = document.getElementById(`btnFilter-${t}`);
-        if (t === type) {
-          btn.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-blue-600 text-white';
-        } else {
-          btn.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200';
+    function toggleBookmark(qId) {
+      const i = state.bookmarks.indexOf(qId);
+      if (i >= 0) state.bookmarks.splice(i, 1);
+      else state.bookmarks.push(qId);
+      saveState();
+      updateStats();
+      renderPractice();
+    }
+
+    function updateStats() {
+      let correct = 0;
+      let wrong = 0;
+      allMcqs.forEach(q => {
+        const a = state.answers[q.id];
+        if (a) {
+          if (a === q.answer) correct++;
+          else wrong++;
         }
       });
+      const attempted = correct + wrong;
+      const total = allMcqs.length;
+      const pct = total ? Math.round((attempted / total) * 100) : 0;
+
+      document.getElementById("statCorrect").innerText = correct;
+      document.getElementById("statWrong").innerText = wrong;
+      document.getElementById("statAttempted").innerText = attempted;
+      document.getElementById("statTotal").innerText = total;
+      document.getElementById("progressBarFill").style.width = pct + "%";
+      document.getElementById("countWrongBtn").innerText = wrong;
+      document.getElementById("countBookmarkBtn").innerText = state.bookmarks.length;
+    }
+
+    function resetAllProgress() {
+      if (!confirm("আপনার সংরক্ষিত উত্তর ও বুকমার্ক মুছে ফেলতে চান?")) return;
+      state = { answers: {}, bookmarks: [] };
+      saveState();
+      updateStats();
       renderPractice();
     }
 
-    function filterPracticeQuestions() {
-      renderPractice();
+    // ================= EXAM MODE =================
+    function beginExam() {
+      const count = parseInt(document.getElementById("examQCount").value, 10) || 25;
+      const src = document.getElementById("examSourceType").value;
+
+      let pool = src === "all" ? allMcqs : allMcqs.filter(q => q.type === src);
+      if (!pool.length) pool = allMcqs;
+
+      const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(count, pool.length));
+      examSession = {
+        active: true,
+        timer: null,
+        secondsLeft: count * 36,
+        items: shuffled,
+        chosen: {}
+      };
+
+      document.getElementById("examSetupBox").classList.add("hidden");
+      document.getElementById("examResultBox").classList.add("hidden");
+      document.getElementById("examActiveBox").classList.remove("hidden");
+
+      renderExamPalette();
+      renderExamQuestions();
+      startExamCountdown();
     }
 
-    // Mock Test Logic
-    function startExam(count, minutes) {
-      const pool = getAllQuestions();
-      if (!pool.length) return;
-
-      examData.questions = [...pool].sort(() => 0.5 - Math.random()).slice(0, count);
-      examData.answers = {};
-      examData.active = true;
-      examData.timeLeft = minutes * 60;
-
-      document.getElementById('examSetupCard').classList.add('hidden');
-      document.getElementById('examResultCard').classList.add('hidden');
-      document.getElementById('liveExamArea').classList.remove('hidden');
-
-      renderLiveExam();
-      startTimer();
-    }
-
-    function startTimer() {
-      clearInterval(examData.timer);
-      examData.timer = setInterval(() => {
-        examData.timeLeft--;
-        if (examData.timeLeft <= 0) {
-          clearInterval(examData.timer);
-          submitExam();
-          return;
+    function startExamCountdown() {
+      clearInterval(examSession.timer);
+      updateTimerLabel();
+      examSession.timer = setInterval(() => {
+        examSession.secondsLeft--;
+        updateTimerLabel();
+        if (examSession.secondsLeft <= 0) {
+          clearInterval(examSession.timer);
+          finishExam();
         }
-        const m = Math.floor(examData.timeLeft / 60);
-        const s = examData.timeLeft % 60;
-        document.getElementById('examTimerDisplay').innerText = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
       }, 1000);
     }
 
-    function renderLiveExam() {
-      const container = document.getElementById('examQuestionsContainer');
-      const optLetters = ['ক', 'খ', 'গ', 'ঘ'];
-      let html = '';
-
-      examData.questions.forEach((q, idx) => {
-        const uAns = examData.answers[q.id];
-        html += `<div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-3">
-          <div class="text-sm font-bold text-slate-800">
-            <span class="text-blue-600 mr-1">${idx + 1}.</span> ${q.question}
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
-            ${q.options.map((opt, oIdx) => {
-              const letter = optLetters[oIdx];
-              const isSelected = uAns === letter;
-              const btnClass = isSelected ? 'bg-blue-600 text-white font-bold' : 'bg-slate-50 border border-slate-200 text-slate-700 hover:bg-slate-100';
-
-              return `<button onclick="handleExamAnswer('${q.id}', '${letter}')" class="w-full text-left p-2.5 rounded-lg text-xs md:text-sm transition-all ${btnClass}">
-                <span class="font-bold mr-1.5">${letter}.</span> ${opt}
-              </button>`;
-            }).join('')}
-          </div>
-        </div>`;
-      });
-      container.innerHTML = html;
-      document.getElementById('examProgressText').innerText = `${Object.keys(examData.answers).length}/${examData.questions.length}`;
+    function updateTimerLabel() {
+      const s = Math.max(0, examSession.secondsLeft);
+      const mm = String(Math.floor(s / 60)).padStart(2, "0");
+      const ss = String(s % 60).padStart(2, "0");
+      document.getElementById("examCountdown").innerText = `${mm}:${ss}`;
     }
 
-    function handleExamAnswer(qId, letter) {
-      examData.answers[qId] = letter;
-      renderLiveExam();
+    function renderExamPalette() {
+      const pal = document.getElementById("examPalette");
+      pal.innerHTML = examSession.items.map((q, i) => {
+        const done = Boolean(examSession.chosen[q.id]);
+        return `<a href="#exam-q-${i}" class="w-8 h-8 rounded-lg text-xs font-bold flex items-center justify-center border ${
+          done ? "bg-blue-700 text-white border-blue-700" : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+        }">${i + 1}</a>`;
+      }).join("");
+      document.getElementById("examAnsweredTracker").innerText = `${Object.keys(examSession.chosen).length}/${examSession.items.length}`;
     }
 
-    function submitExam() {
-      clearInterval(examData.timer);
+    function renderExamQuestions() {
+      const wrap = document.getElementById("examQuestionsWrap");
+      const letters = ["ক", "খ", "গ", "ঘ"];
+      wrap.innerHTML = examSession.items.map((q, i) => {
+        const picked = examSession.chosen[q.id];
+        return `
+          <div id="exam-q-${i}" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+            <div class="text-sm md:text-base font-bold text-slate-900">
+              <span class="text-blue-700 mr-1">${i + 1}.</span> ${q.question}
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+              ${letters.map(L => {
+                const active = picked === L;
+                return `
+                  <button onclick="chooseExamOption('${q.id}', '${L}')" class="w-full text-left px-3.5 py-2.5 rounded-xl border text-xs md:text-sm transition ${
+                    active ? "bg-blue-700 text-white border-blue-700 font-bold" : "bg-slate-50 text-slate-800 border-slate-200 hover:bg-slate-100"
+                  }">
+                    <span class="font-bold mr-1.5">${L}.</span> ${q.options[L] ?? ""}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function chooseExamOption(qId, letter) {
+      examSession.chosen[qId] = letter;
+      renderExamPalette();
+      renderExamQuestions();
+    }
+
+    function finishExam() {
+      clearInterval(examSession.timer);
       let correct = 0;
       let wrong = 0;
 
-      examData.questions.forEach(q => {
-        const ans = examData.answers[q.id];
+      examSession.items.forEach(q => {
+        const ans = examSession.chosen[q.id];
         if (ans) {
           if (ans === q.answer) correct++;
           else wrong++;
         }
       });
 
-      const score = (correct * 1.0) - (wrong * 0.25);
+      const score = correct * 1.0 - wrong * 0.25;
+      document.getElementById("examActiveBox").classList.add("hidden");
+      document.getElementById("examResultBox").classList.remove("hidden");
 
-      document.getElementById('liveExamArea').classList.add('hidden');
-      document.getElementById('examResultCard').classList.remove('hidden');
+      document.getElementById("sumTotal").innerText = examSession.items.length;
+      document.getElementById("sumCorrect").innerText = correct;
+      document.getElementById("sumWrong").innerText = wrong;
+      document.getElementById("sumScore").innerText = score.toFixed(2);
 
-      document.getElementById('resTotal').innerText = examData.questions.length;
-      document.getElementById('resCorrect').innerText = correct;
-      document.getElementById('resWrong').innerText = wrong;
-      document.getElementById('resScore').innerText = score.toFixed(2);
+      const revWrap = document.getElementById("examReviewWrap");
+      revWrap.innerHTML = examSession.items.map((q, i) => {
+        const ans = examSession.chosen[q.id];
+        const isRight = ans === q.answer;
+        return `
+          <div class="bg-white border ${isRight ? "border-emerald-300" : "border-rose-300"} rounded-2xl p-4 shadow-sm space-y-2 text-xs md:text-sm">
+            <div class="font-bold text-slate-900">${i + 1}. ${q.question}</div>
+            <div>আপনার উত্তর: <strong>${ans ? `${ans}. ${q.options[ans]}` : "উত্তর দেওয়া হয়নি"}</strong> | সঠিক উত্তর: <strong class="text-emerald-700">${q.answer}. ${q.options[q.answer]}</strong></div>
+            <p class="text-slate-700 bg-slate-50 p-2.5 rounded-xl"><strong>ব্যাখ্যা:</strong> ${q.explanation || ""}</p>
+          </div>
+        `;
+      }).join("");
     }
 
-    function resetExam() {
-      document.getElementById('examResultCard').classList.add('hidden');
-      document.getElementById('examSetupCard').classList.remove('hidden');
+    function backToExamSetup() {
+      document.getElementById("examResultBox").classList.add("hidden");
+      document.getElementById("examSetupBox").classList.remove("hidden");
     }
   </script>
 </body>
