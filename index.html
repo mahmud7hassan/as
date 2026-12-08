@@ -24,7 +24,7 @@
         </div>
         <div>
           <h1 class="text-lg md:text-xl font-bold text-slate-900 leading-tight">Basic View — আন্তর্জাতিক বিষয়াবলি</h1>
-          <p class="text-xs text-slate-600 font-medium">নাঈম হোসেন • পার্ট ০১ (পৃষ্ঠা ১–২৫): বিশ্ব সভ্যতা, প্রাচীন ইতিহাস ও প্রশ্নব্যাংক</p>
+          <p id="headerSubtitle" class="text-xs text-slate-600 font-medium">নাঈম হোসেন • পার্ট ০১ ও পার্ট ০২ (পৃষ্ঠা ১–৪৫)</p>
         </div>
       </div>
 
@@ -46,17 +46,21 @@
       <div id="progressBarFill" class="bg-blue-700 h-1.5 transition-all duration-300" style="width: 0%;"></div>
     </div>
 
-    <!-- Tabs -->
-    <div class="max-w-7xl mx-auto px-4 flex gap-6 text-sm font-semibold overflow-x-auto">
-      <button id="tab-theory" onclick="switchTab('theory')" class="py-3 px-1 text-slate-600 hover:text-blue-700 tab-active whitespace-nowrap">
-        📖 পূর্ণাঙ্গ থিওরি ও চার্ট
-      </button>
-      <button id="tab-practice" onclick="switchTab('practice')" class="py-3 px-1 text-slate-600 hover:text-blue-700 whitespace-nowrap">
-        ✍️ টাইপ ভিত্তিক MCQ প্র্যাকটিস
-      </button>
-      <button id="tab-exam" onclick="switchTab('exam')" class="py-3 px-1 text-slate-600 hover:text-blue-700 whitespace-nowrap">
-        ⏱️ লাইভ মক টেস্ট ও রিভিউ
-      </button>
+    <!-- Tabs & Part Switcher -->
+    <div class="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex gap-6 text-sm font-semibold overflow-x-auto">
+        <button id="tab-theory" onclick="switchTab('theory')" class="py-3 px-1 text-slate-600 hover:text-blue-700 tab-active whitespace-nowrap">
+          📖 পূর্ণাঙ্গ থিওরি ও চার্ট
+        </button>
+        <button id="tab-practice" onclick="switchTab('practice')" class="py-3 px-1 text-slate-600 hover:text-blue-700 whitespace-nowrap">
+          ✍️ টাইপ ভিত্তিক MCQ প্র্যাকটিস
+        </button>
+        <button id="tab-exam" onclick="switchTab('exam')" class="py-3 px-1 text-slate-600 hover:text-blue-700 whitespace-nowrap">
+          ⏱️ লাইভ মক টেস্ট ও রিভিউ
+        </button>
+      </div>
+
+      <div id="partSwitcherWrap" class="flex items-center gap-1.5 py-2 text-xs font-bold"></div>
     </div>
   </header>
 
@@ -64,21 +68,32 @@
 
     <!-- Missing Data File Banner -->
     <div id="missingDataBanner" class="hidden bg-rose-50 border border-rose-300 text-rose-900 p-4 rounded-xl text-sm">
-      <strong>ফাইল পাওয়া যায়নি:</strong> <code>basic_view_part01_civilization.js</code> ফাইলটি <code>index.html</code>-এর একই ফোল্ডারে বা GitHub Repository-এর রুট ডিরেক্টরিতে রাখুন।
+      <strong>ডেটা ফাইল পাওয়া যায়নি:</strong> <code>basic_view_part01_civilization.js</code> অথবা <code>basic_view_part02_revolutions.js</code> ফাইলগুলো <code>index.html</code>-এর একই ফোল্ডারে বা GitHub Repository-এর রুট ডিরেক্টরিতে রাখুন।
     </div>
 
     <!-- ================= TAB 1: THEORY ================= -->
-    <section id="view-theory" class="space-y-6">
+    <section id="view-theory" class="space-y-4">
+      <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-2">
+        <input
+          type="text"
+          id="theorySearchInput"
+          oninput="renderTheory()"
+          placeholder="থিওরি বা টপিক খুঁজুন (যেমন: রেনেসাঁ, সিন্ধু, ফরাসি, হংকং, ওয়েস্টফেলিয়া)..."
+          class="border border-slate-300 rounded-xl px-3.5 py-2 text-sm w-full md:w-96 focus:outline-none focus:ring-2 focus:ring-blue-600"
+        />
+        <div class="flex gap-2 text-xs font-bold">
+          <button onclick="expandAllTheory(true)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700">সব খুলুন</button>
+          <button onclick="expandAllTheory(false)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700">সব বন্ধ করুন</button>
+        </div>
+      </div>
       <div id="theoryAccordionContainer" class="space-y-4"></div>
     </section>
 
     <!-- ================= TAB 2: PRACTICE ================= -->
     <section id="view-practice" class="hidden space-y-4">
-
-      <!-- Type Filter Bar -->
       <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="text-sm font-bold text-slate-800">টাইপ নির্বাচন করুন:</span>
+        <div class="space-y-2">
+          <span class="text-sm font-bold text-slate-800 block">টাইপ / অধ্যায় নির্বাচন করুন:</span>
           <div id="typeFilterButtons" class="flex flex-wrap gap-2"></div>
         </div>
 
@@ -114,7 +129,7 @@
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">প্রশ্নের সংখ্যা</label>
             <select id="examQCount" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold">
-              <option value="15">১৫টি প্রশ্ন (১০ মিনিট)</option>
+              <option value="15">১৫টি প্রশ্ন (৯ মিনিট)</option>
               <option value="25" selected>২৫টি প্রশ্ন (১৫ মিনিট)</option>
               <option value="50">৫০টি প্রশ্ন (৩০ মিনিট)</option>
               <option value="100">১০০টি প্রশ্ন (৬০ মিনিট)</option>
@@ -122,12 +137,7 @@
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">প্রশ্নের উৎস / টাইপ</label>
-            <select id="examSourceType" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold">
-              <option value="all">সব প্রশ্ন (বিসিএস + পিএসসি)</option>
-              <option value="bcs_50_35">৫০তম - ৩৫তম বিসিএস</option>
-              <option value="bcs_34_10">৩৪তম - ১০তম বিসিএস</option>
-              <option value="psc_all">পিএসসি ও অন্যান্য পরীক্ষা (০১-১৮৪)</option>
-            </select>
+            <select id="examSourceType" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold"></select>
           </div>
         </div>
 
@@ -150,9 +160,7 @@
           </button>
         </div>
 
-        <!-- Question Palette -->
         <div id="examPalette" class="bg-white border border-slate-200 rounded-2xl p-3 shadow-sm flex flex-wrap gap-1.5"></div>
-
         <div id="examQuestionsWrap" class="space-y-4"></div>
       </div>
 
@@ -190,19 +198,26 @@
   </main>
 
   <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
-    Basic View (নাঈম হোসেন) • পার্ট ০১ (পৃষ্ঠা ১–২৫) • GitHub Pages Interactive Study & Exam Portal
+    Basic View (নাঈম হোসেন) • মডুলার GitHub Pages Interactive Study & Exam Portal
   </footer>
 
-  <!-- পার্ট ০১ ডেটা ফাইল (window.BASIC_VIEW_DATA_PART_1) -->
+  <!-- ডেটা ফাইলসমূহ (একই ফোল্ডারে রাখুন) -->
   <script src="basic_view_part01_civilization.js"></script>
+  <script src="basic_view_part02_revolutions.js"></script>
 
   <script>
-    const STORAGE_KEY = "basic_view_part1_state_v1";
-    let allMcqs = [];
+    const STORAGE_KEY = "basic_view_all_parts_state_v2";
+    let loadedParts = [];
+    let activePart = "all";
     let activeTypeFilter = "all";
     let activeSubFilter = "all";
     let state = { answers: {}, bookmarks: [] };
     let examSession = { active: false, timer: null, secondsLeft: 0, items: [], chosen: {} };
+
+    function cleanText(val) {
+      if (!val) return "";
+      return String(val).replace(/\s*\[cite:\s*[\d,\s]+\]/g, "").trim();
+    }
 
     function loadState() {
       try {
@@ -220,20 +235,67 @@
       } catch (e) {}
     }
 
+    function collectParts() {
+      loadedParts = [];
+      if (window.BASIC_VIEW_DATA_PART_1) {
+        const p1 = window.BASIC_VIEW_DATA_PART_1;
+        const p1Mcqs = [...(p1.bcsQuestions || []), ...(p1.pscQuestions || [])].map(q => ({ ...q, partId: "part1" }));
+        loadedParts.push({
+          id: "part1",
+          shortLabel: "পার্ট ০১ (পৃষ্ঠা ১–২৩)",
+          types: [
+            { id: "bcs_50_35", label: "৫০তম–৩৫তম বিসিএস" },
+            { id: "bcs_34_10", label: "৩৪তম–১০তম বিসিএস" },
+            { id: "psc_all", label: "পিএসসি ও অন্যান্য (০১–১৮৪)" }
+          ],
+          theory: (p1.theory || []).map(t => ({ ...t, partId: "part1" })),
+          mcqs: p1Mcqs
+        });
+      }
+      if (window.BASIC_VIEW_DATA_PART_2) {
+        const p2 = window.BASIC_VIEW_DATA_PART_2;
+        const p2Mcqs = (p2.questions || []).map(q => ({ ...q, partId: "part2" }));
+        loadedParts.push({
+          id: "part2",
+          shortLabel: "পার্ট ০২ (পৃষ্ঠা ২৪–৪৫)",
+          types: (p2.metadata && p2.metadata.types) ? p2.metadata.types : [],
+          theory: (p2.theory || []).map(t => ({ ...t, partId: "part2" })),
+          mcqs: p2Mcqs
+        });
+      }
+    }
+
+    function getCurrentTheories() {
+      if (activePart === "all") return loadedParts.flatMap(p => p.theory);
+      const found = loadedParts.find(p => p.id === activePart);
+      return found ? found.theory : [];
+    }
+
+    function getCurrentMcqs() {
+      if (activePart === "all") return loadedParts.flatMap(p => p.mcqs);
+      const found = loadedParts.find(p => p.id === activePart);
+      return found ? found.mcqs : [];
+    }
+
+    function getCurrentTypes() {
+      if (activePart === "all") return loadedParts.flatMap(p => p.types);
+      const found = loadedParts.find(p => p.id === activePart);
+      return found ? found.types : [];
+    }
+
     window.addEventListener("DOMContentLoaded", () => {
       loadState();
-      const raw = window.BASIC_VIEW_DATA_PART_1;
-      if (!raw) {
+      collectParts();
+
+      if (!loadedParts.length) {
         document.getElementById("missingDataBanner").classList.remove("hidden");
         return;
       }
 
-      const bcsList = Array.isArray(raw.bcsQuestions) ? raw.bcsQuestions : [];
-      const pscList = Array.isArray(raw.pscQuestions) ? raw.pscQuestions : [];
-      allMcqs = [...bcsList, ...pscList];
-
-      renderTheory(raw.theory || []);
-      renderTypeButtons(bcsList.length, pscList.length);
+      renderPartSwitcher();
+      populateExamSourceDropdown();
+      renderTheory();
+      renderTypeButtons();
       updateStats();
       renderPractice();
     });
@@ -245,16 +307,56 @@
       });
     }
 
-    function cleanText(val) {
-      if (!val) return "";
-      return String(val).replace(/\s*\[cite:\s*[\d,\s]+\]/g, "").trim();
+    function renderPartSwitcher() {
+      const wrap = document.getElementById("partSwitcherWrap");
+      const btns = [{ id: "all", label: "সব পার্ট" }, ...loadedParts.map(p => ({ id: p.id, label: p.shortLabel }))];
+      wrap.innerHTML = btns.map(b => `
+        <button onclick="selectPart('${b.id}')" class="px-2.5 py-1 rounded-lg border transition ${
+          activePart === b.id ? "bg-blue-700 text-white border-blue-700" : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+        }">${b.label}</button>
+      `).join("");
     }
 
-    function renderTheory(theorySections) {
-      const container = document.getElementById("theoryAccordionContainer");
-      let html = "";
+    function selectPart(partId) {
+      activePart = partId;
+      activeTypeFilter = "all";
+      renderPartSwitcher();
+      renderTheory();
+      renderTypeButtons();
+      updateStats();
+      renderPractice();
+    }
 
-      theorySections.forEach((sec, idx) => {
+    function populateExamSourceDropdown() {
+      const sel = document.getElementById("examSourceType");
+      const allTypes = loadedParts.flatMap(p => p.types);
+      let opts = `<option value="all">সব পার্টের সব প্রশ্ন</option>`;
+      loadedParts.forEach(p => {
+        opts += `<option value="part:${p.id}">${p.shortLabel} — সব প্রশ্ন (${p.mcqs.length})</option>`;
+      });
+      allTypes.forEach(t => {
+        const cnt = loadedParts.flatMap(p => p.mcqs).filter(q => q.type === t.id).length;
+        if (cnt > 0) opts += `<option value="type:${t.id}">${t.label} (${cnt})</option>`;
+      });
+      sel.innerHTML = opts;
+    }
+
+    function renderTheory() {
+      const container = document.getElementById("theoryAccordionContainer");
+      const kw = (document.getElementById("theorySearchInput")?.value || "").trim().toLowerCase();
+      let sections = getCurrentTheories();
+
+      if (kw) {
+        sections = sections.filter(sec => JSON.stringify(sec).toLowerCase().includes(kw));
+      }
+
+      if (!sections.length) {
+        container.innerHTML = `<div class="bg-white border border-slate-200 rounded-2xl p-8 text-center text-sm text-slate-500">কোনো থিওরি পাওয়া যায়নি।</div>`;
+        return;
+      }
+
+      let html = "";
+      sections.forEach((sec, idx) => {
         const headingText = cleanText(sec.title || sec.topic || "অধ্যায় তথ্য");
         const pageBadge = cleanText(sec.page || "");
         const noteText = cleanText(sec.note || "");
@@ -267,10 +369,10 @@
                 ${pageBadge ? `<span class="text-xs font-bold text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-full mr-2">${pageBadge}</span>` : ""}
                 <span class="text-base md:text-lg font-bold text-slate-900">${headingText}</span>
               </div>
-              <span id="th-icon-${idx}" class="text-slate-500 font-bold text-lg">−</span>
+              <span class="text-slate-500 font-bold text-lg">▾</span>
             </button>
 
-            <div id="th-body-${idx}" class="p-5 space-y-4 text-sm text-slate-800 leading-relaxed">
+            <div id="th-body-${idx}" class="theory-body p-5 space-y-4 text-sm text-slate-800 leading-relaxed">
               ${noteText ? `<div class="bg-amber-50 border border-amber-200 text-amber-950 p-3.5 rounded-xl">${noteText}</div>` : ""}
 
               ${lines.length ? `
@@ -337,16 +439,21 @@
       if (el) el.classList.toggle("hidden");
     }
 
-    function renderTypeButtons(bcsCount, pscCount) {
-      const bcs50_35 = allMcqs.filter(q => q.type === "bcs_50_35").length;
-      const bcs34_10 = allMcqs.filter(q => q.type === "bcs_34_10").length;
+    function expandAllTheory(open) {
+      document.querySelectorAll(".theory-body").forEach(el => {
+        el.classList.toggle("hidden", !open);
+      });
+    }
 
-      const filters = [
-        { key: "all", label: `সব প্রশ্ন (${allMcqs.length})` },
-        { key: "bcs_50_35", label: `৫০তম–৩৫তম বিসিএস (${bcs50_35})` },
-        { key: "bcs_34_10", label: `৩৪তম–১০তম বিসিএস (${bcs34_10})` },
-        { key: "psc_all", label: `পিএসসি ও অন্যান্য পরীক্ষা ০১–১৮৪ (${pscCount})` }
-      ];
+    function renderTypeButtons() {
+      const mcqs = getCurrentMcqs();
+      const types = getCurrentTypes();
+      const filters = [{ key: "all", label: `সব প্রশ্ন (${mcqs.length})` }];
+
+      types.forEach(t => {
+        const cnt = mcqs.filter(q => q.type === t.id).length;
+        if (cnt > 0) filters.push({ key: t.id, label: `${t.label} (${cnt})` });
+      });
 
       const wrap = document.getElementById("typeFilterButtons");
       wrap.innerHTML = filters.map(f => {
@@ -359,9 +466,7 @@
 
     function selectTypeFilter(key) {
       activeTypeFilter = key;
-      const bcsCount = allMcqs.filter(q => q.type.startsWith("bcs")).length;
-      const pscCount = allMcqs.filter(q => q.type === "psc_all").length;
-      renderTypeButtons(bcsCount, pscCount);
+      renderTypeButtons();
       renderPractice();
     }
 
@@ -369,17 +474,15 @@
       activeSubFilter = sub;
       ["all", "wrong", "bookmark"].forEach(s => {
         const btn = document.getElementById(`subFilter-${s}`);
-        if (s === sub) {
-          btn.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white";
-        } else {
-          btn.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200";
-        }
+        btn.className = s === sub
+          ? "px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white"
+          : "px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200";
       });
       renderPractice();
     }
 
     function getFilteredMcqs() {
-      let list = allMcqs;
+      let list = getCurrentMcqs();
       if (activeTypeFilter !== "all") {
         list = list.filter(q => q.type === activeTypeFilter);
       }
@@ -479,17 +582,20 @@
     }
 
     function updateStats() {
+      const mcqs = getCurrentMcqs();
       let correct = 0;
       let wrong = 0;
-      allMcqs.forEach(q => {
+      let bmk = 0;
+      mcqs.forEach(q => {
         const a = state.answers[q.id];
         if (a) {
           if (a === q.answer) correct++;
           else wrong++;
         }
+        if (state.bookmarks.includes(q.id)) bmk++;
       });
       const attempted = correct + wrong;
-      const total = allMcqs.length;
+      const total = mcqs.length;
       const pct = total ? Math.round((attempted / total) * 100) : 0;
 
       document.getElementById("statCorrect").innerText = correct;
@@ -498,7 +604,7 @@
       document.getElementById("statTotal").innerText = total;
       document.getElementById("progressBarFill").style.width = pct + "%";
       document.getElementById("countWrongBtn").innerText = wrong;
-      document.getElementById("countBookmarkBtn").innerText = state.bookmarks.length;
+      document.getElementById("countBookmarkBtn").innerText = bmk;
     }
 
     function resetAllProgress() {
@@ -513,15 +619,23 @@
     function beginExam() {
       const count = parseInt(document.getElementById("examQCount").value, 10) || 25;
       const src = document.getElementById("examSourceType").value;
+      const allPool = loadedParts.flatMap(p => p.mcqs);
 
-      let pool = src === "all" ? allMcqs : allMcqs.filter(q => q.type === src);
-      if (!pool.length) pool = allMcqs;
+      let pool = allPool;
+      if (src.startsWith("part:")) {
+        const pid = src.slice(5);
+        pool = allPool.filter(q => q.partId === pid);
+      } else if (src.startsWith("type:")) {
+        const tid = src.slice(5);
+        pool = allPool.filter(q => q.type === tid);
+      }
+      if (!pool.length) pool = allPool;
 
       const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(count, pool.length));
       examSession = {
         active: true,
         timer: null,
-        secondsLeft: count * 36,
+        secondsLeft: shuffled.length * 36,
         items: shuffled,
         chosen: {}
       };
