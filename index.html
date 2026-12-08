@@ -43,7 +43,7 @@
         </div>
         <div>
           <h1 class="text-lg md:text-xl font-bold text-slate-900 dark:text-white leading-tight">MAHMUD SUST EEE — BCS স্টাডি পোর্টাল</h1>
-          <p id="headerSubtitle" class="text-xs text-slate-600 dark:text-slate-400 font-medium">Basic View (পার্ট ০১–০৮) • দৈনিক পত্রিকা (৭ ও ৮ ডিসেম্বর ২০২৬)</p>
+          <p id="headerSubtitle" class="text-xs text-slate-600 dark:text-slate-400 font-medium">বিসিএস আন্তর্জাতিক বিষয়াবলি, কারেন্ট অ্যাফেয়ার্স ও মক টেস্ট পোর্টাল</p>
         </div>
       </div>
 
@@ -141,7 +141,16 @@
         <div class="pt-2 border-t border-white/15 space-y-3">
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-xs font-bold text-blue-100">১. তারিখ নির্বাচন করুন:</span>
-            <div id="npDateButtons" class="flex flex-wrap gap-2"></div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="npPrevDateBtn" onclick="stepNpDate(1)" title="আগের দিন" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition disabled:opacity-40 disabled:cursor-not-allowed">
+                ◀ আগের দিন
+              </button>
+              <select id="npDateSelect" onchange="selectNpDate(this.value)" class="bg-white text-slate-900 font-bold text-xs sm:text-sm px-3 py-1.5 rounded-xl shadow focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer"></select>
+              <button id="npNextDateBtn" onclick="stepNpDate(-1)" title="পরের দিন" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition disabled:opacity-40 disabled:cursor-not-allowed">
+                পরের দিন ▶
+              </button>
+              <span id="npArchiveCountBadge" class="text-[11px] font-bold bg-black/25 text-blue-100 px-2.5 py-1 rounded-lg"></span>
+            </div>
           </div>
 
           <!-- Step 2: Newspaper Selector (Revealed on Date Click) -->
@@ -644,15 +653,37 @@
       document.getElementById("npTotalMcqBadge").innerText = filterNpList(obj.mcqs || []).length;
       document.getElementById("npTotalQaBadge").innerText = filterNpList(obj.writtenQA || []).length;
 
-      // 1. Date buttons
-      const dateWrap = document.getElementById("npDateButtons");
-      dateWrap.innerHTML = npDates.map(dId => {
-        const item = window.BCS_NEWSPAPER_DATA[dId];
-        const active = dId === npActiveDate;
-        return `<button onclick="selectNpDate('${dId}')" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition ${
-          active ? "bg-white text-blue-800 shadow" : "bg-white/15 text-white hover:bg-white/25"
-        }">📅 ${item.dateBn} <span class="opacity-75 font-normal">(${item.banglaDate})</span></button>`;
+      // 1. Scalable Date Dropdown (grouped by Year-Month) + Prev/Next
+      const dateSel = document.getElementById("npDateSelect");
+      const groups = {};
+      npDates.forEach(dId => {
+        const ym = dId.slice(0, 7);
+        if (!groups[ym]) groups[ym] = [];
+        groups[ym].push(dId);
+      });
+      const bnMonths = {
+        "01": "জানুয়ারি", "02": "ফেব্রুয়ারি", "03": "মার্চ", "04": "এপ্রিল",
+        "05": "মে", "06": "জুন", "07": "জুলাই", "08": "আগস্ট",
+        "09": "সেপ্টেম্বর", "10": "অক্টোবর", "11": "নভেম্বর", "12": "ডিসেম্বর"
+      };
+      const toBnNum = s => String(s).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+      dateSel.innerHTML = Object.keys(groups).sort().reverse().map(ym => {
+        const [yr, mo] = ym.split("-");
+        const grpLabel = `${bnMonths[mo] || mo} ${toBnNum(yr)}`;
+        const opts = groups[ym].map(dId => {
+          const item = window.BCS_NEWSPAPER_DATA[dId];
+          return `<option value="${dId}" ${dId === npActiveDate ? "selected" : ""}>📅 ${item.dateBn} (${item.banglaDate})</option>`;
+        }).join("");
+        return `<optgroup label="${grpLabel}">${opts}</optgroup>`;
       }).join("");
+
+      const curIdx = npDates.indexOf(npActiveDate);
+      const prevBtn = document.getElementById("npPrevDateBtn");
+      const nextBtn = document.getElementById("npNextDateBtn");
+      if (prevBtn) prevBtn.disabled = curIdx >= npDates.length - 1;
+      if (nextBtn) nextBtn.disabled = curIdx <= 0;
+      const archBadge = document.getElementById("npArchiveCountBadge");
+      if (archBadge) archBadge.innerText = `আর্কাইভ: ${toBnNum(npDates.length)} দিন`;
 
       // 2. Paper selector buttons
       const paperWrap = document.getElementById("npPaperButtons");
@@ -686,6 +717,14 @@
       const row = document.getElementById("npPaperSelectorRow");
       if (row) row.classList.remove("hidden");
       renderNewspaperPortal();
+    }
+
+    function stepNpDate(delta) {
+      const idx = npDates.indexOf(npActiveDate);
+      const nextIdx = idx + delta;
+      if (nextIdx >= 0 && nextIdx < npDates.length) {
+        selectNpDate(npDates[nextIdx]);
+      }
     }
 
     function selectNpPaper(pid) {
