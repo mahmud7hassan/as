@@ -1,1 +1,1985 @@
-j
+<!DOCTYPE html>
+<html lang="bn" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Basic View: বিশ্ব ইতিহাস ও আন্তর্জাতিক বিষয়াবলি - Mastery Hub</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- KaTeX for crisp rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Hind Siliguri"', '"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532d',
+            },
+            accent: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.4); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(107, 114, 128, 0.7); }
+    .custom-shadow { box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05); }
+    .badge-bcs { background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: white; }
+  </style>
+</head>
+<body class="h-full bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200">
+
+  <!-- ================= HEADER ================= -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 lg:px-6 py-2.5 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <button id="sidebarToggleBtn" class="lg:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <i class="fa-solid fa-bars-staggered text-lg"></i>
+      </button>
+
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-brand-600 to-teal-500 flex items-center justify-center text-white shadow-md shadow-brand-500/20">
+          <i class="fa-solid fa-book-open-reader text-lg"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base font-bold text-slate-900 dark:text-white leading-tight">BASIC VIEW</h1>
+            <span class="text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 px-2 py-0.5 rounded-full border border-amber-300 dark:border-amber-800">
+              নাঈম হোসেন স্পেশাল
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">আন্তর্জাতিক বিষয়াবলি : ১ম অধ্যায় (বৈশ্বিক ইতিহাস ও সভ্যতা)</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center Search -->
+    <div class="flex-1 max-w-md hidden md:block">
+      <div class="relative">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+        <input 
+          id="globalSearchInput" 
+          type="text" 
+          placeholder="অনুসন্ধান করুন (যেমন: মেসোপটেমিয়া, বাস্তিল দুর্গ, লেনিন, ট্রাফালগার, ৪৭তম বিসিএস)..." 
+          class="w-full pl-9 pr-8 py-1.5 text-xs rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-transparent focus:border-brand-500 focus:bg-white dark:focus:bg-slate-900 outline-none transition"
+        >
+        <button id="clearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+          <i class="fa-solid fa-circle-xmark text-xs"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Right Actions -->
+    <div class="flex items-center gap-2">
+      <button id="openDataModalBtn" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-brand-500 transition">
+        <i class="fa-solid fa-database text-brand-600"></i>
+        <span class="hidden sm:inline">ডাটা ম্যানেজার</span>
+      </button>
+
+      <button id="themeToggleBtn" class="w-9 h-9 flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:text-brand-600 transition">
+        <i class="fa-solid fa-moon dark:hidden"></i>
+        <i class="fa-solid fa-sun hidden dark:inline"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Search -->
+  <div class="md:hidden px-4 py-2 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+    <div class="relative">
+      <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+      <input id="mobileSearchInput" type="text" placeholder="নোট বা প্রশ্ন খুঁজুন..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-brand-500 outline-none">
+    </div>
+  </div>
+
+  <!-- ================= WORKSPACE ================= -->
+  <div class="flex-1 flex overflow-hidden">
+
+    <!-- 1. SIDEBAR -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 w-72 lg:w-80 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out lg:static">
+      
+      <!-- Module Selector -->
+      <div class="p-3.5 border-b border-slate-200 dark:border-slate-800">
+        <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">বিষয়ভিত্তিক অধ্যায়</label>
+        <select id="moduleFilterSelect" class="w-full text-xs font-semibold p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none focus:border-brand-500">
+          <option value="all">সকল টপিক (All Types)</option>
+          <option value="civilization">১. বিশ্ব সভ্যতা (Civilizations)</option>
+          <option value="thinkers">২. প্রাচীন দার্শনিক ও রাষ্ট্রচিন্তা</option>
+          <option value="renaissance">৩. রেনেসাঁ ও চিত্রকলা (Arts)</option>
+          <option value="revolutions">৪. বিশ্বের ঐতিহাসিক বিপ্লবসমূহ</option>
+          <option value="wars">৫. ঐতিহাসিক যুদ্ধ ও চুক্তি (Pre-1914)</option>
+        </select>
+      </div>
+
+      <!-- Quick Progress Widget -->
+      <div class="p-3.5 border-b border-slate-100 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-900/40">
+        <div class="flex justify-between items-center mb-1 text-xs font-semibold">
+          <span class="text-slate-500">MCQ সমাধান অগ্রগতি</span>
+          <span id="overallProgressText" class="text-brand-600 dark:text-brand-400">0%</span>
+        </div>
+        <div class="w-full bg-slate-200 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+          <div id="overallProgressBar" class="bg-brand-500 h-full rounded-full transition-all duration-300 w-0"></div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 mt-2.5 text-center text-[11px]">
+          <div class="bg-white dark:bg-slate-800 p-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
+            <span class="block text-slate-400 text-[10px]">মোট প্রশ্ন</span>
+            <span id="statTotal" class="font-bold text-slate-800 dark:text-slate-100 text-sm">0</span>
+          </div>
+          <div class="bg-emerald-50 dark:bg-emerald-950/40 p-1.5 rounded-xl border border-emerald-200 dark:border-emerald-800">
+            <span class="block text-emerald-600 dark:text-emerald-400 text-[10px]">সঠিক</span>
+            <span id="statCorrect" class="font-bold text-emerald-700 dark:text-emerald-300 text-sm">0</span>
+          </div>
+          <div class="bg-rose-50 dark:bg-rose-950/40 p-1.5 rounded-xl border border-rose-200 dark:border-rose-800">
+            <span class="block text-rose-600 dark:text-rose-400 text-[10px]">ভুল</span>
+            <span id="statWrong" class="font-bold text-rose-700 dark:text-rose-300 text-sm">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Filter Tags -->
+      <div class="px-3.5 pt-2.5 pb-1.5 flex gap-1.5" id="quickFilterGroup">
+        <button data-filter="all" class="quick-filter-btn flex-1 py-1 text-xs rounded-lg font-semibold bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-400 border border-brand-300 dark:border-brand-800 text-center">
+          সকল
+        </button>
+        <button data-filter="bookmarked" class="quick-filter-btn flex-1 py-1 text-xs rounded-lg text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-center">
+          <i class="fa-solid fa-bookmark text-amber-500 mr-1 text-[10px]"></i>বুকমার্ক
+        </button>
+        <button data-filter="wrong" class="quick-filter-btn flex-1 py-1 text-xs rounded-lg text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-center">
+          <i class="fa-solid fa-triangle-exclamation text-rose-500 mr-1 text-[10px]"></i>ভুল
+        </button>
+      </div>
+
+      <!-- Types Navigation List -->
+      <div class="flex-1 overflow-y-auto px-3 py-2 space-y-1.5" id="typesNavList"></div>
+
+      <!-- Bottom Reset -->
+      <div class="p-3 border-t border-slate-200 dark:border-slate-800">
+        <button id="resetProgressBtn" class="w-full py-1.5 rounded-xl text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30 text-xs font-semibold transition flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-rotate-right text-[11px]"></i>
+          <span>কুইজ রেকর্ড রিসেট করুন</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Overlay -->
+    <div id="sidebarOverlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-20 hidden lg:hidden"></div>
+
+    <!-- 2. MAIN CONTENT -->
+    <main class="flex-1 flex flex-col h-full overflow-hidden bg-slate-50 dark:bg-slate-950">
+
+      <!-- View Modes Sub-Header Bar (3 Tabs) -->
+      <div class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 lg:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+          <button id="tabTheoryBtn" class="mode-tab-btn px-3 sm:px-4 py-1.5 text-xs font-bold rounded-lg transition-all bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs flex items-center gap-2">
+            <i class="fa-solid fa-book-bookmark text-brand-600"></i>
+            <span>থিওরি ও চার্ট</span>
+          </button>
+          <button id="tabPracticeBtn" class="mode-tab-btn px-3 sm:px-4 py-1.5 text-xs font-bold rounded-lg transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-2">
+            <i class="fa-solid fa-list-check text-accent-600"></i>
+            <span>MCQ প্র্যাকটিস (<span id="typeMcqCount">0</span>)</span>
+          </button>
+          <button id="tabExamBtn" class="mode-tab-btn px-3 sm:px-4 py-1.5 text-xs font-bold rounded-lg transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-2">
+            <i class="fa-solid fa-stopwatch text-amber-500"></i>
+            <span>মক টেস্ট (Exam)</span>
+          </button>
+        </div>
+
+        <span id="currentTypeBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-brand-100 text-brand-800 dark:bg-brand-950 dark:text-brand-300 border border-brand-300 dark:border-brand-800">
+          <i class="fa-solid fa-tag text-[10px]"></i>
+          <span id="currentTypeBadgeText">টপিক</span>
+        </span>
+      </div>
+
+      <!-- Content Scrollable Body -->
+      <div class="flex-1 overflow-y-auto p-4 lg:p-6" id="mainScrollArea">
+        
+        <!-- ================= TAB 1: THEORY ================= -->
+        <div id="theoryTabContent" class="max-w-4xl mx-auto space-y-5"></div>
+
+        <!-- ================= TAB 2: MCQ PRACTICE ================= -->
+        <div id="practiceTabContent" class="max-w-4xl mx-auto space-y-4 hidden">
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 custom-shadow">
+            <div class="text-xs">
+              <span class="text-slate-500">বর্তমান অধ্যায়:</span>
+              <strong id="practiceFilterTitle" class="ml-1 text-slate-800 dark:text-slate-200">সকল প্রশ্ন</strong>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="revealAllExplanationsBtn" class="text-xs font-semibold px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition">
+                <i class="fa-regular fa-eye mr-1"></i>সকল ব্যাখ্যা উন্মুক্ত করুন
+              </button>
+            </div>
+          </div>
+
+          <!-- MCQs List -->
+          <div id="practiceMcqList" class="space-y-4"></div>
+        </div>
+
+        <!-- ================= TAB 3: TIMED MOCK TEST ================= -->
+        <div id="examTabContent" class="max-w-4xl mx-auto hidden">
+          
+          <!-- Start View -->
+          <div id="examStartView" class="bg-white dark:bg-slate-900 rounded-3xl p-6 lg:p-10 border border-slate-200 dark:border-slate-800 text-center custom-shadow">
+            <div class="w-16 h-16 rounded-3xl bg-amber-50 dark:bg-amber-950/60 text-amber-500 flex items-center justify-center text-2xl mx-auto mb-4 border border-amber-200 dark:border-amber-800">
+              <i class="fa-solid fa-stopwatch"></i>
+            </div>
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Basic View স্পেশাল টাইমড মক টেস্ট</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto mb-6 leading-relaxed">
+              বিসিএস ও অন্যান্য সরকারি চাকরির অনুরূপ বাস্তবধর্মী টেস্ট দিন। প্রতি প্রশ্নে ৩০ সেকেন্ড বরাদ্দ এবং ভুল উত্তরের জন্য ০.২৫ নম্বর কাটা যাবে।
+            </p>
+
+            <div class="max-w-xs mx-auto space-y-2.5 mb-6 text-left text-xs bg-slate-50 dark:bg-slate-800/50 p-4 rounded-2xl border border-slate-200 dark:border-slate-700">
+              <div class="flex justify-between text-slate-600 dark:text-slate-300">
+                <span>বর্তমান টপিকে মোট প্রশ্ন:</span>
+                <span id="examQuestionsCount" class="font-bold text-slate-900 dark:text-white">0 টি</span>
+              </div>
+              <div class="flex justify-between text-slate-600 dark:text-slate-300">
+                <span>মোট সময় বরাদ্দ:</span>
+                <span id="examEstimatedTime" class="font-bold text-amber-600 dark:text-amber-400">0 মিনিট</span>
+              </div>
+              <div class="flex justify-between text-slate-600 dark:text-slate-300">
+                <span>সঠিক উত্তরে:</span>
+                <span class="font-bold text-emerald-600">+১.০০ নম্বর</span>
+              </div>
+              <div class="flex justify-between text-slate-600 dark:text-slate-300">
+                <span>ভুল উত্তরে (নেগেটিভ):</span>
+                <span class="font-bold text-rose-500">-০.২৫ নম্বর</span>
+              </div>
+            </div>
+
+            <button id="startExamBtn" class="px-7 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs shadow-lg shadow-brand-500/25 transition">
+              <i class="fa-solid fa-play mr-1.5"></i> পরীক্ষা শুরু করুন
+            </button>
+          </div>
+
+          <!-- Active Exam View -->
+          <div id="examActiveView" class="hidden space-y-4">
+            <div class="sticky top-0 z-20 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md p-4 rounded-2xl border border-slate-200 dark:border-slate-800 custom-shadow flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-500 flex items-center justify-center font-mono font-bold text-sm border border-amber-200 dark:border-amber-800">
+                  <i class="fa-regular fa-clock"></i>
+                </div>
+                <div>
+                  <span class="text-[10px] uppercase font-bold text-slate-400 block">অবশিষ্ট সময়</span>
+                  <span id="examTimerDisplay" class="font-mono text-base font-bold text-rose-600 dark:text-rose-400">00:00</span>
+                </div>
+              </div>
+
+              <div class="text-xs text-slate-500">
+                উত্তর প্রদান: <span id="examAnsweredCount" class="font-bold text-brand-600 dark:text-brand-400">0</span> / <span id="examTotalQuestionsCount">0</span>
+              </div>
+
+              <button id="submitExamBtn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md shadow-emerald-500/20 transition">
+                <i class="fa-solid fa-flag-checkered mr-1.5"></i> সাবমিট করুন
+              </button>
+            </div>
+
+            <!-- Question Palette -->
+            <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+              <span class="text-[11px] font-bold text-slate-400 block mb-2 uppercase">প্রশ্ন প্যালেট:</span>
+              <div id="examQuestionPalette" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- Question Card -->
+            <div id="examActiveQuestionCard" class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 custom-shadow space-y-5"></div>
+
+            <!-- Nav Controls -->
+            <div class="flex items-center justify-between">
+              <button id="examPrevBtn" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">
+                <i class="fa-solid fa-arrow-left mr-1"></i> পূর্ববর্তী
+              </button>
+              <button id="examNextBtn" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold hover:bg-brand-700 shadow-sm">
+                পরবর্তী <i class="fa-solid fa-arrow-right ml-1"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Result View -->
+          <div id="examResultView" class="hidden space-y-6">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 lg:p-8 border border-slate-200 dark:border-slate-800 text-center custom-shadow">
+              <div class="w-16 h-16 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-3xl mx-auto mb-3">
+                <i class="fa-solid fa-trophy"></i>
+              </div>
+              <h2 class="text-xl font-bold text-slate-900 dark:text-white">মক টেস্টের ফলাফল</h2>
+              <p class="text-xs text-slate-500 mt-1">আপনার অর্জিত নম্বর ও মূল্যায়ন তালিকা</p>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl mx-auto my-6 text-xs">
+                <div class="p-3 bg-slate-50 dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+                  <span class="text-slate-400 text-[10px] block">অর্জিত মোট নম্বর</span>
+                  <span id="resTotalScore" class="text-base font-bold text-brand-600 dark:text-brand-400">0.00</span>
+                </div>
+                <div class="p-3 bg-emerald-50 dark:bg-emerald-950/40 rounded-2xl border border-emerald-200 dark:border-emerald-800">
+                  <span class="text-emerald-600 dark:text-emerald-400 text-[10px] block">সঠিক উত্তর (+১)</span>
+                  <span id="resCorrectCount" class="text-base font-bold text-emerald-700 dark:text-emerald-300">0</span>
+                </div>
+                <div class="p-3 bg-rose-50 dark:bg-rose-950/40 rounded-2xl border border-rose-200 dark:border-rose-800">
+                  <span class="text-rose-600 dark:text-rose-400 text-[10px] block">ভুল উত্তর (-০.২৫)</span>
+                  <span id="resWrongCount" class="text-base font-bold text-rose-700 dark:text-rose-300">0</span>
+                </div>
+                <div class="p-3 bg-amber-50 dark:bg-amber-950/40 rounded-2xl border border-amber-200 dark:border-amber-800">
+                  <span class="text-amber-600 dark:text-amber-400 text-[10px] block">উত্তর দেননি</span>
+                  <span id="resSkippedCount" class="text-base font-bold text-amber-700 dark:text-amber-300">0</span>
+                </div>
+              </div>
+
+              <div class="flex justify-center gap-3">
+                <button id="examRetakeBtn" class="px-5 py-2.5 rounded-xl bg-brand-600 text-white font-bold text-xs hover:bg-brand-700 shadow-md">
+                  <i class="fa-solid fa-rotate-left mr-1.5"></i> পুনরায় পরীক্ষা দিন
+                </button>
+                <button id="examReviewBtn" class="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800">
+                  <i class="fa-solid fa-list-check mr-1.5"></i> উত্তরপত্র ও ব্যাখ্যা পর্যালোচনা
+                </button>
+              </div>
+            </div>
+
+            <!-- Review Question List -->
+            <div id="examReviewQuestionsList" class="space-y-4"></div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ================= 3. DATA MANAGER MODAL ================= -->
+  <div id="dataManagerModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-3xl w-full border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col max-h-[90vh] overflow-hidden">
+      
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+            <i class="fa-solid fa-database text-brand-600"></i>
+            <span>Basic View ডেটাসেট ম্যানেজার</span>
+          </h3>
+          <p class="text-xs text-slate-500">বইটির পূর্ণাঙ্গ ডেটাবেজ ব্যাকআপ, রিস্টোর বা সম্পাদনা করুন</p>
+        </div>
+        <button id="closeDataManagerBtn" class="p-2 text-slate-400 hover:text-slate-600 rounded-xl">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto flex-1 space-y-3 text-xs">
+        <div class="flex justify-between items-center">
+          <label class="font-bold text-slate-700 dark:text-slate-300">প্রশ্ন ও থিওরি ডেটাসেট (JSON Format):</label>
+          <div class="space-x-2">
+            <button id="copyJsonBtn" class="text-brand-600 hover:underline">কপি করুন</button>
+            <button id="restoreDefaultJsonBtn" class="text-rose-500 hover:underline">মূল বইয়ের ডেটা ফিরিয়ে আনুন</button>
+          </div>
+        </div>
+        <textarea id="jsonTextarea" rows="14" class="w-full font-mono text-[11px] p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 leading-relaxed"></textarea>
+      </div>
+
+      <div class="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 flex items-center justify-end gap-3">
+        <button id="cancelModalBtn" class="px-4 py-2 rounded-xl text-slate-600 dark:text-slate-300 text-xs font-semibold hover:bg-slate-200 dark:hover:bg-slate-800">বাতিল</button>
+        <button id="saveJsonModalBtn" class="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-md">
+          <i class="fa-solid fa-check mr-1.5"></i> পরিবর্তন সেভ করুন
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-4 py-2.5 rounded-2xl shadow-2xl text-xs font-medium flex items-center gap-2 transform translate-y-16 opacity-0 pointer-events-none transition-all duration-300">
+    <i class="fa-solid fa-circle-check text-emerald-400 dark:text-emerald-600 text-sm"></i>
+    <span id="toastMsg">কার্য সম্পন্ন হয়েছে</span>
+  </div>
+
+  <!-- ================= LOGIC & EMBEDDED TEXTBOOK DATA ================= -->
+  <script>
+    // Master Textbook Dataset based strictly on Basic View (Pages 3-45)
+    const masterTextbookDataset = [
+      {
+        id: "type-bcs-past",
+        module: "civilization",
+        shortName: "বিসিএস বিগত (৩৫-৫০তম)",
+        title: "৩৫তম থেকে ৫০তম বিসিএস বিগত প্রশ্নোত্তর ও নিখুঁত ব্যাখ্যা",
+        description: "আন্তর্জাতিক বিষয়াবলির ১ম অধ্যায় (বৈশ্বিক ইতিহাস ও সভ্যতা) থেকে বিগত বিসিএস প্রিলিতে আসা সকল প্রশ্ন এবং তার প্রামাণ্য ব্যাখ্যা।",
+        notes: [
+          {
+            title: "বিসিএস বিগত প্রশ্নাবলির বিষয়ভিত্তিক গুরুত্ব",
+            content: "৩৫তম থেকে ৫০তম বিসিএস প্রিলির বৈশ্বিক ইতিহাস বিশ্লেষণ করলে দেখা যায়:\n• সভ্যতা অংশ থেকে প্রতিবারই প্রশ্ন এসেছে (মেসোপটেমীয়, সিন্ধু, রোমান, গ্রিক, মায়া, ইনকা)।\n• ঐতিহাসিক চুক্তি যেমন- ওয়েস্টফেলিয়া শান্তিচুক্তি (১৬৪৮), ভার্সাই চুক্তি (১৯১৯), নানকিং চুক্তি (১৮৪২) নিয়মিত প্রশ্ন হয়।\n• বিখ্যাত বিপ্লব ও রাজনৈতিক দর্শনে লেনিন, কার্ল মার্কস, রুশো, নেপোলিয়ন এবং আরব বসন্তের গুরুত্ব অপরিসীম।"
+          }
+        ],
+        mcqs: [
+          {
+            id: "bcs-50-01",
+            question: "আন্তর্জাতিক অর্থায়নের ভিত্তি স্থাপনে ব্রেটন উডস (Bretton Woods) সম্মেলন কোথায় অনুষ্ঠিত হয়েছিল?",
+            options: ["নেদারল্যান্ডস", "নিউ ইয়র্ক", "নিউ হ্যাম্পশায়ার", "নিউ জার্সি"],
+            correctAnswer: 2,
+            difficulty: "সহজ",
+            tag: "৫০তম বিসিএস",
+            explanation: "১৯৪৪ সালের ১-২২ জুলাই যুক্তরাষ্ট্রের নিউ হ্যাম্পশায়ারের ব্রেটনউডস নামক স্থানে IBRD (বিশ্বব্যাংক) এবং IMF গঠনের ব্যাপারে সিদ্ধান্ত গৃহীত হয়। তাই World Bank Group ও IMF কে ব্রেটন উডস প্রতিষ্ঠান (Bretton Woods Institutions) বলা হয়।"
+          },
+          {
+            id: "bcs-49-01",
+            question: "আফিম যুদ্ধ কোন দুইটি দেশের মধ্যে সংঘটিত হয়?",
+            options: ["চীন ও আফগানিস্তান", "চীন ও ইংল্যান্ড", "চীন ও রাশিয়া", "ইংল্যান্ড ও আফগানিস্তান"],
+            correctAnswer: 1,
+            difficulty: "সহজ",
+            tag: "৪৯তম বিসিএস",
+            explanation: "চীন এবং ব্রিটিশ সাম্রাজ্যের মধ্যে ১৮৩৯ থেকে ১৮৪২ সাল পর্যন্ত প্রথম আফিম যুদ্ধ সংঘটিত হয়। যুদ্ধে ব্রিটেন জয়ী হয় এবং ১৮৪২ সালের নানকিং চুক্তির মাধ্যমে হংকং ১৮৪২ থেকে ১৯৯৭ সাল পর্যন্ত ব্রিটেনের দখলে থাকে।"
+          },
+          {
+            id: "bcs-49-02",
+            question: "লর্ড কর্নওয়ালিস ব্রিটিশ ভারতের গভর্নর জেনারেল হওয়ার পূর্বে কোন ভূমিকায় ছিলেন?",
+            options: ["ব্রিটেনের পররাষ্ট্রমন্ত্রী", "ফ্রান্সে নিযুক্ত ব্রিটেনের রাষ্ট্রদূত", "যুক্তরাষ্ট্রের স্বাধীনতা যুদ্ধে ব্রিটিশ বাহিনীর প্রধান", "কেমব্রিজ বিশ্ববিদ্যালয়ের উপাচার্য"],
+            correctAnswer: 2,
+            difficulty: "কঠিন",
+            tag: "৪৯তম বিসিএস",
+            explanation: "লর্ড কর্নওয়ালিস ব্রিটিশ ভারতের গভর্নর জেনারেল হওয়ার পূর্বে যুক্তরাষ্ট্রের স্বাধীনতা যুদ্ধে ব্রিটিশ বাহিনীর প্রধান হিসেবে দায়িত্ব পালন করেন। তিনি ১৭৯৩ সালে 'চিরস্থায়ী বন্দোবস্ত' ও কর্নওয়ালিস কোড চালু করেন।"
+          },
+          {
+            id: "bcs-49-03",
+            question: "মার্কিন যুক্তরাষ্ট্রের কোন প্রেসিডেন্ট জাপানে পারমাণবিক বোমা নিক্ষেপের অনুমোদন করেছিলেন?",
+            options: ["হ্যারি এস. ট্রুম্যান", "ফ্রাঙ্কলিন ডি. রুজভেল্ট", "রিচার্ড নিক্সন", "জর্জ ডব্লিউ বুশ"],
+            correctAnswer: 0,
+            difficulty: "সহজ",
+            tag: "৪৯তম বিসিএস",
+            explanation: "১৯৪৫ সালে তৎকালীন মার্কিন প্রেসিডেন্ট হ্যারি এস. ট্রুম্যান জাপানে পারমাণবিক বোমা নিক্ষেপের অনুমোদন করেন। এর প্রেক্ষিতে ৬ আগস্ট হিরোশিমায় 'লিটল বয়' এবং ৯ আগস্ট নাগাসাকিতে 'ফ্যাটম্যান' নিক্ষেপ করা হয়।"
+          },
+          {
+            id: "bcs-49-04",
+            question: "প্রথম বিশ্বযুদ্ধ কোন চুক্তির মাধ্যমে সমাপ্ত হয়?",
+            options: ["প্যারিস চুক্তি", "ভার্সাই চুক্তি", "জেনেভা চুক্তি", "রোম চুক্তি"],
+            correctAnswer: 1,
+            difficulty: "সহজ",
+            tag: "৪৯তম / ৪৮তম বিসিএস",
+            explanation: "১৯১৯ সালের দ্বিতীয় ভার্সাই চুক্তির মাধ্যমে প্রথম বিশ্বযুদ্ধের আনুষ্ঠানিক সমাপ্তি ঘটে এবং জাতিপুঞ্জ (League of Nations) প্রতিষ্ঠিত হয়। উল্লেখ্য, ১৭৮৩ সালের প্রথম ভার্সাই চুক্তির মাধ্যমে মার্কিন স্বাধীনতা স্বীকৃত হয়।"
+          },
+          {
+            id: "bcs-48-01",
+            question: "অক্টোবর সমাজতান্ত্রিক বিপ্লব কত খ্রিষ্টাব্দে সংঘটিত হয়?",
+            options: ["১৯১৭", "১৯৮৯", "১৭৫৭", "১৮১৫"],
+            correctAnswer: 0,
+            difficulty: "সহজ",
+            tag: "৪৮তম বিসিএস",
+            explanation: "রুশ বিপ্লব সংঘটিত হয় জুলিয়ান ক্যালেন্ডারে ২৫ অক্টোবর ১৯১৭ সালে (গ্রেগরিয়ান ক্যালেন্ডারে ৭ নভেম্বর)। বিপ্লবের জনক ভ্লাদিমির লেনিন এবং দল ছিল বলশেভিক পার্টি।"
+          },
+          {
+            id: "bcs-47-01",
+            question: "নিচের কোন সভ্যতার সময়কালে ওজন পরিমাপ ও দৈর্ঘ্য মাপার পদ্ধতি আবিষ্কার হয়েছিল?",
+            options: ["সিন্ধু সভ্যতা", "মিশরীয় সভ্যতা", "গ্রিক সভ্যতা", "অ্যাসিরীয় সভ্যতা"],
+            correctAnswer: 0,
+            difficulty: "মধ্যম",
+            tag: "৪৭তম বিসিএস",
+            explanation: "সিন্ধু সভ্যতাবাসীরাই প্রথম দৈর্ঘ্য পরিমাপের জন্য স্কেল এবং ওজন পরিমাপের জন্য বাটখারার আবিষ্কার করেছিল। ১৯২২ সালে আবিষ্কৃত এ সভ্যতা থেকে প্রথম পরিকল্পিত নগরায়ণের ধারণাও পাওয়া যায়।"
+          },
+          {
+            id: "bcs-47-02",
+            question: "সম্প্রতি পেরুতে খুঁজে পাওয়া ৩৫০০ বছরের পুরোনো শহরের নাম কী?",
+            options: ["মাচুপিচু", "কোরাল", "পেনিকো", "কুস্কো"],
+            correctAnswer: 2,
+            difficulty: "কঠিন",
+            tag: "৪৭তম বিসিএস",
+            explanation: "পেরুর উত্তরাঞ্চলীয় হুয়াওয়া প্রদেশে প্রত্নতাত্ত্বিকরা ৩৫০০ বছরের পুরোনো প্রাচীন এক বাণিজ্যিক নগরকেন্দ্র খুঁজে পান, যার নাম পেনিকো (Penico)। এটি বিখ্যাত কারাল সভ্যতার অংশ।"
+          },
+          {
+            id: "bcs-46-01",
+            question: "'বার বিধি' (The Twelve Tables) কী?",
+            options: ["রোমান আইনের ভিত্তি", "স্থাপত্যের ১২টি নির্দেশনা", "ফুটবল খেলার নিয়মাবলি", "স্থানীয় বা দেশি খেলা"],
+            correctAnswer: 0,
+            difficulty: "মধ্যম",
+            tag: "৪৬তম বিসিএস",
+            explanation: "The Twelve Tables বা বার-বিধি হলো প্রাচীন রোমান আইনের প্রথম লিখিত রূপ, যা ১২টি ব্রোঞ্জ ফলকে খোদাই করা হয়েছিল।"
+          },
+          {
+            id: "bcs-45-01",
+            question: "বিশ্বের সবচেয়ে প্রাচীন সভ্যতা কোথায় গড়ে উঠেছিল?",
+            options: ["গ্রিসে", "মেসোপটেমিয়ায়", "রোমে", "ভারতে"],
+            correctAnswer: 1,
+            difficulty: "সহজ",
+            tag: "৪৫তম বিসিএস",
+            explanation: "খ্রিষ্টপূর্ব ৫০০০ অব্দে টাইগ্রিস (দজলা) ও ইউফ্রেটিস (ফোরাত) নদীর তীরে বর্তমান ইরাক, সিরিয়া, তুরস্ক ও ইরানে মেসোপটেমীয় সভ্যতা গড়ে উঠেছিল।"
+          },
+          {
+            id: "bcs-45-02",
+            question: "ইতিহাস বিখ্যাত ট্রয় নগরী কোথায় অবস্থিত?",
+            options: ["গ্রিসে", "ইতালিতে", "তুরস্কে", "স্পেনে"],
+            correctAnswer: 2,
+            difficulty: "সহজ",
+            tag: "৪৫তম বিসিএস",
+            explanation: "খ্রিষ্টপূর্ব ৩০০০ অব্দে নির্মিত ঐতিহাসিক ট্রয় নগরী বর্তমান তুরস্কে অবস্থিত।"
+          },
+          {
+            id: "bcs-44-01",
+            question: "কোন দেশ থেকে 'আরব বসন্ত' (Arab Spring)-এর সূচনা হয়?",
+            options: ["মিশর", "তিউনিশিয়া", "লিবিয়া", "সিরিয়া"],
+            correctAnswer: 1,
+            difficulty: "সহজ",
+            tag: "৪৪তম বিসিএস",
+            explanation: "২০১০ সালের ১৭ ডিসেম্বরে তিউনিশিয়ায় মোহাম্মদ বুয়াজিজির আত্মাহুতির পর জেসমিন বিপ্লবের মাধ্যমে আরব বসন্তের সূচনা হয়।"
+          },
+          {
+            id: "bcs-44-02",
+            question: "গণতন্ত্রের ধারণা প্রথম কোন দেশে উৎসারিত হয়?",
+            options: ["যুক্তরাষ্ট্র", "প্রাচীন গ্রিস", "প্রাচীন রোম", "প্রাচীন ভারত"],
+            correctAnswer: 1,
+            difficulty: "সহজ",
+            tag: "৪৪তম বিসিএস",
+            explanation: "প্রাচীন গ্রিসের এথেন্স নগররাষ্ট্রে সর্বপ্রথম সরাসরি গণতন্ত্রের ধারণা উৎসারিত হয়।"
+          },
+          {
+            id: "bcs-43-01",
+            question: "মায়া সভ্যতাটি আবিষ্কৃত হয় কোথায়?",
+            options: ["মধ্য আমেরিকা", "মধ্যপ্রাচ্য", "পূর্ব আফ্রিকা", "পূর্ব এশিয়া"],
+            correctAnswer: 0,
+            difficulty: "সহজ",
+            tag: "৪৩তম বিসিএস",
+            explanation: "মেক্সিকোর দক্ষিণাঞ্চল এবং মধ্য আমেরিকার গুয়াতেমালা, হন্ডুরাস এলাকায় মায়া সভ্যতা গড়ে উঠেছিল।"
+          },
+          {
+            id: "bcs-43-02",
+            question: "'The Lady with the Lamp' নামে কে পরিচিত?",
+            options: ["হেলেন কেলার", "ফ্লোরেন্স নাইটিঙ্গেল", "মাদার তেরেসা", "সরোজিনী নাইডু"],
+            correctAnswer: 1,
+            difficulty: "সহজ",
+            tag: "৪৩তম বিসিএস",
+            explanation: "১৮৫৩-১৮৫৬ সালের ক্রিমিয়া যুদ্ধে আহত সৈনিকদের নিঃস্বার্থ সেবাদানের জন্য ব্রিটিশ সেবিকা ফ্লোরেন্স নাইটিঙ্গেলকে 'The Lady with the Lamp' বলা হয়।"
+          },
+          {
+            id: "bcs-42-01",
+            question: "কোন চুক্তির মাধ্যমে ইউরোপের Thirty Years' War (১৬১৮-১৬৪৮)-এর সমাপ্তি ঘটে?",
+            options: ["ভার্সাই চুক্তি, ১৯১৯", "ওয়েস্টফেলিয়া শান্তি চুক্তি, ১৬৪৮", "প্যারিস চুক্তি, ১৭৮৩", "লুজান চুক্তি, ১৯২৩"],
+            correctAnswer: 1,
+            difficulty: "সহজ",
+            tag: "৪২তম বিসিএস",
+            explanation: "১৬৪৮ সালে জার্মানির ওয়েস্টফেলিয়া শহরে Peace of Westphalia স্বাক্ষরিত হয়ে ৩০ বছরের ধর্মযুদ্ধের অবসান হয় এবং আধুনিক সার্বভৌম জাতিরাষ্ট্র ব্যবস্থার সূচনা হয়।"
+          },
+          {
+            id: "bcs-41-01",
+            question: "ইনকা সভ্যতা কোন অঞ্চলে বিরাজমান ছিল?",
+            options: ["আফ্রিকা", "দক্ষিণ আমেরিকা", "মধ্যপ্রাচ্য", "ইউরোপ"],
+            correctAnswer: 1,
+            difficulty: "সহজ",
+            tag: "৪১তম বিসিএস",
+            explanation: "দক্ষিণ আমেরিকার পেরুর আন্দিজ পর্বতমালা অঞ্চলে ইনকা সভ্যতা গড়ে উঠেছিল। মাচুপিচ্চু ইনকা সভ্যতার প্রধান নিদর্শন।"
+          },
+          {
+            id: "bcs-39-01",
+            question: "বাইজেনটাইন সাম্রাজ্যের রাজধানী ছিল কোন নগরী?",
+            options: ["লিসবন", "কনস্টান্টিনোপল", "প্যারিস", "ভিয়েনা"],
+            correctAnswer: 1,
+            difficulty: "সহজ",
+            tag: "৩৯তম বিসিএস",
+            explanation: "রোমান সম্রাট প্রথম কনস্টান্টাইন রোম থেকে রাজধানী বাইজেন্টাইনে সরিয়ে নেন এবং নাম দেন কনস্টান্টিনোপল (বর্তমান ইস্তাম্বুল, তুরস্ক)।"
+          },
+          {
+            id: "bcs-39-02",
+            question: "আধুনিক রাষ্ট্রব্যবস্থা উদ্ভবের সময়কাল কোনটি?",
+            options: ["প্রাচীন রোম শাসনকাল", "১৬০০-১৮০০ সাল", "প্রাচীন গ্রিস সময়কাল", "প্রথম বিশ্বযুদ্ধ পরবর্তীকাল"],
+            correctAnswer: 1,
+            difficulty: "মধ্যম",
+            tag: "৩৯তম বিসিএস",
+            explanation: "১৬৪৮ সালের ওয়েস্টফেলিয়া চুক্তি ও ১৬০০-১৮০০ সালের মধ্যে আধুনিক ভৌগোলিক সীমানাবদ্ধ সার্বভৌম রাষ্ট্রব্যবস্থার উন্মেষ ঘটে।"
+          },
+          {
+            id: "bcs-38-01",
+            question: "'Imperialism, the Highest Stage of Capitalism' বইটি কার লেখা?",
+            options: ["টমাস হবসন", "ভি আই লেনিন", "কার্ল মার্কস", "আন্তোনিও গ্রামসি"],
+            correctAnswer: 1,
+            difficulty: "সহজ",
+            tag: "৩৮তম বিসিএস",
+            explanation: "১৯১৭ সালে প্রকাশিত এই বিখ্যাত তাত্ত্বিক গ্রন্থের রচয়িতা রুশ বিপ্লবী ভ্লাদিমির ইলিচ লেনিন।"
+          },
+          {
+            id: "bcs-38-02",
+            question: "প্রাকৃতিক আইনের উদ্ভব হয় কার লেখনি থেকে?",
+            options: ["থমাস হবস, হুগো গ্রোসিয়াস ও জন লক", "ম্যাগনাকার্টা থেকে", "গ্রিক ও মধ্যযুগীয় ধর্মতত্ত্ব থেকে", "কনফুসিয়ানিজম থেকে"],
+            correctAnswer: 0,
+            difficulty: "মধ্যম",
+            tag: "৩৮তম বিসিএস",
+            explanation: "হবস, জন লক ও হুগো গ্রোসিয়াসের সামাজিক চুক্তি মতবাদ ও দর্শনে প্রাকৃতিক আইনের (Natural Law) মূল ভিত্তি রচিত হয়।"
+          },
+          {
+            id: "bcs-35-01",
+            question: "প্রথম বিশ্বযুদ্ধ চলাকালীন বেলফোর ঘোষণা (১৯১৭)-এর মূল প্রতিপাদ্য কী ছিল?",
+            options: ["জাতিপুঞ্জ সৃষ্টি করা", "অটোম্যানদের জায়গা দখল করা", "ইহুদিদের জন্য একটি জাতিরাষ্ট্র গঠন করা", "জার্মানির বিরুদ্ধে নতুন কৌশল"],
+            correctAnswer: 2,
+            difficulty: "সহজ",
+            tag: "৩৫তম বিসিএস",
+            explanation: "১৯১৭ সালের ২ নভেম্বর ব্রিটিশ পররাষ্ট্রসচিব আর্থার বেলফোর লর্ড রথচাইল্ডকে চিঠির মাধ্যমে ফিলিস্তিনে ইহুদিদের জন্য জাতীয় আবাসভূমি প্রতিষ্ঠার ব্রিটিশ প্রতিশ্রুতির কথা জানান।"
+          }
+        ]
+      },
+      {
+        id: "type-civilizations",
+        module: "civilization",
+        shortName: "বিশ্ব সভ্যতা (Civilizations)",
+        title: "প্রাচীন বিশ্ব সভ্যতা: অবদান, নগর ও গুরুত্বপূর্ণ আবিষ্কার",
+        description: "মেসোপটেমীয় (সুমেরীয়, ব্যাবিলনীয়, অ্যাসিরীয়, ক্যালডীয়), মিশরীয়, সিন্ধু, কারাল/পেনিকো, ফিনিশীয়, পারস্য, হিব্রু, চীনা, গ্রিক, রোমান, মায়া, ইনকা ও অ্যাজটেক সভ্যতা।",
+        notes: [
+          {
+            title: "১. মেসোপটেমীয় সভ্যতার প্রধান শাখাসমূহ",
+            content: "• অর্থ: গ্রিক শব্দ, যার অর্থ 'দুই নদীর মধ্যবর্তী ভূমি' (টাইগ্রিস ও ইউফ্রেটিস নদীর মধ্যবর্তী উর্বর ভূমি)।\n• সুমেরীয়: লিখন পদ্ধতি কিউনিফর্ম (V আকৃতির বর্ণ), চাকা আবিষ্কার, জলঘড়ি, পৃথিবীর প্রথম আইন 'Code of Ur-Nammu'। মহাকাব্য: গিলগামেশ।\n• ব্যাবিলনীয়: রাজা হাম্মুরাবির আইন 'Code of Hammurabi' (An eye for an eye - প্রতিশোধমূলক আইন)। পৃথিবীর প্রাচীনতম মানচিত্র।\n• অ্যাসিরীয়: সামরিক রাষ্ট্র, বৃত্তকে ৩৬০ ডিগ্রিতে ভাগ, পৃথিবীকে প্রথম অক্ষাংশ-দ্রাঘিমাংশে ভাগ।\n• ক্যালডীয়: ব্যাবিলনের ঝুলন্ত শূন্য উদ্যান (নেবুচাঁদনেজার), সপ্তাহকে ৭ দিনে এবং দিনকে ১২ জোড়া ঘণ্টায় ভাগ, ১২টি রাশিচক্র।"
+          },
+          {
+            title: "২. মিশরীয় সভ্যতা (Egyptian Civilization)",
+            content: "• অবস্থান: নীল নদের তীরে। খ্রিষ্টপূর্ব ৪০০০ অব্দে গড়ে ওঠে।\n• প্রথম ফারাও: নায়েরমার বা মেনেস।\n• চিত্রলিপি: হায়ারোগ্লিফিক্স (Hieroglyphics - পবিত্র লিপি)।\n• লেখার মাধ্যম: প্যাপিরাস (নলখাগড়া গাছের বাকল দিয়ে তৈরি কাগজ)।\n• কীর্তি: ১২ মাসে ১ বছর, ৩০ দিনে ১ মাসের সৌর ক্যালেন্ডার গণনা। সুবিশাল পিরামিড (খুফুর পিরামিড বৃহত্তম)। স্ফিংস (মানুষের মাথা, সিংহের শরীর)।"
+          },
+          {
+            title: "৩. সিন্ধু সভ্যতা (Indus Valley Civilization)",
+            content: "• অবস্থান: সিন্ধু ও রাভী নদের অববাহিকায় (খ্রিষ্টপূর্ব ৩৫০০-১৫০০ অব্দ)।\n• আবিষ্কারক: রাখালদাস বন্দ্যোপাধ্যায়, রায় বাহাদুর দয়ারাম সাহানী এবং স্যার জন মার্শাল (১৯২২)।\n• শ্রেষ্ঠ শহর: হরপ্পা (পাঞ্জাব) ও মহেঞ্জোদারো (সিন্ধু প্রদেশ - অর্থ 'মৃতের ঢিবি')।\n• বৈশিষ্ট্য: প্রথম পরিকল্পিত নগরায়ণ, পয়ঃনিষ্কাশন ব্যবস্থা, বাটখারা ও স্কেল দিয়ে দৈর্ঘ্য মাপার পদ্ধতি। এটি ব্রোঞ্জ/তাম্র যুগের সভ্যতা।"
+          },
+          {
+            title: "৪. আমেরিকা ও অন্যান্য অঞ্চলের প্রাচীন সভ্যতা",
+            content: "• ফিনিশীয়: ২২টি ব্যঞ্জনবর্ণের বর্ণমালা উদ্ভাবন, দক্ষ নাবিক ও জাহাজ নির্মাতা (ধ্রুবতারা দেখে জাহাজ চালাত)।\n• হিব্রু: ফিলিস্তিনে গড়ে ওঠে। একেশ্বরবাদের জোরালো প্রচারক।\n• মায়া সভ্যতা: মধ্য আমেরিকা ও মেক্সিকোতে (চিচেন ইতজা নগরী)। উন্নত বর্ষপঞ্জি 'হাব'।\n• ইনকা সভ্যতা: দক্ষিণ আমেরিকার পেরুর আন্দিজ পর্বতমালা (মাচুপিচ্চু নগরী)।\n• কারাল সভ্যতা: পেরুর সুপে উপত্যকা (পেনিকো প্রাচীন শহর - ৩৫০০ বছর পুরোনো)।"
+          }
+        ],
+        mcqs: [
+          {
+            id: "civ-mcq-01",
+            question: "কোন সভ্যতায় প্রথম 'চাকা'র ব্যবহার শুরু হয়?",
+            options: ["মিশরীয়", "সুমেরীয়", "ব্যাবিলনীয়", "ক্যালডীয়"],
+            correctAnswer: 1,
+            difficulty: "সহজ",
+            tag: "PSC Exam",
+            explanation: "প্রাচীন মেসোপটেমিয়ার সুমেরীয় সভ্যতায় প্রথম চাকার প্রচলন ও কিউনিফর্ম লিপির আবিষ্কার হয়।"
+          },
+          {
+            id: "civ-mcq-02",
+            question: "মিশরীয় চিত্রলিপির নাম কী?",
+            options: ["কিউনিফর্ম", "হায়ারোগ্লিফিক", "প্যাপিরাস", "ক্যালিগ্রাফি"],
+            correctAnswer: 1,
+            difficulty: "সহজ",
+            tag: "বিসিএস / পিএসসি",
+            explanation: "মিশরীয় চিত্রলিপির নাম হায়ারোগ্লিফিক্স (Hieroglyphics)। লেখার নলখাগড়ার কাগজকে বলা হতো প্যাপিরাস।"
+          },
+          {
+            id: "civ-mcq-03",
+            question: "ব্যাবিলনের ঝুলন্ত শূন্য উদ্যান কে গড়ে তুলেছিলেন?",
+            options: ["নেবুচাঁদনেজার", "হাম্মুরাবি", "সাইরাস", "দারিয়ুস"],
+            correctAnswer: 0,
+            difficulty: "সহজ",
+            tag: "শিক্ষক নিয়োগ",
+            explanation: "ক্যালডীয় সভ্যতার রাজা নেবুচাঁদনেজার তাঁর রানীর মনোরঞ্জনের জন্য ব্যাবিলনের ঝুলন্ত বাগান তৈরি করেছিলেন।"
+          },
+          {
+            id: "civ-mcq-04",
+            question: "২২টি ব্যঞ্জনবর্ণের বর্ণমালা প্রথম কারা উদ্ভাবন করে?",
+            options: ["রোমানরা", "গ্রিকরা", "ফিনিশীয়রা", "হিব্রুরা"],
+            correctAnswer: 2,
+            difficulty: "সহজ",
+            tag: "জাবি / পিএসসি",
+            explanation: "ফিনিশীয়রা ব্যবসা-বাণিজ্যের হিসাব সংরক্ষণের সুবিধার্থে ২২টি ব্যঞ্জনবর্ণের প্রথম বর্ণমালা উদ্ভাবন করে।"
+          },
+          {
+            id: "civ-mcq-05",
+            question: "সপ্তাহকে ৭ দিনে এবং দিনকে ১২ জোড়া ঘণ্টায় বিভক্ত করে কোন সভ্যতা?",
+            options: ["মিশরীয়রা", "গ্রিকরা", "ক্যালডীয়রা", "রোমানরা"],
+            correctAnswer: 2,
+            difficulty: "মধ্যম",
+            tag: "তথ্য অধিদপ্তর",
+            explanation: "ক্যালডীয়রা দিন-রাত্রিকে ১২ জোড়া ঘণ্টায় এবং সপ্তাহকে সাত দিনে বিভক্ত করে ১২টি রাশিচক্রের সন্ধান দেয়।"
+          },
+          {
+            id: "civ-mcq-06",
+            question: "ইতিহাসের প্রথম পূর্ণাঙ্গ লিখিত আইন সংকলন কোনটি?",
+            options: ["কোড অব হাম্মুরাবি", "বারো বিধি", "ম্যাগনাকার্টা", "নেপোলিয়ন কোড"],
+            correctAnswer: 0,
+            difficulty: "সহজ",
+            tag: "বিজেএস / রাবি",
+            explanation: "ব্যাবিলনের রাজা হাম্মুরাবি প্রণীত 'Code of Hammurabi' হলো ইতিহাসের প্রথম পূর্ণাঙ্গ লিখিত আইন সংকলন।"
+          },
+          {
+            id: "civ-mcq-07",
+            question: "'মহেঞ্জোদারো' কথাটির অর্থ কী?",
+            options: ["মৃতের ঢিবি", "পবিত্র নগর", "রাজাদের সমাধি", "বণিক শহর"],
+            correctAnswer: 0,
+            difficulty: "সহজ",
+            tag: "রাবি / পিএসসি",
+            explanation: "সিন্ধি ভাষায় 'মহেঞ্জোদারো' শব্দের আক্ষরিক অর্থ হলো 'মৃতের ঢিবি' (Mound of the Dead)।"
+          },
+          {
+            id: "civ-mcq-08",
+            question: "সিন্ধু সভ্যতার প্রধান ও অনন্য বৈশিষ্ট্য কী ছিল?",
+            options: ["আইন ও প্রশাসন", "পয়ঃনিষ্কাশন ও নগর পরিকল্পনা", "লোহার তৈরি অস্ত্র", "পিরামিড নির্মাণ"],
+            correctAnswer: 1,
+            difficulty: "সহজ",
+            tag: "ব্যাংক নিয়োগ",
+            explanation: "সিন্ধু সভ্যতার সবচেয়ে আকর্ষণীয় বৈশিষ্ট্য ছিল অত্যন্ত আধুনিক ও সুপরিকল্পিত নগর ও পয়ঃনিষ্কাশন ব্যবস্থা।"
+          },
+          {
+            id: "civ-mcq-09",
+            question: "চীনের মহাপ্রাচীরের মোট দৈর্ঘ্য কত?",
+            options: ["১৬,৫০০ কিমি", "২১,১৯৬ কিমি", "১৭,৮১০ কিমি", "১৯,০১০ কিমি"],
+            correctAnswer: 1,
+            difficulty: "মধ্যম",
+            tag: "পিএসসি / শিক্ষক",
+            explanation: "ইউনেস্কো এবং আধুনিক জরিপ অনুযায়ী চীনের মহাপ্রাচীরের মোট শাখা-প্রশাখাসহ দৈর্ঘ্য ২১,১৯৬ কিমি (বর্তমানে অক্ষত মূল অংশ প্রায় ৮,৮৫০ কিমি)।"
+          },
+          {
+            id: "civ-mcq-10",
+            question: "প্রাচীন ইনকা সভ্যতার নিদর্শন মাচুপিচ্চু কোথায় অবস্থিত?",
+            options: ["মেক্সিকো", "পেরু", "বলিভিয়া", "চিলি"],
+            correctAnswer: 1,
+            difficulty: "সহজ",
+            tag: "ঢাবি / পিএসসি",
+            explanation: "মাচুপিচ্চু দক্ষিণ আমেরিকার পেরুর আন্দিজ পর্বতমালার চূড়ায় অবস্থিত বিখ্যাত ইনকা স্থাপত্য।"
+          }
+        ]
+      },
+      {
+        id: "type-thinkers",
+        module: "thinkers",
+        shortName: "দার্শনিক ও রাষ্ট্রচিন্তা",
+        title: "সক্রেটিস, প্লেটো, অ্যারিস্টটল, আলেকজান্ডার ও ম্যাকিয়াভেলির রাষ্ট্রচিন্তা",
+        description: "গ্রিক দার্শনিকদের মতবাদ, প্রতিষ্ঠান (Academy, Lyceum), বিখ্যাত উক্তি, গ্রন্থ ও রাষ্ট্রতত্ত্ব।",
+        notes: [
+          {
+            title: "১. সক্রেটিস (Socrates: ৪৭০-৩৯৯ খ্রিষ্টপূর্বাব্দ)",
+            content: "• পরিচয়: প্রকৃতির ছাত্র ও জ্ঞানীদের গুরু। কোনো লিখিত গ্রন্থ রেখে যাননি। শিষ্য: প্লেটো ও জেনোফেন।\n• বিচার ও মৃত্যু: তরুণদের বিপথগামী করা ও প্রাচীন দেবতায় অবিশ্বাসের অভিযোগে হেমলক বিষপানে মৃত্যুদণ্ড দেওয়া হয়।\n• কালজয়ী উক্তি:\n  - 'নিজেকে জানো' (Know Thyself)।\n  - 'সদগুণই জ্ঞান' (Virtue is Knowledge)।\n  - 'অপরীক্ষিত জীবন কোনো মূল্যবান জীবন নয়' (An unexamined life is not worth living)।\n  - 'পোশাক হলো বাইরের আবরণ, মানুষের আসল সৌন্দর্য তার জ্ঞান'।"
+          },
+          {
+            title: "২. প্লেটো (Plato: ৪২৭-৩৪৭ খ্রিষ্টপূর্বাব্দ)",
+            content: "• পরিচয়: সক্রেটিসের ছাত্র, অ্যারিস্টটলের শিক্ষক। এথেন্সে প্রথম উচ্চশিক্ষা প্রতিষ্ঠান 'Academy' প্রতিষ্ঠা করেন।\n• বিখ্যাত গ্রন্থ: Republic (আদর্শ রাষ্ট্রের রূপরেখা), Laws, Apology, Crito, Statesman।\n• রাষ্ট্রচিন্তা: 'দার্শনিক রাজা' (Philosopher King)-এর শাসন, সাম্যবাদ (শাসক শ্রেণির পরিবার ও ব্যক্তিগত সম্পত্তি বর্জন), ন্যায়বিচার তত্ত্ব।\n• উক্তি: 'গণতন্ত্র হলো মূর্খতন্ত্র', 'প্রয়োজনীয়তাই উদ্ভাবনের জননী', 'রাজনীতিতে অংশগ্রহণে অনীহার শাস্তি হলো নিজের চেয়ে নিকৃষ্টদের দ্বারা শাসিত হওয়া'।"
+          },
+          {
+            title: "৩. অ্যারিস্টটল (Aristotle: ৩৮৪-৩২২ খ্রিষ্টপূর্বাব্দ)",
+            content: "• পরিচয়: রাষ্ট্রবিজ্ঞান, প্রাণিবিজ্ঞান ও তর্কশাস্ত্রের (যুক্তিবিদ্যা) জনক। প্লেটোর ছাত্র, আলেকজান্ডারের শিক্ষক।\n• প্রতিষ্ঠান: লাইসিয়াম (Lyceum)। প্যাপিরাসে লিখতেন।\n• বিখ্যাত গ্রন্থ: Politics, Nicomachean Ethics, Poetics, Metaphysics, On the Soul।\n• রাষ্ট্রচিন্তা: 'মানুষ স্বভাবতই একটি সামাজিক ও রাজনৈতিক জীব' (Man is by nature a political animal), কাল্পনিক শাসনের বদলে 'আইনের শাসন' ও 'মধ্যবিত্তের শাসন'।\n• উক্তি: 'যে সমাজে বাস করে না, সে হয় পশু না হয় দেবতা'।"
+          },
+          {
+            title: "৪. নিকোলো ম্যাকিয়াভেলি (Niccolo Machiavelli: ১৪৬৯-১৫২৭)",
+            content: "• পরিচয়: আধুনিক রাষ্ট্রবিজ্ঞানের জনক (Father of Modern Political Science), ইতালির ফ্লোরেন্সে জন্ম।\n• বিখ্যাত গ্রন্থ: The Prince (১৫৩২), Discourses on Livy।\n• দর্শন: ধর্ম ও নৈতিকতাকে রাজনীতি থেকে সম্পূর্ণ আলাদা করা। শাসককে প্রয়োজনে 'সিংহের মতো সাহসী এবং শিয়ালের মতো ধূর্ত' হতে হবে।"
+          }
+        ],
+        mcqs: [
+          {
+            id: "thk-mcq-01",
+            question: "'Know Thyself' বা 'নিজেকে জানো' কার বিখ্যাত উক্তি?",
+            options: ["প্লেটো", "সক্রেটিস", "অ্যারিস্টটল", "হেগেল"],
+            correctAnswer: 1,
+            difficulty: "সহজ",
+            tag: "ঢাবি / বিসিএস",
+            explanation: "গ্রিক দার্শনিক সক্রেটিসের সর্বাধিক বিখ্যাত উক্তি হলো 'নিজেকে জানো' (Know Thyself)।"
+          },
+          {
+            id: "thk-mcq-02",
+            question: "'Politics' এবং 'Poetics' গ্রন্থের রচয়িতা কে?",
+            options: ["প্লেটো", "সক্রেটিস", "অ্যারিস্টটল", "ম্যাকিয়াভেলি"],
+            correctAnswer: 2,
+            difficulty: "সহজ",
+            tag: "১০ ব্যাংক / পিএসসি",
+            explanation: "রাষ্ট্রবিজ্ঞানের জনক অ্যারিস্টটল বিখ্যাত 'Politics' ও সাহিত্যতত্ত্বের বই 'Poetics' রচনা করেন।"
+          },
+          {
+            id: "thk-mcq-03",
+            question: "'The Republic' গ্রন্থের রচয়িতা কে?",
+            options: ["প্লেটো", "অ্যারিস্টটল", "রুশো", "জন লক"],
+            correctAnswer: 0,
+            difficulty: "সহজ",
+            tag: "বিভিন্ন মন্ত্রণালয়",
+            explanation: "প্লেটোর অমর সৃষ্টি 'Republic', যেখানে তিনি আদর্শ রাষ্ট্র এবং দার্শনিক রাজার শাসনের কথা বলেছেন।"
+          },
+          {
+            id: "thk-mcq-04",
+            question: "এথেন্সে 'Academy' নামক উচ্চশিক্ষা প্রতিষ্ঠানটি কে গড়ে তুলেছিলেন?",
+            options: ["সক্রেটিস", "প্লেটো", "অ্যারিস্টটল", "আলেকজান্ডার"],
+            correctAnswer: 1,
+            difficulty: "সহজ",
+            tag: "রাবি / জাবি",
+            explanation: "দার্শনিক প্লেটো এথেন্সে পশ্চিমা বিশ্বের প্রথম উচ্চশিক্ষা প্রতিষ্ঠান একাডেমি (Academy) প্রতিষ্ঠা করেন।"
+          },
+          {
+            id: "thk-mcq-05",
+            question: "'Man is by nature a political animal' - এটি কার উক্তি?",
+            options: ["প্লেটো", "সক্রেটিস", "অ্যারিস্টটল", "হবস"],
+            correctAnswer: 2,
+            difficulty: "সহজ",
+            tag: "৩৬তম বিসিএস",
+            explanation: "অ্যারিস্টটল তাঁর 'পলিটিক্স' গ্রন্থে মানুষকে স্বভাবজাতভাবে রাজনৈতিক ও সামাজিক জীব হিসেবে সংজ্ঞায়িত করেছেন।"
+          },
+          {
+            id: "thk-mcq-06",
+            question: "আধুনিক রাষ্ট্রবিজ্ঞানের জনক কাকে বলা হয়?",
+            options: ["অ্যারিস্টটল", "নিকোলো ম্যাকিয়াভেলি", "জন লক", "জিন বঁদা"],
+            correctAnswer: 1,
+            difficulty: "সহজ",
+            tag: "বিসিএস / পিএসসি",
+            explanation: "ইতালির রাষ্ট্রচিন্তাবিদ নিকোলো ম্যাকিয়াভেলিকে তাঁর বাস্তববাদী গ্রন্থ 'The Prince'-এর কারণে আধুনিক রাষ্ট্রবিজ্ঞানের জনক বলা হয়।"
+          },
+          {
+            id: "thk-mcq-07",
+            question: "বীর আলেকজান্ডারের শিক্ষক কে ছিলেন?",
+            options: ["সফোক্লিস", "সক্রেটিস", "অ্যারিস্টটল", "প্লেটো"],
+            correctAnswer: 2,
+            difficulty: "সহজ",
+            tag: "রাবি / পিএসসি",
+            explanation: "গ্রিক সেনাপতি আলেকজান্ডার দ্য গ্রেটের গুরু ছিলেন মহামতি অ্যারিস্টটল।"
+          },
+          {
+            id: "thk-mcq-08",
+            question: "দার্শনিক সক্রেটিসকে কোন বিষ পানে হত্যা করা হয়েছিল?",
+            options: ["হেমলক", "সায়ানাইড", "আর্সেনিক", "নাইট্রিক অ্যাসিড"],
+            correctAnswer: 0,
+            difficulty: "সহজ",
+            tag: "মন্ত্রণালয় পরীক্ষা",
+            explanation: "৩৯৯ খ্রিষ্টপূর্বাব্দে প্রাচীন এথেন্সে সক্রেটিসকে হেমলক (Hemlock) গুল্মের বিষ পানে মৃত্যুদণ্ড দেওয়া হয়।"
+          }
+        ]
+      },
+      {
+        id: "type-renaissance",
+        module: "renaissance",
+        shortName: "রেনেসাঁ ও চিত্রকলা (Arts)",
+        title: "ইউরোপীয় রেনেসাঁ, চিত্রকর, ভাস্কর্য ও শিল্প আন্দোলন",
+        description: "লিওনার্দো দ্য ভিঞ্চি, মাইকেল অ্যাঞ্জেলো, রাফায়েল, বত্তিচেল্লি, তিতিয়ানো, রেমব্রান্ট, ভ্যান গগ, পিকাসো ও সালভাদোর দালি।",
+        notes: [
+          {
+            title: "১. ইউরোপীয় রেনেসাঁ (The Renaissance)",
+            content: "• অর্থ: পুনর্জাগরণ বা নবজন্ম (Revival of Learning)। সময়কাল: ১৩০০-১৬০০ খ্রিষ্টাব্দ (ত্রয়োদশ-ষোড়শ শতক)।\n• সূত্রপাত: ইতালির ফ্লোরেন্স শহর থেকে। ১৪৫৩ সালে অটোম্যানদের কনস্টান্টিনোপল বিজয়ের পর এর ব্যাপক প্রসার ঘটে।\n• বৈশিষ্ট্য: মানবতাবাদ (Humanism), ধর্মনিরপেক্ষ মুক্তচিন্তা, ক্লাসিক্যাল জ্ঞানচর্চা এবং চিত্রকলা ও স্থাপত্যের নববিকাশ।"
+          },
+          {
+            title: "২. রেনেসাঁ যুগের প্রধান শিল্পী ও অমর শিল্পকর্ম",
+            content: "• লিওনার্দো দ্য ভিঞ্চি (১৪৫২-১৫১৯): মোনালিসা (ল্যুভর মিউজিয়াম, প্যারিস), দ্য লাস্ট সাপার (মিলান, ইতালি), ভিট্রুভিয়ান ম্যান, ভার্জিন অব দ্য রক্স।\n• মাইকেল অ্যাঞ্জেলো (১৪৭৫-১৫৬৪): ভাস্কর্য 'ডেভিড' ও 'পিয়েতা'; ভ্যাটিকানের সিস্টিন চ্যাপেলের ছাদের ফ্রেসকো চিত্র (The Creation of Adam / The Last Judgment)।\n• রাফায়েল (১৪৮৩-১৫২০): উপাধি 'চিত্রশিল্পীদের রাজপুত্র'। বিখ্যাত চিত্রকর্ম: 'দ্য স্কুল অব এথেন্স' (The School of Athens), সিস্টিন ম্যাডোনা।\n• সান্দ্রো বত্তিচেল্লি: দ্য বার্থ অব ভেনাস (The Birth of Venus), প্রিমাভেরা।"
+          },
+          {
+            title: "৩. পরবর্তী প্রধান শিল্প আন্দোলন ও চিত্রশিল্পীগণ",
+            content: "• রেমব্রান্ট (নেদারল্যান্ডস): বারোক যুগের ডাচ শিল্পী, সেলফির জনক। চিত্রকর্ম: দ্য নাইট ওয়াচ (The Night Watch)।\n• ভিনসেন্ট ভ্যান গগ (নেদারল্যান্ডস): পোস্ট-ইমপ্রেশনিজমের জনক। চিত্রকর্ম: দ্য স্ট্যারি নাইট (The Starry Night), সানফ্লাওয়ার্স, দ্য পটেটো ইটার্স।\n• পাবলো পিকাসো (স্পেন): কিউবিজমের (Cubism - ঘনকাকৃতি) প্রবক্তা। বিখ্যাত চিত্রকর্ম: গোয়ের্নিকা (Guernica - স্পেনের গৃহযুদ্ধের নৃশংসতার স্মারক), লেই দেমোয়াজেল দে'ভিনিয়ো।\n• সালভাদোর দালি (স্পেন): পরাবাস্তববাদের (Surrealism) পথিকৃৎ। চিত্রকর্ম: দ্য পারসিস্টেন্স অব মেমোরি (The Persistence of Memory - গলিত ঘড়ি)।\n• মকবুল ফিদা হুসেন: 'ভারতের পিকাসো' নামে খ্যাত চিত্রশিল্পী।"
+          }
+        ],
+        mcqs: [
+          {
+            id: "ren-mcq-01",
+            question: "বিখ্যাত চিত্রকর্ম 'মোনালিসা' (Mona Lisa)-র চিত্রকর কে?",
+            options: ["মাইকেল অ্যাঞ্জেলো", "লিওনার্দো দ্য ভিঞ্চি", "পাবলো পিকাসো", "রাফায়েল"],
+            correctAnswer: 1,
+            difficulty: "সহজ",
+            tag: "১৮তম ও ১৪তম বিসিএস",
+            explanation: "ইতালির লিওনার্দো দ্য ভিঞ্চি ষোড়শ শতকে মোনালিসা অঙ্কন করেন। এটি প্যারিসের ল্যুভর মিউজিয়ামে সংরক্ষিত।"
+          },
+          {
+            id: "ren-mcq-02",
+            question: "'দ্যা লাস্ট সাপার' (The Last Supper) দেওয়ালচিত্রটি কোথায় আঁকা হয়েছিল?",
+            options: ["রোম", "মিলান", "ভেনিস", "ফ্লোরেন্স"],
+            correctAnswer: 1,
+            difficulty: "মধ্যম",
+            tag: "সিকিউরিটি প্রিন্টিং / পিএসসি",
+            explanation: "লিওনার্দো দ্য ভিঞ্চি ইতালির মিলানের সান্তা মারিয়া দেল্লে গ্রাৎসিয়ে চার্চের দেয়ালে 'লাস্ট সাপার' ফ্রেসকোটি এঁকেছিলেন।"
+          },
+          {
+            id: "ren-mcq-03",
+            question: "ভ্যাটিকানের সিস্টিন চ্যাপেলের ছাদের বিখ্যাত ফ্রেসকো চিত্রের শিল্পী কে?",
+            options: ["মাইকেল অ্যাঞ্জেলো", "লিওনার্দো দ্য ভিঞ্চি", "রাফায়েল", "দোনাতেল্লো"],
+            correctAnswer: 0,
+            difficulty: "সহজ",
+            tag: "পিএসসি / শিক্ষক",
+            explanation: "মাইকেল অ্যাঞ্জেলো চার বছর পরিশ্রম করে সিস্টিন চ্যাপেলের সিলিংয়ে 'The Creation of Adam' এবং দেয়ালে 'The Last Judgment' আঁকেন।"
+          },
+          {
+            id: "ren-mcq-04",
+            question: "পাবলো পিকাসো কোন ঐতিহাসিক ঘটনার প্রতিক্রিয়ায় বিখ্যাত 'গোয়ের্নিকা' (Guernica) ছবিটি আঁকেন?",
+            options: ["প্রথম বিশ্বযুদ্ধ", "স্পেনের গৃহযুদ্ধ", "দ্বিতীয় বিশ্বযুদ্ধ", "ফরাসি বিপ্লব"],
+            correctAnswer: 1,
+            difficulty: "সহজ",
+            tag: "রাবি / ঢাবি / পিএসসি",
+            explanation: "১৯৩৭ সালে স্পেনের গৃহযুদ্ধ চলাকালে নাৎসি জার্মানি কর্তৃক উত্তর স্পেনের গোয়ের্নিকা শহরে বোমাবর্ষণের নৃশংসতার স্মারক হিসেবে পিকাসো এটি আঁকেন।"
+          },
+          {
+            id: "ren-mcq-05",
+            question: "'The Starry Night' ও 'Sunflowers' কোন শিল্পীর বিশ্বখ্যাত চিত্রকর্ম?",
+            options: ["ক্লদ মনে", "ভিনসেন্ট ভ্যান গগ", "পল গগ্যাঁ", "সালভাদোর দালি"],
+            correctAnswer: 1,
+            difficulty: "সহজ",
+            tag: "জবি / পিএসসি",
+            explanation: "ডাচ পোস্ট-ইম্প্রেশনিস্ট চিত্রশিল্পী ভিনসেন্ট ভ্যান গগের অমর সৃষ্টি হলো 'দ্য স্ট্যারি নাইট' ও 'সানফ্লাওয়ার্স'।"
+          },
+          {
+            id: "ren-mcq-06",
+            question: "পরাবাস্তববাদী (Surrealism) মাস্টারপিস 'The Persistence of Memory' (গলিত ঘড়ির ছবি)-র চিত্রকর কে?",
+            options: ["সালভাদোর দালি", "পাবলো পিকাসো", "হেনরি মাতিস", "ফ্রান্সিস বেকন"],
+            correctAnswer: 0,
+            difficulty: "সহজ",
+            tag: "পেট্রোবাংলা / পিএসসি",
+            explanation: "স্পেনের পরাবাস্তববাদী চিত্রশিল্পী সালভাদোর দালি ১৯৩১ সালে 'দ্য পারসিস্টেন্স অব মেমোরি' অঙ্কন করেন।"
+          },
+          {
+            id: "ren-mcq-07",
+            question: "ইউরোপীয় রেনেসাঁর সূত্রপাত ঘটে কোন দেশের কোন শহর থেকে?",
+            options: ["ফ্রান্সের প্যারিস", "ইতালির ফ্লোরেন্স", "ইংল্যান্ডের লন্ডন", "জার্মানির বার্লিন"],
+            correctAnswer: 1,
+            difficulty: "সহজ",
+            tag: "বেবিচক / পিএসসি",
+            explanation: "চতুর্দশ শতকে ইতালির সমৃদ্ধ বাণিজ্যিক শহর ফ্লোরেন্স থেকে ইউরোপীয় রেনেসাঁসের সূত্রপাত ঘটে।"
+          },
+          {
+            id: "ren-mcq-08",
+            question: "'School of Athens' চিত্রকর্মটির স্রষ্টা কে?",
+            options: ["রাফায়েল", "মাইকেল অ্যাঞ্জেলো", "লিওনার্দো দ্য ভিঞ্চি", "তিতিয়ানো"],
+            correctAnswer: 0,
+            difficulty: "সহজ",
+            tag: "জাবি / পিএসসি",
+            explanation: "রেনেসাঁর অন্যতম ত্রয়ী রাফায়েল সানজিও 'স্কুল অব এথেন্স' অঙ্কন করেন, যাতে প্লেটো ও অ্যারিস্টটলকে কেন্দ্রে দেখা যায়।"
+          }
+        ]
+      },
+      {
+        id: "type-revolutions",
+        module: "revolutions",
+        shortName: "বিশ্বের বিপ্লবসমূহ (Revolutions)",
+        title: "গৌরবময়, শিল্পবিপ্লব, ফরাসি, রুশ, চীনা ও আরব বসন্ত বিপ্লব",
+        description: "ইংল্যান্ডের গৌরবময় বিপ্লব (১৬৮৮), শিল্পবিপ্লব (১IR-৫IR), ফরাসি বিপ্লব (১৭৮৯) ও বাস্তিল দুর্গ, রুশ বলশেভিক বিপ্লব (১৯১৭), চীনের বিপ্লব, আরব বসন্ত ও সমকালীন আন্দোলন।",
+        notes: [
+          {
+            title: "১. ইংল্যান্ডের গৌরবময় বিপ্লব (Glorious Revolution: ১৬৮৮-১৬৮৯)",
+            content: "• রাজা দ্বিতীয় জেমসকে রক্তপাতহীনভাবে উৎখাত করে পার্লামেন্টারি সার্বভৌমত্ব প্রতিষ্ঠা।\n• ফলাফল: ১৬৮৯ সালে ঐতিহাসিক 'Bill of Rights' পাস হয়। এর মাধ্যমে নিয়মতান্ত্রিক রাজতন্ত্র ও আধুনিক সংসদীয় গণতন্ত্রের স্থায়ী ভিত্তি স্থাপিত হয়।"
+          },
+          {
+            title: "২. শিল্পবিপ্লব (Industrial Revolution)",
+            content: "• প্রথম শব্দটি ব্যবহার: অগাস্তে ব্ল্যাঙ্কি (১৮৩৭) ও আর্নল্ড টয়েনবি। সূচনা: অষ্টাদশ শতকে ইংল্যান্ডে (বস্ত্র ও বাষ্পীয় ইঞ্জিন)।\n• স্তরসমূহ:\n  - ১ম শিল্পবিপ্লব (১৭৫০-১৮৫০): বাষ্পীয় ইঞ্জিন (জেমস ওয়াট), লোহা, কয়লা।\n  - ২য় শিল্পবিপ্লব (১৮৭০-১৯১৪): বিদ্যুৎ আবিষ্কার ও গণ-উৎপাদন (Mass production)।\n  - ৩য় শিল্পবিপ্লব (১৯৬০-১৯৯০): ট্রানজিস্টর, কম্পিউটার ও ইন্টারনেট।\n  - ৪র্থ শিল্পবিপ্লব (4IR): ক্লাউড, AI, IoT, রোবোটিক্স, ন্যানো-প্রযুক্তি (ক্লাউস শোয়াব ২০১৬)।\n  - ৫ম শিল্পবিপ্লব (5IR): মানুষ ও মেশিনের মেলবন্ধন (Human-centric AI & Tech for Humanity)।"
+          },
+          {
+            title: "৩. ফরাসি বিপ্লব (French Revolution: ১৭৮৯-১৭৯৯)",
+            content: "• পটভূমি: ১৭৮৯ সালের ১৪ জুলাই বাস্তিল দুর্গের (Bastille) পতনের মাধ্যমে বিপ্লবের সূচনা। তৎকালীন রাজা: ষোড়শ লুই (যাঁকে পরে গিলোটিনে মৃত্যুদণ্ড দেওয়া হয়)।\n• মূল স্লোগান: 'স্বাধীনতা, সাম্য ও ভ্রাতৃত্ব' (Liberty, Equality, Fraternity) - রচয়িতা জ্যাঁ জ্যাক রুশো।\n• তাত্ত্বিক পথপ্রদর্শক: রুশো (The Social Contract) এবং ভলতেয়ার।\n• বিপ্লবের শিশু: নেপোলিয়ন বোনাপার্ট (১৭৯৯ সালে ক্ষমতা গ্রহণ করে বিপ্লব সমাপ্ত করেন)। শতবর্ষ উদযাপনে ১৮৮৯ সালে প্যারিসে আইফেল টাওয়ার নির্মিত হয়।"
+          },
+          {
+            title: "৪. রুশ বিপ্লব ও অন্যান্য সমাজতান্ত্রিক বিপ্লব",
+            content: "• রুশ বিপ্লব (অক্টোবর বিপ্লব/বলশেভিক বিপ্লব: ১৯১৭): লেনিনের নেতৃত্বে জার দ্বিতীয় নিকোলাস ও কেরেনস্কির সরকারকে হটিয়ে পৃথিবীর প্রথম সমাজতান্ত্রিক রাষ্ট্র সোভিয়েত ইউনিয়ন (USSR, ১৯২২) প্রতিষ্ঠা। কেন্দ্র: পেট্রোগ্রাড।\n• চীনা বিপ্লব: ১৯১১ সালে সান ইয়াৎ সেনের নেতৃত্বাধীন সিনহাই বিপ্লবে মাঞ্চু সাম্রাজ্যের পতন। এরপর ১৯৪৯ সালের ১ অক্টোবর মাও সে তুং-এর নেতৃত্বে সমাজতান্ত্রিক বিপ্লব সফল হয়।"
+          },
+          {
+            title: "৫. আরব বসন্ত ও সমকালীন গণজাগরণ",
+            content: "• আরব বসন্ত (Arab Spring: ২০১০-২০২৪): ২০১০ সালের ডিসেম্বরে তিউনিশিয়ার বুয়াজিজির আত্মাহুতিতে শুরু।\n• পতন ঘটে ৪ শাসকের: তিউনিশিয়ার বেন আলি (২৩ বছর), মিশরের হোসনি মোবারক (৩০ বছর - তাহরির স্কয়ার), লিবিয়ার গাদ্দাফি (৪২ বছর - গ্রিন স্কয়ার), ইয়েমেনের সালেহ (৩৩ বছর)। সর্বশেষ সিরিয়ায় বাশার আল আসাদের পতন ঘটে ২০২৪ সালের ৮ ডিসেম্বর।"
+          }
+        ],
+        mcqs: [
+          {
+            id: "rev-mcq-01",
+            question: "বাস্তিল দুর্গের পতন ঘটেছিল কোন তারিখে?",
+            options: ["১৪ জুলাই, ১৭৮৯", "২৬ আগস্ট, ১৭৮৮", "৭ জুন, ১৭৮৯", "৫ অক্টোবর, ১৭৯৯"],
+            correctAnswer: 0,
+            difficulty: "সহজ",
+            tag: "১২তম বিসিএস / পিএসসি",
+            explanation: "১৭৮৯ সালের ১৪ জুলাই ফরাসি বিপ্লবীরা প্যারিসের বাস্তিল দুর্গ আক্রমণ করে গুঁড়িয়ে দেয়, যা রাজতন্ত্র পতনের প্রতীক।"
+          },
+          {
+            id: "rev-mcq-02",
+            question: "'স্বাধীনতা, সাম্য ও ভ্রাতৃত্ব' (Liberty, Equality, Fraternity) কোন বিপ্লবের মূল স্লোগান ছিল?",
+            options: ["রুশ বিপ্লব", "ফরাসি বিপ্লব", "আমেরিকান বিপ্লব", "চীনা বিপ্লব"],
+            correctAnswer: 1,
+            difficulty: "সহজ",
+            tag: "ঢাবি / পিএসসি",
+            explanation: "ফরাসি দার্শনিক জ্যাঁ জ্যাক রুশোর সাম্য ও স্বাধীনতার বাণী থেকে ফরাসি বিপ্লবের এ মূল স্লোগানটি নির্ধারিত হয়।"
+          },
+          {
+            id: "rev-mcq-03",
+            question: "বাষ্পীয় ইঞ্জিনের (Steam Engine) আবিষ্কার কোন শিল্পবিপ্লবের সাথে সম্পর্কিত?",
+            options: ["১ম শিল্পবিপ্লব", "২য় শিল্পবিপ্লব", "৩য় শিল্পবিপ্লব", "৪র্থ শিল্পবিপ্লব"],
+            correctAnswer: 0,
+            difficulty: "সহজ",
+            tag: "মন্ত্রণালয় পরীক্ষা",
+            explanation: "প্রথম শিল্পবিপ্লবের (১৭৫০-১৮৫০) মূল চালিকাশক্তি ছিল জেমস ওয়াটের বাষ্পীয় ইঞ্জিন ও কয়লা শক্তি।"
+          },
+          {
+            id: "rev-mcq-04",
+            question: "বিদ্যুৎ আবিষ্কার কোন শিল্পবিপ্লবের প্রধান চালিকাশক্তি ছিল?",
+            options: ["১ম শিল্পবিপ্লব", "২য় শিল্পবিপ্লব", "৩য় শিল্পবিপ্লব", "৪র্থ শিল্পবিপ্লব"],
+            correctAnswer: 1,
+            difficulty: "সহজ",
+            tag: "ডিপিডিসি / আরপিসিএল / পিএসসি",
+            explanation: "১৮৭০ থেকে ১৯১৪ সালের দ্বিতীয় শিল্পবিপ্লবের কেন্দ্রবিন্দু ছিল বিদ্যুৎ, তেল এবং ভারী স্টিল শিল্প।"
+          },
+          {
+            id: "rev-mcq-05",
+            question: "রুশ বিপ্লবে নেতৃত্বদানকারী দলের নাম কী ছিল?",
+            options: ["মেনশেভিক", "বলশেভিক পার্টি", "নাৎসি পার্টি", "ফ্যাসিস্ট পার্টি"],
+            correctAnswer: 1,
+            difficulty: "সহজ",
+            tag: "মন্ত্রণালয় / বিসিএস",
+            explanation: "ভ্লাদিমির লেনিনের নেতৃত্বাধীন বলশেভিক পার্টি ১৯১৭ সালের ঐতিহাসিক রুশ বিপ্লব সংঘটিত করে।"
+          },
+          {
+            id: "rev-mcq-06",
+            question: "মিশরের প্রেসিডেন্ট হোসনি মোবারকের পতনের দাবিতে জনতা কায়রোর কোন স্কয়ারে সমবেত হয়েছিল?",
+            options: ["গ্রিন স্কয়ার", "তাহরির স্কয়ার", "তাকসিম স্কয়ার", "রেড স্কয়ার"],
+            correctAnswer: 1,
+            difficulty: "সহজ",
+            tag: "৩৪তম বিসিএস",
+            explanation: "২০১১ সালের আরব বসন্তের অংশ হিসেবে মিশরের তাহরির স্কয়ারে (Tahrir Square) লাখো মানুষ বিপ্লবে নামে।"
+          },
+          {
+            id: "rev-mcq-07",
+            question: "সবুজ বিপ্লবের (Green Revolution) জনক কাকে বলা হয়?",
+            options: ["নরম্যান বোরলগ", "এম এস স্বামীনাথন", "অমর্ত্য সেন", "মুহাম্মদ ইউনূস"],
+            correctAnswer: 0,
+            difficulty: "সহজ",
+            tag: "পিএসসি / শিক্ষক",
+            explanation: "উচ্চ ফলনশীল গমের জাত উদ্ভাবনকারী মার্কিন কৃষিবিজ্ঞানী নরম্যান বোরলগকে সবুজ বিপ্লবের জনক বলা হয় (১৯৭০ সালে শান্তিতে নোবেলজয়ী)।"
+          },
+          {
+            id: "rev-mcq-08",
+            question: "১৯৯৩ সালে 'ভেলভেট ডিভোর্স'-এর মাধ্যমে কোন দুটি স্বাধীন দেশের জন্ম হয়?",
+            options: ["চেক প্রজাতন্ত্র ও স্লোভাকিয়া", "সার্বিয়া ও মন্টিনিগ্রো", "সুদান ও দক্ষিণ সুদান", "রাশিয়া ও বেলারুশ"],
+            correctAnswer: 0,
+            difficulty: "সহজ",
+            tag: "ঢাবি / পিএসসি",
+            explanation: "শান্তিপূর্ণ রাজনৈতিক প্রক্রিয়ায় সাবেক চেকোস্লোভাকিয়া বিভক্ত হয়ে চেক প্রজাতন্ত্র ও স্লোভাকিয়া সৃষ্টি হয়।"
+          }
+        ]
+      },
+      {
+        id: "type-wars",
+        module: "wars",
+        shortName: "যুদ্ধ ও ঐতিহাসিক চুক্তি (Pre-1914)",
+        title: "মদিনা সনদ, ম্যাগনা কার্টা, ওয়েস্টফেলিয়া, ট্রাফালগার ও আফিম যুদ্ধ",
+        description: "মদিনা সনদ (৬২২), হুদায়বিয়ার সন্ধি (৬২৮), ম্যাগনা কার্টা (১২১৫), পিস অব ওয়েস্টফেলিয়া (১৬৪৮), মার্টিন লুথার ও রিফরমেশন, আমেরিকার স্বাধীনতা (১৭৭৬) ও গৃহযুদ্ধ, ওয়াটার লু (১৮১৫), নানকিং চুক্তি (১৮৪২) এবং ক্রিমিয়া যুদ্ধ।",
+        notes: [
+          {
+            title: "১. ইসলামের প্রাচীন রাজনৈতিক সনদ ও চুক্তি",
+            content: "• মদিনা সনদ (৬২২ খ্রিষ্টাব্দ): পৃথিবীর প্রথম লিখিত সংবিধান। ৪৭টি ধারা বিশিষ্ট। মহানবী (সা.) মদিনায় হিজরতের পর মুসলিম, ইহুদি ও অমুসলিমদের নাগরিক অধিকার ও ধর্মীয় স্বাধীনতা নিশ্চিত করতে এটি প্রণয়ন করেন।\n• হুদায়বিয়ার সন্ধি (৬২৮ খ্রিষ্টাব্দ): মুসলিম ও কুরাইশদের মধ্যে ১০ বছরের জন্য যুদ্ধবিরতি চুক্তি। কাতিব ছিলেন হযরত আলী (রা.)।"
+          },
+          {
+            title: "২. ম্যাগনা কার্টা ও ওয়েস্টফেলিয়া শান্তিচুক্তি",
+            content: "• ম্যাগনা কার্টা (Magna Carta - মহাসনদ): ১৫ জুন ১২১৫ সালে ইংল্যান্ডের রানিমিড প্রান্তরে রাজা জন ও ব্যারনদের মধ্যে স্বাক্ষরিত। রাজকীয় স্বেচ্ছাচারিতার রাশ টেনে আইনের শাসন ও নাগরিক স্বাধীনতার ভিত্তি স্থাপন করে (৬৩টি ধারা)।\n• ওয়েস্টফেলিয়া শান্তিচুক্তি (Peace of Westphalia: ১৬৪৮): ৩০ বছরব্যাপী ইউরোপীয় ধর্মযুদ্ধের অবসান ঘটায়। এর মাধ্যমে ধর্মীয় সার্বভৌমত্ব, সীমানার অলঙ্ঘনীয়তা এবং আধুনিক আন্তর্জাতিক সম্পর্কের (Modern Nation-State System) গোড়াপত্তন হয়।"
+          },
+          {
+            title: "৩. আমেরিকার স্বাধীনতা যুদ্ধ ও গৃহযুদ্ধ",
+            content: "• স্বাধীনতা যুদ্ধ (১৭৭৫-১৭৮৩): ১৭৭৩ সালের বোস্টন টি পার্টি এর পটভূমি। ১৭৭৬ সালের ৪ জুলাই থমাস জেফারসনের ঘোষণাপত্র অনুমোদনের মাধ্যমে আমেরিকা স্বাধীনতা ঘোষণা করে। ১৭৮৩ সালের প্যারিস চুক্তির মাধ্যমে ব্রিটেন মার্কিন স্বাধীনতা স্বীকার করে। নায়ক: জর্জ ওয়াশিংটন।\n• গৃহযুদ্ধ (১৮৬১-১৮৬৫): দাসপ্রথা বিলোপকে কেন্দ্র করে উত্তরের ইউনিয়ন ও দক্ষিণের কনফেডারেট রাজ্যের মধ্যে যুদ্ধ। আব্রাহাম লিঙ্কন ১৮৬৩ সালে দাসপ্রথা বিলোপ করেন এবং ১৮৬৩ সালের বিখ্যাত 'গেটিসবার্গ ভাষণ' প্রদান করেন (Government of the people, by the people, for the people)।"
+          },
+          {
+            title: "৪. নেপোলিয়নীয় যুদ্ধ, আফিম যুদ্ধ ও ক্রিমিয়া যুদ্ধ",
+            content: "• ট্রাফালগার যুদ্ধ (১৮০৫): স্পেনের ট্রাফালগার অন্তরীপে ব্রিটিশ অ্যাডমিরাল লর্ড নেলসন ফ্রান্স ও স্পেনের যৌথ নৌবহর ধ্বংস করেন।\n• ওয়াটার লু যুদ্ধ (১৮১৫): বেলজিয়ামের ওয়াটার লুতে ব্রিটিশ সেনাপতি ডিউক অব ওয়েলিংটনের কাছে নেপোলিয়ন চূড়ান্তভাবে পরাজিত হন। সেন্ট হেলেনা দ্বীপে নির্বাসনে পাঠানো হয় এবং ১৮২১ সালে তাঁর মৃত্যু হয়।\n• আফিম যুদ্ধ (১৮৩৯-১৮৪২ ও ১৮৫৬-১৮৬০): চীনের সাথে ব্রিটেনের যুদ্ধ। নানকিং চুক্তির (১৮৪২) মাধ্যমে হংকং ব্রিটেনের অধীন হয়।\n• ক্রিমিয়া যুদ্ধ (১৮৫৩-১৮৫৬): কৃষ্ণ সাগরের নিয়ন্ত্রণ নিয়ে রাশিয়া বনাম ব্রিটেন-ফ্রান্স-তুরস্ক যুদ্ধ। এ যুদ্ধে নার্সিং সেবায় অবদান রেখে ফ্লোরেন্স নাইটিঙ্গেল 'Lady with the Lamp' উপাধি পান।"
+          }
+        ],
+        mcqs: [
+          {
+            id: "war-mcq-01",
+            question: "পৃথিবীর প্রথম লিখিত সংবিধান কোনটি?",
+            options: ["ম্যাগনা কার্টা", "মদিনা সনদ", "হাম্মুরাবি কোড", "আমেরিকান সংবিধান"],
+            correctAnswer: 1,
+            difficulty: "সহজ",
+            tag: "পিএসসি / শিক্ষক",
+            explanation: "৬২২ খ্রিষ্টাব্দে মহানবী হযরত মুহাম্মদ (সা.) কর্তৃক মদিনার বিভিন্ন গোত্রের মধ্যে প্রণীত মদিনা সনদ হলো পৃথিবীর প্রথম লিখিত সংবিধান।"
+          },
+          {
+            id: "war-mcq-02",
+            question: "ম্যাগনা কার্টা (Magna Carta) কত সালে স্বাক্ষরিত হয়েছিল?",
+            options: ["১২১৫ সালে", "১৬৮৮ সালে", "১৭৮৯ সালে", "১৭৭৬ সালে"],
+            correctAnswer: 0,
+            difficulty: "সহজ",
+            tag: "মন্ত্রণালয় / বিসিএস",
+            explanation: "১৫ জুন ১২১৫ খ্রিষ্টাব্দে ইংল্যান্ডের রানিমিড প্রান্তরে রাজা জন ও বিদ্রোহী ব্যারনদের মধ্যে ঐতিহাসিক ম্যাগনা কার্টা স্বাক্ষরিত হয়।"
+          },
+          {
+            id: "war-mcq-03",
+            question: "নেপোলিয়ন বোনাপার্ট চূড়ান্তভাবে পরাজিত হয়েছিলেন কোন যুদ্ধে?",
+            options: ["ট্রাফালগার যুদ্ধ", "ওয়াটার লু যুদ্ধ", "অস্টারলিৎজের যুদ্ধ", "লাইপজিগের যুদ্ধ"],
+            correctAnswer: 1,
+            difficulty: "সহজ",
+            tag: "২৬তম বিসিএস / পিএসসি",
+            explanation: "১৮১৫ সালের ১৮ জুন বেলজিয়ামের ওয়াটার লু যুদ্ধে ডিউক অব ওয়েলিংটনের কাছে নেপোলিয়ন চূড়ান্তভাবে পরাজিত হন।"
+          },
+          {
+            id: "war-mcq-04",
+            question: "নেপোলিয়নকে কোন দ্বীপে নির্বাসন দেওয়া হয়েছিল যেখানে তিনি ১৮২১ সালে মারা যান?",
+            options: ["কর্সিকা দ্বীপ", "এলবা দ্বীপ", "সেন্ট হেলেনা দ্বীপ", "সাইপ্রাস"],
+            correctAnswer: 2,
+            difficulty: "সহজ",
+            tag: "২৬তম বিসিএস",
+            explanation: "ওয়াটার লু যুদ্ধে পরাজয়ের পর ব্রিটিশরা নেপোলিয়নকে আটলান্টিক মহাসাগরের প্রত্যন্ত সেন্ট হেলেনা দ্বীপে নির্বাসন দেয়।"
+          },
+          {
+            id: "war-mcq-05",
+            question: "যুক্তরাষ্ট্রের ঐতিহাসিক স্বাধীনতা সনদ কার দ্বারা লিখিত হয়েছিল?",
+            options: ["জর্জ ওয়াশিংটন", "থমাস জেফারসন", "আব্রাহাম লিঙ্কন", "বেঞ্জামিন ফ্র্যাঙ্কলিন"],
+            correctAnswer: 1,
+            difficulty: "সহজ",
+            tag: "বাংলাদেশ ব্যাংক এডি",
+            explanation: "১৭৭৬ সালের ৪ জুলাই মার্কিন কংগ্রেস কর্তৃক গৃহীত স্বাধীনতা সনদের প্রধান রচয়িতা ছিলেন থমাস জেফারসন।"
+          },
+          {
+            id: "war-mcq-06",
+            question: "'Government of the people, by the people, for the people' - কার অমর উক্তি?",
+            options: ["উড্রো উইলসন", "আব্রাহাম লিঙ্কন", "জর্জ ওয়াশিংটন", "থমাস জেফারসন"],
+            correctAnswer: 1,
+            difficulty: "সহজ",
+            tag: "বিসিএস / ব্যাংক",
+            explanation: "১৮৬৩ সালে পেনসিলভেনিয়ায় গৃহযুদ্ধের নিহতদের স্মরণে দেওয়া ২ মিনিটের ঐতিহাসিক 'গেটিসবার্গ ভাষণ'-এ লিঙ্কন এ উক্তি করেন।"
+          },
+          {
+            id: "war-mcq-07",
+            question: "নানকিং চুক্তি কোন সালে স্বাক্ষরিত হয় যার মাধ্যমে হংকং ব্রিটিশ কলোনিতে পরিণত হয়?",
+            options: ["১৮৩৯", "১৮৪২", "১৮৫৬", "১৮৯৮"],
+            correctAnswer: 1,
+            difficulty: "সহজ",
+            tag: "পররাষ্ট্র মন্ত্রণালয় / পিএসসি",
+            explanation: "প্রথম আফিম যুদ্ধের সমাপ্তিতে ১৮৪২ সালে চীন ও ব্রিটেনের মধ্যে নানকিং চুক্তি স্বাক্ষরিত হয়।"
+          },
+          {
+            id: "war-mcq-08",
+            question: "১৮৫৩-১৮৫৬ সালের ক্রিমিয়া যুদ্ধে কোন দেশ পরাজিত হয়েছিল?",
+            options: ["ব্রিটেন", "তুরস্ক", "রাশিয়া", "ফ্রান্স"],
+            correctAnswer: 2,
+            difficulty: "সহজ",
+            tag: "পিএসসি / শিক্ষক",
+            explanation: "প্রথম ক্রিমিয়া যুদ্ধে জার শাসিত রাশিয়া যৌথ শক্তি (তুরস্ক, ব্রিটেন, ফ্রান্স ও সার্ডিনিয়া)-এর কাছে শোচনীয়ভাবে পরাজিত হয়।"
+          }
+        ]
+      }
+    ];
+
+    // App State
+    let dataStore = [];
+    let currentTypeId = null;
+    let activeTab = 'theory';
+    let currentQuickFilter = 'all';
+    let currentModuleFilter = 'all';
+    let searchQuery = '';
+    let userStats = {}; // { [mcqId]: { selected: int, isCorrect: bool, bookmarked: bool } }
+
+    let examData = {
+      questions: [],
+      currentIndex: 0,
+      userAnswers: {},
+      timerInterval: null,
+      secondsLeft: 0,
+      isFinished: false
+    };
+
+    const KEY_DATA = 'mastery_bv_dataset_v3';
+    const KEY_STATS = 'mastery_bv_stats_v3';
+    const KEY_THEME = 'mastery_bv_theme_v3';
+
+    function init() {
+      initTheme();
+
+      const saved = localStorage.getItem(KEY_DATA);
+      if (saved) {
+        try { dataStore = JSON.parse(saved); } catch(e) { dataStore = masterTextbookDataset; }
+      } else {
+        dataStore = masterTextbookDataset;
+      }
+
+      const savedStats = localStorage.getItem(KEY_STATS);
+      if (savedStats) {
+        try { userStats = JSON.parse(savedStats); } catch(e) { userStats = {}; }
+      }
+
+      if (dataStore.length > 0) currentTypeId = dataStore[0].id;
+
+      setupEvents();
+      renderAll();
+    }
+
+    function saveStats() {
+      localStorage.setItem(KEY_STATS, JSON.stringify(userStats));
+    }
+
+    function saveDataset() {
+      localStorage.setItem(KEY_DATA, JSON.stringify(dataStore));
+    }
+
+    function triggerKaTeX() {
+      if (window.renderMathInElement) {
+        setTimeout(() => {
+          renderMathInElement(document.getElementById('mainScrollArea'), {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        }, 50);
+      }
+    }
+
+    function renderAll() {
+      renderSidebar();
+      renderGlobalStats();
+      renderCurrentTypeView();
+      triggerKaTeX();
+    }
+
+    // 1. Sidebar Render
+    function renderSidebar() {
+      const list = document.getElementById('typesNavList');
+      list.innerHTML = '';
+
+      const filtered = dataStore.filter(type => {
+        if (currentModuleFilter !== 'all' && type.module !== currentModuleFilter) return false;
+        if (searchQuery) {
+          const q = searchQuery.toLowerCase();
+          const inTitle = type.title.toLowerCase().includes(q);
+          const inShort = (type.shortName || '').toLowerCase().includes(q);
+          const inNotes = (type.notes || []).some(n => n.title.toLowerCase().includes(q) || n.content.toLowerCase().includes(q));
+          const inMcqs = (type.mcqs || []).some(m => m.question.toLowerCase().includes(q));
+          return inTitle || inShort || inNotes || inMcqs;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="p-4 text-center text-xs text-slate-400">কোনো টপিক পাওয়া যায়নি</div>`;
+        return;
+      }
+
+      filtered.forEach((type, idx) => {
+        const mcqs = type.mcqs || [];
+        const solved = mcqs.filter(m => userStats[m.id]?.selected !== undefined).length;
+        const total = mcqs.length;
+        const isActive = type.id === currentTypeId;
+
+        const el = document.createElement('div');
+        el.className = `p-3 rounded-2xl cursor-pointer transition-all border ${
+          isActive 
+            ? 'bg-brand-50/90 dark:bg-brand-950/70 border-brand-300 dark:border-brand-800 text-brand-900 dark:text-brand-200 shadow-xs' 
+            : 'bg-transparent border-transparent hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
+        }`;
+
+        el.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex-1">
+              <span class="text-[10px] font-bold uppercase tracking-wider ${isActive ? 'text-brand-600 dark:text-brand-400' : 'text-slate-400'}">
+                ${type.shortName}
+              </span>
+              <h4 class="text-xs font-semibold line-clamp-1 mt-0.5">${type.title}</h4>
+            </div>
+            <span class="text-[10px] px-2 py-0.5 rounded-full font-bold shrink-0 ${
+              solved === total && total > 0 
+                ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' 
+                : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
+            }">
+              ${solved}/${total}
+            </span>
+          </div>
+        `;
+
+        el.addEventListener('click', () => {
+          currentTypeId = type.id;
+          renderAll();
+          closeSidebar();
+        });
+
+        list.appendChild(el);
+      });
+    }
+
+    // 2. Global Stats
+    function renderGlobalStats() {
+      let totalQuestions = 0;
+      let totalCorrect = 0;
+      let totalWrong = 0;
+      let totalSolved = 0;
+
+      dataStore.forEach(t => {
+        (t.mcqs || []).forEach(m => {
+          totalQuestions++;
+          const stat = userStats[m.id];
+          if (stat && stat.selected !== undefined) {
+            totalSolved++;
+            if (stat.isCorrect) totalCorrect++;
+            else totalWrong++;
+          }
+        });
+      });
+
+      document.getElementById('statTotal').textContent = totalQuestions;
+      document.getElementById('statCorrect').textContent = totalCorrect;
+      document.getElementById('statWrong').textContent = totalWrong;
+
+      const pct = totalQuestions > 0 ? Math.round((totalSolved / totalQuestions) * 100) : 0;
+      document.getElementById('overallProgressText').textContent = `${pct}%`;
+      document.getElementById('overallProgressBar').style.width = `${pct}%`;
+    }
+
+    // 3. Tab Views
+    function renderCurrentTypeView() {
+      const current = dataStore.find(t => t.id === currentTypeId) || dataStore[0];
+      if (!current) return;
+
+      document.getElementById('currentTypeBadgeText').textContent = current.shortName || current.title;
+      document.getElementById('typeMcqCount').textContent = (current.mcqs || []).length;
+
+      if (activeTab === 'theory') renderTheoryTab(current);
+      else if (activeTab === 'practice') renderPracticeTab(current);
+      else if (activeTab === 'exam') renderExamStartTab(current);
+    }
+
+    // Tab 1: Theory
+    function renderTheoryTab(typeData) {
+      const container = document.getElementById('theoryTabContent');
+      container.innerHTML = '';
+
+      const banner = document.createElement('div');
+      banner.className = 'bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 custom-shadow';
+      banner.innerHTML = `
+        <div class="flex items-center gap-2 mb-2">
+          <span class="px-2.5 py-0.5 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300 border border-brand-200 dark:border-brand-800">
+            ${typeData.shortName}
+          </span>
+          <span class="text-xs text-slate-400">• পূর্ণাঙ্গ সারসংক্ষেপ</span>
+        </div>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-2">${typeData.title}</h2>
+        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${typeData.description || 'পাঠ্যপুস্তকের গুরুত্বপূর্ণ তত্ত্ব, চার্ট ও তথ্য সংকলন।'}</p>
+        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+          <span class="text-xs text-slate-400 font-medium">
+            <i class="fa-solid fa-circle-question text-emerald-500 mr-1"></i> ${(typeData.mcqs || []).length} টি প্র্যাকটিস প্রশ্ন অন্তর্ভুক্ত
+          </span>
+          <button id="jumpToPracticeBtn" class="text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline flex items-center gap-1">
+            <span>MCQ প্র্যাকটিসে যান</span>
+            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </button>
+        </div>
+      `;
+      container.appendChild(banner);
+      banner.querySelector('#jumpToPracticeBtn').addEventListener('click', () => switchTab('practice'));
+
+      (typeData.notes || []).forEach((note, idx) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 custom-shadow overflow-hidden';
+        card.innerHTML = `
+          <div class="theory-toggle p-4 flex items-center justify-between cursor-pointer select-none hover:bg-slate-50/60 dark:hover:bg-slate-800/40">
+            <h3 class="font-bold text-sm text-slate-800 dark:text-slate-200 flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-lg bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 flex items-center justify-center text-xs font-bold">
+                ${idx + 1}
+              </span>
+              <span>${note.title}</span>
+            </h3>
+            <i class="fa-solid fa-chevron-down text-slate-400 text-xs transition-transform duration-200"></i>
+          </div>
+          <div class="theory-content px-5 pb-5 pt-1 text-xs text-slate-700 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/30 dark:bg-slate-900/30 whitespace-pre-line">
+            ${note.content}
+          </div>
+        `;
+
+        const toggleBtn = card.querySelector('.theory-toggle');
+        const content = card.querySelector('.theory-content');
+        const icon = card.querySelector('.fa-chevron-down');
+
+        toggleBtn.addEventListener('click', () => {
+          content.classList.toggle('hidden');
+          icon.classList.toggle('rotate-180');
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+    // Tab 2: Practice
+    function renderPracticeTab(typeData) {
+      const container = document.getElementById('practiceMcqList');
+      container.innerHTML = '';
+
+      let mcqs = typeData.mcqs || [];
+
+      mcqs = mcqs.filter(m => {
+        const stat = userStats[m.id] || {};
+        if (currentQuickFilter === 'bookmarked') return !!stat.bookmarked;
+        if (currentQuickFilter === 'wrong') return stat.selected !== undefined && !stat.isCorrect;
+        return true;
+      });
+
+      const titleElem = document.getElementById('practiceFilterTitle');
+      if (currentQuickFilter === 'bookmarked') titleElem.textContent = 'বুকমার্ক করা প্রশ্নসমূহ';
+      else if (currentQuickFilter === 'wrong') titleElem.textContent = 'ভুল হওয়া প্রশ্নসমূহ';
+      else titleElem.textContent = `${typeData.shortName} (${mcqs.length} টি প্রশ্ন)`;
+
+      if (mcqs.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-10 text-center border border-slate-200 dark:border-slate-800">
+            <i class="fa-solid fa-clipboard-question text-3xl text-slate-300 dark:text-slate-600 mb-2"></i>
+            <h4 class="text-sm font-bold text-slate-700 dark:text-slate-300">কোনো প্রশ্ন পাওয়া যায়নি</h4>
+            <p class="text-xs text-slate-400 mt-1">ফিল্টার পরিবর্তন করে 'সকল' নির্বাচন করুন।</p>
+          </div>
+        `;
+        return;
+      }
+
+      mcqs.forEach((mcq, qIdx) => {
+        const stat = userStats[mcq.id] || {};
+        const isAnswered = stat.selected !== undefined;
+        const isBookmarked = !!stat.bookmarked;
+
+        const card = document.createElement('div');
+        card.className = 'bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 custom-shadow space-y-4';
+
+        const optionsHtml = mcq.options.map((opt, optIdx) => {
+          let btnClass = "border-slate-200 dark:border-slate-800 hover:border-brand-400 bg-slate-50/60 dark:bg-slate-800/40 text-slate-700 dark:text-slate-200";
+          let badgeClass = "bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300";
+          let iconHtml = '';
+
+          if (isAnswered) {
+            if (optIdx === mcq.correctAnswer) {
+              btnClass = "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 font-semibold";
+              badgeClass = "bg-emerald-500 text-white";
+              iconHtml = '<i class="fa-solid fa-circle-check text-emerald-600 ml-auto"></i>';
+            } else if (optIdx === stat.selected) {
+              btnClass = "border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200 font-semibold";
+              badgeClass = "bg-rose-500 text-white";
+              iconHtml = '<i class="fa-solid fa-circle-xmark text-rose-600 ml-auto"></i>';
+            } else {
+              btnClass = "opacity-50 border-slate-200 dark:border-slate-800 text-slate-400";
+            }
+          }
+
+          const letter = ['ক', 'খ', 'গ', 'ঘ'][optIdx] || String.fromCharCode(65 + optIdx);
+
+          return `
+            <button 
+              onclick="onPracticeSelect('${mcq.id}', ${optIdx})"
+              ${isAnswered ? 'disabled' : ''}
+              class="w-full text-left p-3 rounded-xl border ${btnClass} flex items-center gap-3 transition-all text-xs"
+            >
+              <span class="w-6 h-6 rounded-lg ${badgeClass} flex items-center justify-center font-bold text-[11px] shrink-0">
+                ${letter}
+              </span>
+              <span class="flex-1">${opt}</span>
+              ${iconHtml}
+            </button>
+          `;
+        }).join('');
+
+        const explanationHtml = isAnswered ? `
+          <div class="mt-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+            <span class="font-bold text-brand-600 dark:text-brand-400 flex items-center gap-1.5 mb-1">
+              <i class="fa-solid fa-lightbulb"></i> প্রামাণ্য ব্যাখ্যা:
+            </span>
+            <div class="whitespace-pre-line">${mcq.explanation || 'সঠিক উত্তর নির্বাচন করা হয়েছে।'}</div>
+          </div>
+        ` : '';
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                নং ${qIdx + 1}
+              </span>
+              ${mcq.tag ? `
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
+                  ${mcq.tag}
+                </span>
+              ` : ''}
+            </div>
+
+            <button 
+              onclick="toggleBookmarkAction('${mcq.id}')"
+              class="p-1.5 rounded-lg text-slate-400 hover:text-amber-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition ${isBookmarked ? 'text-amber-500 font-bold' : ''}"
+              title="বুকমার্ক"
+            >
+              <i class="${isBookmarked ? 'fa-solid' : 'fa-regular'} fa-bookmark text-sm"></i>
+            </button>
+          </div>
+
+          <div class="text-sm font-semibold text-slate-900 dark:text-white leading-relaxed">
+            ${mcq.question}
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${optionsHtml}
+          </div>
+
+          ${explanationHtml}
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    window.onPracticeSelect = function(mcqId, optIdx) {
+      let target = null;
+      dataStore.forEach(t => {
+        const found = (t.mcqs || []).find(m => m.id === mcqId);
+        if (found) target = found;
+      });
+      if (!target) return;
+
+      const isCorrect = (optIdx === target.correctAnswer);
+      if (!userStats[mcqId]) userStats[mcqId] = {};
+      userStats[mcqId].selected = optIdx;
+      userStats[mcqId].isCorrect = isCorrect;
+
+      saveStats();
+      renderGlobalStats();
+      renderSidebar();
+      renderCurrentTypeView();
+      triggerKaTeX();
+
+      showToast(isCorrect ? "সঠিক উত্তর!" : "ভুল উত্তর! সঠিক সমাধান লক্ষ্য করুন।");
+    };
+
+    window.toggleBookmarkAction = function(mcqId) {
+      if (!userStats[mcqId]) userStats[mcqId] = {};
+      userStats[mcqId].bookmarked = !userStats[mcqId].bookmarked;
+      saveStats();
+      renderCurrentTypeView();
+      showToast(userStats[mcqId].bookmarked ? "বুকমার্কে সংরক্ষিত হলো" : "বুকমার্ক সরানো হলো");
+    };
+
+    // Tab 3: Exam Engine
+    function renderExamStartTab(typeData) {
+      document.getElementById('examStartView').classList.remove('hidden');
+      document.getElementById('examActiveView').classList.add('hidden');
+      document.getElementById('examResultView').classList.add('hidden');
+
+      const count = (typeData.mcqs || []).length;
+      document.getElementById('examQuestionsCount').textContent = `${count} টি`;
+      const minutes = Math.max(1, Math.ceil((count * 30) / 60));
+      document.getElementById('examEstimatedTime').textContent = `${minutes} মিনিট`;
+
+      const startBtn = document.getElementById('startExamBtn');
+      startBtn.disabled = (count === 0);
+      startBtn.innerHTML = count === 0 ? 'এই টপিকে কোনো প্রশ্ন নেই' : '<i class="fa-solid fa-play mr-1.5"></i> পরীক্ষা শুরু করুন';
+    }
+
+    function startTimedExam() {
+      const activeType = dataStore.find(t => t.id === currentTypeId);
+      if (!activeType || (activeType.mcqs || []).length === 0) return;
+
+      examData.questions = [...activeType.mcqs];
+      examData.currentIndex = 0;
+      examData.userAnswers = {};
+      examData.isFinished = false;
+      examData.secondsLeft = examData.questions.length * 35;
+
+      document.getElementById('examStartView').classList.add('hidden');
+      document.getElementById('examResultView').classList.add('hidden');
+      document.getElementById('examActiveView').classList.remove('hidden');
+
+      document.getElementById('examTotalQuestionsCount').textContent = examData.questions.length;
+      updateExamTimerDisplay();
+
+      clearInterval(examData.timerInterval);
+      examData.timerInterval = setInterval(() => {
+        examData.secondsLeft--;
+        updateExamTimerDisplay();
+        if (examData.secondsLeft <= 0) {
+          clearInterval(examData.timerInterval);
+          finishExam();
+          showToast("সময় সমাপ্ত! ফলাফল তৈরি করা হচ্ছে...");
+        }
+      }, 1000);
+
+      renderExamCurrentQuestion();
+      renderExamPalette();
+    }
+
+    function updateExamTimerDisplay() {
+      const mins = Math.floor(examData.secondsLeft / 60);
+      const secs = examData.secondsLeft % 60;
+      document.getElementById('examTimerDisplay').textContent = 
+        `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    function renderExamPalette() {
+      const palette = document.getElementById('examQuestionPalette');
+      palette.innerHTML = '';
+
+      examData.questions.forEach((q, idx) => {
+        const isCurrent = idx === examData.currentIndex;
+        const isAnswered = examData.userAnswers[q.id] !== undefined;
+
+        let bg = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+        if (isAnswered) bg = 'bg-emerald-600 text-white font-bold';
+        if (isCurrent) bg += ' ring-2 ring-brand-500 font-bold';
+
+        const btn = document.createElement('button');
+        btn.className = `w-8 h-8 rounded-xl text-xs flex items-center justify-center transition-all ${bg}`;
+        btn.textContent = idx + 1;
+        btn.addEventListener('click', () => {
+          examData.currentIndex = idx;
+          renderExamCurrentQuestion();
+          renderExamPalette();
+        });
+        palette.appendChild(btn);
+      });
+
+      document.getElementById('examAnsweredCount').textContent = Object.keys(examData.userAnswers).length;
+    }
+
+    function renderExamCurrentQuestion() {
+      const card = document.getElementById('examActiveQuestionCard');
+      const q = examData.questions[examData.currentIndex];
+      const selectedOpt = examData.userAnswers[q.id];
+
+      const optionsHtml = q.options.map((opt, optIdx) => {
+        const isSelected = selectedOpt === optIdx;
+        const letter = ['ক', 'খ', 'গ', 'ঘ'][optIdx] || String.fromCharCode(65 + optIdx);
+
+        return `
+          <button 
+            onclick="onExamSelectOption('${q.id}', ${optIdx})"
+            class="w-full text-left p-3.5 rounded-2xl border ${
+              isSelected 
+                ? 'border-brand-500 bg-brand-50 dark:bg-brand-950/60 font-semibold text-brand-900 dark:text-brand-100 shadow-xs' 
+                : 'border-slate-200 dark:border-slate-800 hover:border-brand-300 bg-slate-50/50 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300'
+            } flex items-center gap-3 transition-all text-xs"
+          >
+            <span class="w-6 h-6 rounded-lg ${
+              isSelected ? 'bg-brand-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
+            } flex items-center justify-center font-bold text-[11px] shrink-0">
+              ${letter}
+            </span>
+            <span class="flex-1">${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      card.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-slate-400">প্রশ্ন ${examData.currentIndex + 1} / ${examData.questions.length}</span>
+          ${q.tag ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 font-semibold">${q.tag}</span>` : ''}
+        </div>
+        <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-relaxed">
+          ${q.question}
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          ${optionsHtml}
+        </div>
+      `;
+
+      document.getElementById('examPrevBtn').disabled = (examData.currentIndex === 0);
+      document.getElementById('examNextBtn').disabled = (examData.currentIndex === examData.questions.length - 1);
+
+      triggerKaTeX();
+    }
+
+    window.onExamSelectOption = function(qId, optIdx) {
+      if (examData.userAnswers[qId] === optIdx) {
+        delete examData.userAnswers[qId];
+      } else {
+        examData.userAnswers[qId] = optIdx;
+      }
+      renderExamCurrentQuestion();
+      renderExamPalette();
+    };
+
+    function finishExam() {
+      clearInterval(examData.timerInterval);
+      examData.isFinished = true;
+
+      document.getElementById('examActiveView').classList.add('hidden');
+      document.getElementById('examResultView').classList.remove('hidden');
+
+      let correct = 0;
+      let wrong = 0;
+      let skipped = 0;
+
+      examData.questions.forEach(q => {
+        const userAns = examData.userAnswers[q.id];
+        if (userAns === undefined) {
+          skipped++;
+        } else if (userAns === q.correctAnswer) {
+          correct++;
+          if (!userStats[q.id]) userStats[q.id] = {};
+          userStats[q.id].selected = userAns;
+          userStats[q.id].isCorrect = true;
+        } else {
+          wrong++;
+          if (!userStats[q.id]) userStats[q.id] = {};
+          userStats[q.id].selected = userAns;
+          userStats[q.id].isCorrect = false;
+        }
+      });
+
+      saveStats();
+      renderGlobalStats();
+      renderSidebar();
+
+      const totalScore = (correct * 1.0) - (wrong * 0.25);
+
+      document.getElementById('resTotalScore').textContent = totalScore.toFixed(2);
+      document.getElementById('resCorrectCount').textContent = correct;
+      document.getElementById('resWrongCount').textContent = wrong;
+      document.getElementById('resSkippedCount').textContent = skipped;
+
+      renderExamReviewList();
+    }
+
+    function renderExamReviewList() {
+      const container = document.getElementById('examReviewQuestionsList');
+      container.innerHTML = '';
+
+      examData.questions.forEach((q, idx) => {
+        const userAns = examData.userAnswers[q.id];
+        const isCorrect = userAns === q.correctAnswer;
+        const isSkipped = userAns === undefined;
+
+        let statusBadge = '';
+        if (isSkipped) {
+          statusBadge = '<span class="text-amber-600 font-bold bg-amber-50 dark:bg-amber-950 px-2 py-0.5 rounded text-[10px]">উত্তর দেওয়া হয়নি</span>';
+        } else if (isCorrect) {
+          statusBadge = '<span class="text-emerald-600 font-bold bg-emerald-50 dark:bg-emerald-950 px-2 py-0.5 rounded text-[10px]">+১.০০ সঠিক</span>';
+        } else {
+          statusBadge = '<span class="text-rose-600 font-bold bg-rose-50 dark:bg-rose-950 px-2 py-0.5 rounded text-[10px]">-০.২৫ ভুল</span>';
+        }
+
+        const card = document.createElement('div');
+        card.className = 'bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 text-xs space-y-3';
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-slate-400">প্রশ্ন ${idx + 1}</span>
+            ${statusBadge}
+          </div>
+          <div class="font-semibold text-slate-900 dark:text-white leading-relaxed">
+            ${q.question}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+            ${q.options.map((opt, i) => {
+              let border = 'border-slate-200 dark:border-slate-800';
+              if (i === q.correctAnswer) border = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 font-bold';
+              else if (i === userAns) border = 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 font-bold';
+              return `<div class="p-2 rounded-xl border ${border}">${['ক', 'খ', 'গ', 'ঘ'][i]}. ${opt}</div>`;
+            }).join('')}
+          </div>
+          <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl text-slate-600 dark:text-slate-300">
+            <strong class="text-brand-600 dark:text-brand-400">ব্যাখ্যা:</strong> ${q.explanation || 'কোনো ব্যাখ্যা নেই।'}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      triggerKaTeX();
+    }
+
+    // Tab Switching
+    function switchTab(tab) {
+      activeTab = tab;
+      const tBtn = document.getElementById('tabTheoryBtn');
+      const pBtn = document.getElementById('tabPracticeBtn');
+      const eBtn = document.getElementById('tabExamBtn');
+
+      const tView = document.getElementById('theoryTabContent');
+      const pView = document.getElementById('practiceTabContent');
+      const eView = document.getElementById('examTabContent');
+
+      [tBtn, pBtn, eBtn].forEach(b => {
+        b.className = "mode-tab-btn px-3 sm:px-4 py-1.5 text-xs font-bold rounded-lg transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-2";
+      });
+
+      [tView, pView, eView].forEach(v => v.classList.add('hidden'));
+
+      if (tab === 'theory') {
+        tBtn.className = "mode-tab-btn px-3 sm:px-4 py-1.5 text-xs font-bold rounded-lg transition-all shadow-xs bg-white dark:bg-slate-700 text-slate-900 dark:text-white flex items-center gap-2";
+        tView.classList.remove('hidden');
+      } else if (tab === 'practice') {
+        pBtn.className = "mode-tab-btn px-3 sm:px-4 py-1.5 text-xs font-bold rounded-lg transition-all shadow-xs bg-white dark:bg-slate-700 text-slate-900 dark:text-white flex items-center gap-2";
+        pView.classList.remove('hidden');
+      } else {
+        eBtn.className = "mode-tab-btn px-3 sm:px-4 py-1.5 text-xs font-bold rounded-lg transition-all shadow-xs bg-white dark:bg-slate-700 text-slate-900 dark:text-white flex items-center gap-2";
+        eView.classList.remove('hidden');
+      }
+
+      renderCurrentTypeView();
+      triggerKaTeX();
+    }
+
+    function setupEvents() {
+      document.getElementById('tabTheoryBtn').addEventListener('click', () => switchTab('theory'));
+      document.getElementById('tabPracticeBtn').addEventListener('click', () => switchTab('practice'));
+      document.getElementById('tabExamBtn').addEventListener('click', () => switchTab('exam'));
+
+      document.getElementById('moduleFilterSelect').addEventListener('change', (e) => {
+        currentModuleFilter = e.target.value;
+        renderSidebar();
+      });
+
+      const qBtns = document.querySelectorAll('#quickFilterGroup button');
+      qBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          qBtns.forEach(b => {
+            b.className = "quick-filter-btn flex-1 py-1 text-xs rounded-lg text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-center";
+          });
+          btn.className = "quick-filter-btn flex-1 py-1 text-xs rounded-lg font-semibold bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-400 border border-brand-300 dark:border-brand-800 text-center";
+          
+          currentQuickFilter = btn.getAttribute('data-filter');
+          if (currentQuickFilter !== 'all') switchTab('practice');
+          else renderCurrentTypeView();
+        });
+      });
+
+      document.getElementById('revealAllExplanationsBtn').addEventListener('click', () => {
+        const activeType = dataStore.find(t => t.id === currentTypeId);
+        if (!activeType) return;
+        (activeType.mcqs || []).forEach(m => {
+          if (!userStats[m.id]) userStats[m.id] = {};
+          if (userStats[m.id].selected === undefined) {
+            userStats[m.id].selected = m.correctAnswer;
+            userStats[m.id].isCorrect = true;
+          }
+        });
+        saveStats();
+        renderAll();
+        showToast("সকল ব্যাখ্যা ও সঠিক উত্তর দেখানো হলো");
+      });
+
+      document.getElementById('resetProgressBtn').addEventListener('click', () => {
+        if (confirm("আপনি কি নিশ্চিত যে সকল কুইজ হিস্ট্রি ও রেকর্ড রিসেট করতে চান?")) {
+          userStats = {};
+          saveStats();
+          renderAll();
+          showToast("সমস্ত কুইজ রেকর্ড সফলভাবে রিসেট করা হয়েছে");
+        }
+      });
+
+      // Search Listeners
+      const globalSearch = document.getElementById('globalSearchInput');
+      const mobileSearch = document.getElementById('mobileSearchInput');
+      const clearSearch = document.getElementById('clearSearchBtn');
+
+      function onSearchChange(val) {
+        searchQuery = val.trim();
+        if (searchQuery) clearSearch.classList.remove('hidden');
+        else clearSearch.classList.add('hidden');
+        renderSidebar();
+        renderCurrentTypeView();
+      }
+
+      globalSearch.addEventListener('input', (e) => {
+        mobileSearch.value = e.target.value;
+        onSearchChange(e.target.value);
+      });
+      mobileSearch.addEventListener('input', (e) => {
+        globalSearch.value = e.target.value;
+        onSearchChange(e.target.value);
+      });
+      clearSearch.addEventListener('click', () => {
+        globalSearch.value = '';
+        mobileSearch.value = '';
+        onSearchChange('');
+      });
+
+      // Exam Buttons
+      document.getElementById('startExamBtn').addEventListener('click', startTimedExam);
+      document.getElementById('submitExamBtn').addEventListener('click', () => {
+        if (confirm("আপনি কি নিশ্চিত যে এখনই পরীক্ষা সম্পন্ন করতে চান?")) {
+          finishExam();
+        }
+      });
+      document.getElementById('examPrevBtn').addEventListener('click', () => {
+        if (examData.currentIndex > 0) {
+          examData.currentIndex--;
+          renderExamCurrentQuestion();
+          renderExamPalette();
+        }
+      });
+      document.getElementById('examNextBtn').addEventListener('click', () => {
+        if (examData.currentIndex < examData.questions.length - 1) {
+          examData.currentIndex++;
+          renderExamCurrentQuestion();
+          renderExamPalette();
+        }
+      });
+      document.getElementById('examRetakeBtn').addEventListener('click', startTimedExam);
+      document.getElementById('examReviewBtn').addEventListener('click', () => {
+        document.getElementById('examReviewQuestionsList').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // Sidebar Mobile Drawer
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebarOverlay');
+      document.getElementById('sidebarToggleBtn').addEventListener('click', () => {
+        sidebar.classList.remove('-translate-x-full');
+        overlay.classList.remove('hidden');
+      });
+      document.getElementById('sidebarOverlay').addEventListener('click', closeSidebar);
+
+      setupDataManager();
+    }
+
+    function closeSidebar() {
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebarOverlay').classList.add('hidden');
+    }
+
+    function setupDataManager() {
+      const modal = document.getElementById('dataManagerModal');
+      const openBtn = document.getElementById('openDataModalBtn');
+      const closeBtn = document.getElementById('closeDataManagerBtn');
+      const cancelBtn = document.getElementById('cancelModalBtn');
+      const saveBtn = document.getElementById('saveJsonModalBtn');
+      const jsonArea = document.getElementById('jsonTextarea');
+
+      openBtn.addEventListener('click', () => {
+        jsonArea.value = JSON.stringify(dataStore, null, 2);
+        modal.classList.remove('hidden');
+      });
+
+      const hide = () => modal.classList.add('hidden');
+      closeBtn.addEventListener('click', hide);
+      cancelBtn.addEventListener('click', hide);
+
+      document.getElementById('copyJsonBtn').addEventListener('click', () => {
+        jsonArea.select();
+        document.execCommand('copy');
+        showToast("JSON ক্লিপবোর্ডে কপি সম্পন্ন");
+      });
+
+      document.getElementById('restoreDefaultJsonBtn').addEventListener('click', () => {
+        if (confirm("বইয়ের মূল ডেটাবেজ ফিরিয়ে আনতে চান?")) {
+          jsonArea.value = JSON.stringify(masterTextbookDataset, null, 2);
+        }
+      });
+
+      saveBtn.addEventListener('click', () => {
+        try {
+          const parsed = JSON.parse(jsonArea.value);
+          if (!Array.isArray(parsed)) {
+            showToast("ফরম্যাট ত্রুটি! রুট অবশ্যই অ্যারে হতে হবে।");
+            return;
+          }
+          dataStore = parsed;
+          saveDataset();
+          if (dataStore.length > 0) currentTypeId = dataStore[0].id;
+          renderAll();
+          hide();
+          showToast("ডেটাবেজ সফলভাবে আপডেট করা হয়েছে!");
+        } catch(e) {
+          showToast("JSON সিনট্যাক্স ভুল! অনুগ্রহ করে চেক করুন।");
+        }
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('translate-y-16', 'opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        toast.classList.add('translate-y-16', 'opacity-0', 'pointer-events-none');
+      }, 2500);
+    }
+
+    function initTheme() {
+      const savedTheme = localStorage.getItem(KEY_THEME);
+      const isDark = savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (isDark) document.documentElement.classList.add('dark');
+      else document.documentElement.classList.remove('dark');
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const dark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem(KEY_THEME, dark ? 'dark' : 'light');
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
