@@ -207,8 +207,8 @@
   <script src="basic_view_part02_revolutions.js"></script>
   <script src="basic_view_part03_world_wars.js"></script>
   <script src="basic_view_part04_regional_system.js"></script>
-  <script src="basic_view_part05_world_asia_africa.js"></script>
-  <script src="basic_view_part06_europe_america_special.js"></script>
+  <script src="basic_view_part05_world_asia_africa.js?v=4"></script>
+  <script src="basic_view_part06_europe_america_special.js?v=4"></script>
 
   <script>
     const STORAGE_KEY = "basic_view_all_parts_state_v2";
@@ -458,6 +458,27 @@
                       </div>
                     </div>
                   `).join("")}
+                </div>
+              ` : ""}
+
+              ${Array.isArray(sec.maps) && sec.maps.length ? `
+                <div class="space-y-3 pt-3">
+                  <div class="text-sm font-bold text-emerald-800 flex items-center gap-1.5">
+                    🗺️ বইয়ের মূল মানচিত্রসমূহ (বড় করে দেখতে ছবির ওপর ক্লিক করুন)
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    ${sec.maps.map((m, mIdx) => `
+                      <div class="border border-slate-200 rounded-xl overflow-hidden bg-white shadow-sm hover:shadow-md transition">
+                        <div class="bg-emerald-50 border-b border-emerald-100 px-3.5 py-2 text-xs md:text-sm font-bold text-emerald-900 flex items-center justify-between gap-2">
+                          <span>${cleanText(m.title)}</span>
+                          <button onclick="openMapModal(this)" data-src="${m.src}" data-title="${cleanText(m.title).replace(/"/g, '&quot;')}" class="text-xs bg-emerald-700 hover:bg-emerald-800 text-white px-2.5 py-1 rounded-lg whitespace-nowrap">জুম করুন</button>
+                        </div>
+                        <div class="p-2 bg-slate-50 cursor-pointer" onclick="openMapModal(this.previousElementSibling.querySelector('button'))">
+                          <img src="${m.src}" alt="${m.title}" loading="lazy" class="w-full h-auto rounded-lg border border-slate-200" />
+                        </div>
+                      </div>
+                    `).join("")}
+                  </div>
                 </div>
               ` : ""}
 
@@ -834,5 +855,18 @@
       document.getElementById("examSetupBox").classList.remove("hidden");
     }
   </script>
+
+  <!-- Map Zoom Lightbox Modal -->
+  <div id="mapModal" onclick="if(event.target===this) closeMapModal()" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-2xl max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between gap-3">
+        <span id="mapModalTitle" class="text-sm md:text-base font-bold truncate">মানচিত্র</span>
+        <button onclick="closeMapModal()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg">বন্ধ করুন ✕</button>
+      </div>
+      <div class="p-3 overflow-auto bg-slate-100 flex-grow flex items-start justify-center">
+        <img id="mapModalImg" src="" alt="Map" class="max-w-full h-auto rounded-lg shadow" />
+      </div>
+    </div>
+  </div>
 </body>
 </html>
