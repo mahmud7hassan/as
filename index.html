@@ -7,9 +7,10 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: 'Noto Sans Bengali', sans-serif; }
+    body { font-family: 'Hind Siliguri', sans-serif; }
+    .bn-num { font-family: 'Noto Sans Bengali', sans-serif; }
     .tab-active { border-bottom: 3px solid #1d4ed8; color: #1d4ed8; font-weight: 700; }
   </style>
 </head>
@@ -24,7 +25,7 @@
         </div>
         <div>
           <h1 class="text-lg md:text-xl font-bold text-slate-900 leading-tight">Basic View — আন্তর্জাতিক বিষয়াবলি</h1>
-          <p id="headerSubtitle" class="text-xs text-slate-600 font-medium">নাঈম হোসেন • পার্ট ০১ ও পার্ট ০২ (পৃষ্ঠা ১–৪৫)</p>
+          <p id="headerSubtitle" class="text-xs text-slate-600 font-medium">নাঈম হোসেন • পার্ট ০১, ০২ ও ০৩ (পৃষ্ঠা ১–৭৬)</p>
         </div>
       </div>
 
@@ -204,6 +205,7 @@
   <!-- ডেটা ফাইলসমূহ (একই ফোল্ডারে রাখুন) -->
   <script src="basic_view_part01_civilization.js"></script>
   <script src="basic_view_part02_revolutions.js"></script>
+  <script src="basic_view_part03_world_wars.js"></script>
 
   <script>
     const STORAGE_KEY = "basic_view_all_parts_state_v2";
@@ -214,9 +216,14 @@
     let state = { answers: {}, bookmarks: [] };
     let examSession = { active: false, timer: null, secondsLeft: 0, items: [], chosen: {} };
 
+    function formatBnDigits(str) {
+      return String(str).replace(/([০-৯]+)/g, '<span class="bn-num">$1</span>');
+    }
+
     function cleanText(val) {
       if (!val) return "";
-      return String(val).replace(/\s*\[cite:\s*[\d,\s]+\]/g, "").trim();
+      const cleaned = String(val).replace(/\s*\[cite:\s*[\d,\s]+\]/g, "").trim();
+      return formatBnDigits(cleaned);
     }
 
     function loadState() {
@@ -261,6 +268,17 @@
           types: (p2.metadata && p2.metadata.types) ? p2.metadata.types : [],
           theory: (p2.theory || []).map(t => ({ ...t, partId: "part2" })),
           mcqs: p2Mcqs
+        });
+      }
+      if (window.BASIC_VIEW_DATA_PART_3) {
+        const p3 = window.BASIC_VIEW_DATA_PART_3;
+        const p3Mcqs = (p3.questions || []).map(q => ({ ...q, partId: "part3" }));
+        loadedParts.push({
+          id: "part3",
+          shortLabel: "পার্ট ০৩ (পৃষ্ঠা ৪৬–৭৬)",
+          types: (p3.metadata && p3.metadata.types) ? p3.metadata.types : [],
+          theory: (p3.theory || []).map(t => ({ ...t, partId: "part3" })),
+          mcqs: p3Mcqs
         });
       }
     }
@@ -496,7 +514,7 @@
       if (kw) {
         list = list.filter(q => {
           const optText = Object.values(q.options || {}).join(" ");
-          const blob = `${q.question} ${q.examTag || ""} ${q.explanation || ""} ${optText}`.toLowerCase();
+          const blob = `${formatBnDigits(q.question)} ${q.examTag || ""} ${formatBnDigits(q.explanation || "")} ${optText}`.toLowerCase();
           return blob.includes(kw);
         });
       }
@@ -523,12 +541,12 @@
             <div class="flex items-start justify-between gap-3">
               <div class="space-y-1">
                 <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500">
-                  <span>${q.page || ""}</span>
+                  <span>${formatBnDigits(q.page || "")}</span>
                   <span>•</span>
-                  <span>প্রশ্ন নং: ${q.num || (idx + 1)}</span>
-                  ${q.examTag ? `<span class="bg-blue-50 text-blue-800 border border-blue-200 px-2 py-0.5 rounded-md">${q.examTag}</span>` : ""}
+                  <span>প্রশ্ন নং: ${formatBnDigits(q.num || (idx + 1))}</span>
+                  ${q.examTag ? `<span class="bg-blue-50 text-blue-800 border border-blue-200 px-2 py-0.5 rounded-md">${formatBnDigits(q.examTag)}</span>` : ""}
                 </div>
-                <h3 class="text-sm md:text-base font-bold text-slate-900">${q.question}</h3>
+                <h3 class="text-sm md:text-base font-bold text-slate-900">${formatBnDigits(q.question)}</h3>
               </div>
 
               <button onclick="toggleBookmark('${q.id}')" title="বুকমার্ক করুন" class="text-lg px-2 py-1 rounded-lg border ${
@@ -546,7 +564,7 @@
                 }
                 return `
                   <button onclick="pickPracticeAnswer('${q.id}', '${L}')" ${answered ? "disabled" : ""} class="w-full text-left px-3.5 py-2.5 rounded-xl border text-xs md:text-sm transition ${cls}">
-                    <span class="font-bold mr-1.5">${L}.</span> ${optVal}
+                    <span class="font-bold mr-1.5">${L}.</span> ${formatBnDigits(optVal)}
                   </button>
                 `;
               }).join("")}
@@ -557,7 +575,7 @@
                 <div class="font-bold ${userAns === q.answer ? "text-emerald-700" : "text-rose-700"}">
                   ${userAns === q.answer ? "✓ সঠিক উত্তর!" : "✗ ভুল উত্তর!"} সঠিক উত্তর: (${q.answer}) ${q.options[q.answer] || ""}
                 </div>
-                <p class="text-slate-700 leading-relaxed"><strong>ব্যাখ্যা:</strong> ${q.explanation || ""}</p>
+                <p class="text-slate-700 leading-relaxed"><strong>ব্যাখ্যা:</strong> ${formatBnDigits(q.explanation || "")}</p>
               </div>
             ` : ""}
           </div>
@@ -688,7 +706,7 @@
         return `
           <div id="exam-q-${i}" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
             <div class="text-sm md:text-base font-bold text-slate-900">
-              <span class="text-blue-700 mr-1">${i + 1}.</span> ${q.question}
+              <span class="text-blue-700 mr-1">${i + 1}.</span> ${formatBnDigits(q.question)}
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
               ${letters.map(L => {
@@ -741,9 +759,9 @@
         const isRight = ans === q.answer;
         return `
           <div class="bg-white border ${isRight ? "border-emerald-300" : "border-rose-300"} rounded-2xl p-4 shadow-sm space-y-2 text-xs md:text-sm">
-            <div class="font-bold text-slate-900">${i + 1}. ${q.question}</div>
+            <div class="font-bold text-slate-900">${i + 1}. ${formatBnDigits(q.question)}</div>
             <div>আপনার উত্তর: <strong>${ans ? `${ans}. ${q.options[ans]}` : "উত্তর দেওয়া হয়নি"}</strong> | সঠিক উত্তর: <strong class="text-emerald-700">${q.answer}. ${q.options[q.answer]}</strong></div>
-            <p class="text-slate-700 bg-slate-50 p-2.5 rounded-xl"><strong>ব্যাখ্যা:</strong> ${q.explanation || ""}</p>
+            <p class="text-slate-700 bg-slate-50 p-2.5 rounded-xl"><strong>ব্যাখ্যা:</strong> ${formatBnDigits(q.explanation || "")}</p>
           </div>
         `;
       }).join("");
